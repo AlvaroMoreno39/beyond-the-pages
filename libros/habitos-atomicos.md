@@ -57,7 +57,21 @@ ideas:
   etiquetas:
   - disciplina
   - adaptabilidad
-frases: []
+frases:
+- tipo: Cita textual
+  texto: No te elevas al nivel de tus metas. Desciendes al nivel de tus sistemas.
+  tema: Sistemas
+  relacionada: Diseñar la rutina detrás de la meta
+  pagina: 44
+  capitulo: Capítulo 1
+- tipo: Paráfrasis
+  texto: Cada vez que repites una acción, te das una razón más para verte como la persona que quieres ser.
+  tema: Identidad
+  relacionada: Acumular pruebas de identidad
+- tipo: Paráfrasis
+  texto: Si empezar te cuesta, haz más pequeño el primer paso.
+  tema: Hábitos
+  relacionada: Reducir el primer paso
 acciones:
 - id: paso-3
   habito: Leer después del desayuno

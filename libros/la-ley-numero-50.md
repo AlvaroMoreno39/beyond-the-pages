@@ -57,7 +57,19 @@ ideas:
   etiquetas:
   - valentía
   - aprendizaje
-frases: []
+frases:
+- tipo: Paráfrasis
+  texto: Antes de renunciar por miedo, distingue lo que sabes de lo que imaginas que puede salir mal.
+  tema: Miedo
+  relacionada: Separar la evidencia de la anticipación
+- tipo: Paráfrasis
+  texto: Tener otra opción cambia lo que estás dispuesto a aceptar.
+  tema: Independencia
+  relacionada: Construir alternativas
+- tipo: Paráfrasis
+  texto: Puedes cambiar de estrategia sin renunciar a lo que quieres conseguir.
+  tema: Adaptabilidad
+  relacionada: Cambiar de táctica a tiempo
 acciones:
 - id: paso-1
   habito: Examinar una preocupación

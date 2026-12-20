@@ -57,7 +57,19 @@ ideas:
   etiquetas:
   - crecimiento personal
   - hábitos
-frases: []
+frases:
+- tipo: Paráfrasis
+  texto: Entre lo que ocurre y lo que sientes también está la historia que te cuentas sobre lo ocurrido.
+  tema: Emociones
+  relacionada: Revisar el relato de un hecho
+- tipo: Paráfrasis
+  texto: Cuando una preocupación vuelve una y otra vez, pregúntate qué parte puedes atender hoy.
+  tema: Atención
+  relacionada: Volver a lo que se puede hacer hoy
+- tipo: Paráfrasis
+  texto: Una forma de reconocer lo que valoras es mirar a qué le reservas tiempo.
+  tema: Prioridades
+  relacionada: Reservar tiempo para lo valioso
 acciones:
 - id: paso-4
   habito: Acotar una preocupación

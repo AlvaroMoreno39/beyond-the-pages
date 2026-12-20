@@ -57,7 +57,19 @@ ideas:
   etiquetas:
   - comunicación no verbal
   - escucha
-frases: []
+frases:
+- tipo: Paráfrasis
+  texto: Para reconocer un cambio de conducta, primero conoce la manera habitual de moverse de esa persona.
+  tema: Observación
+  relacionada: Establecer una referencia personal
+- tipo: Paráfrasis
+  texto: Un gesto aislado no demuestra que alguien mienta. Hasta el frío puede explicar unos brazos cruzados.
+  tema: Contexto
+  relacionada: Mirar el cuerpo en conjunto
+- tipo: Paráfrasis
+  texto: Si una postura te desconcierta, deja que una pregunta abierta ponga a prueba tu interpretación.
+  tema: Comunicación
+  relacionada: Comprobar una hipótesis con tacto
 acciones:
 - id: paso-2
   habito: Describir antes de interpretar
