@@ -2,4 +2,4 @@
 <div id="study"><div class="filters">{{ui.filters()}}{{ui.select('kind','Todo',['Enseñanzas','Frases'])}}</div>
 <div class="row tools"><button id="timer">{{icon('timer')}} Empezar 5 minutos</button><span id="clock" role="timer"></span></div>
 <article id="flash" aria-live="polite"></article>
-<div class="row"><button class="btn primary" id="reveal">Mostrar respuesta</button><button class="btn" id="next">Otra tarjeta {{icon('arrow-right')}}</button></div></div>{% endblock %}
+<div class="row"><button class="btn primary" id="reveal" aria-expanded="false">Mostrar respuesta</button><button class="btn" id="next">Otra tarjeta {{icon('arrow-right')}}</button></div></div>{% endblock %}

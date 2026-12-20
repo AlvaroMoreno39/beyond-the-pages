@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 from datetime import date
 import yaml, markdown
+from PIL import Image
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 
@@ -11,6 +12,9 @@ out = Path('_site')
 if out.exists():
     shutil.rmtree(out)
 shutil.copytree('static', out / 'static')
+with Image.open('static/libros.webp') as art:
+    art.thumbnail((480,320),Image.Resampling.LANCZOS)
+    art.save(out/'static/libros-480.webp',quality=84)
 site = os.getenv('SITE_URL','').rstrip('/')
 env = Environment(loader=FileSystemLoader('templates'), autoescape=True)
 nav = {'':'Inicio','biblioteca':'Biblioteca','reviews':'Reseñas','ensenanzas':'Enseñanzas',
@@ -37,7 +41,11 @@ for p in sorted(Path('libros').glob('*.md')):
         if b.get(field):
             b[field] = date.fromisoformat(str(b[field])).isoformat()
     if b.get('portada'):
-        assert (Path('static/portadas') / b['portada']).is_file(), p
+        cover=Path('static/portadas') / b['portada']
+        assert cover.is_file(), p
+        if cover.suffix.lower()!='.svg':
+            with Image.open(cover) as image:
+                b['size']=image.size
     for c in b['categorias']:
         if c not in categories:
             categories.append(c)
@@ -73,7 +81,7 @@ env.globals.update(nav=nav,books=books,reviews=reviews,active=active,done=done,s
  totals={f:sum(len(b[f]) for b in books.values()) for f in ('ideas','frases','acciones')},
  topics=sorted({t for b in books.values() for i in b['ideas'] for t in i['etiquetas']}|{f['tema'] for b in books.values() for f in b['frases'] if f.get('tema')}),
  about=Markup(markdown.markdown(Path('sobre-mi.md').read_text())),
- icon=lambda name:Markup(Path('static/icons/'+name+'.svg').read_text()))
+ icon=lambda name:Markup(Path('static/icons/'+name+'.svg').read_text().replace('<svg', '<svg aria-hidden="true"')))
 def page(route,template,title,b=None):
     folder=out/route
     folder.mkdir(exist_ok=True,parents=True)

@@ -1,11 +1,11 @@
 {% macro cover(v) %}
-{% if v.portada %}<img class="cover" src="{{root}}static/portadas/{{v.portada}}" alt="Portada de {{v.titulo}}">{% else %}<div class="cover fallback">{{v.titulo}}</div>{% endif %}
+{% if v.portada %}<img class="cover" {% if v.size %}width="{{v.size[0]}}" height="{{v.size[1]}}"{% endif %} src="{{root}}static/portadas/{{v.portada}}" alt="Portada de {{v.titulo}}">{% else %}<div class="cover fallback" aria-hidden="true">{{icon('book-open')}}</div>{% endif %}
 {% endmacro %}
 {% macro meta(v) %}
 {% if v.estado %}<span class="state">{{v.estado}}</span>{% endif %}{% if v.valoracion %} <span>★ {{v.valoracion}}/10</span>{% endif %}
 {% endmacro %}
 {% macro book(v,home=false) %}
-<a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span>{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small><div>{{meta(v)}}</div>{% endif %}</div></a>
+<a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span class="author">{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small><div>{{meta(v)}}</div>{% endif %}</div></a>
 {% endmacro %}
 {% macro select(id,name,options) %}<select id="{{id}}" aria-label="{{name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
 {% macro filters() %}<select id="book" aria-label="Libro"><option value="">Todos los libros</option>{% for v in books.values() %}<option value="{{v.id}}">{{v.titulo}}</option>{% endfor %}</select>{{select('category','Categoría',categories)}}{% endmacro %}
@@ -20,7 +20,7 @@
 <h3>{% if not global %}<span class="number">{{'%02d'|format(number or n)}}</span>{% endif %}{{i.titulo}}</h3><p>{{i.explicacion}}</p>{{example(i.ejemplo)}}
 {% if i.reflexion %}<p>{{i.reflexion}}</p>{% endif %}
 {% elif kind=='frases' %}
-<div class="row"><small>{{i.tipo}}{% if i.tema %} · {{i.tema}}{% endif %}</small><button class="copy" aria-label="Copiar frase" title="Copiar frase">{{icon('copy')}}</button></div>
+<div class="row"><small>{{i.tipo}}{% if i.tema %} · {{i.tema}}{% endif %}</small><button class="copy" aria-live="polite" aria-label="Copiar frase" title="Copiar frase">{{icon('copy')}}</button></div>
 <blockquote>{{i.texto}}</blockquote>{% if i.interpretacion %}<p>{{i.interpretacion}}</p>{% endif %}
 {% else %}
 <small>{{icon('sprout')}} Cambio de hábito</small><h3>{{i.habito}}</h3><p>{{i.accion}}</p>{{example(i.ejemplo)}}{% if i.idea %}<small>Enseñanza · {{i.idea}}</small>{% endif %}

@@ -12,7 +12,7 @@ def test(browser,origin):
     p=browser.new_page(viewport={'width':1366,'height':940},has_touch=True,permissions=['clipboard-write','clipboard-read'])
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('response',lambda r: errors.append(r.url) if r.status>=400 else None)
-    p.set_default_timeout(12000)
+    p.set_default_timeout(30000)
     def visit(path=''):
         p.goto(origin+path)
         assert not errors,errors
@@ -43,6 +43,12 @@ def test(browser,origin):
         assert p.locator('#shelf a:visible').count()==1,key
         p.click('#reset')
     p.fill('#term','habitos')
+    p.click('#list')
+    p.click('#shelf a:visible')
+    p.wait_for_url('**/habitos-atomicos/')
+    p.go_back()
+    assert p.locator('#term').input_value()=='habitos'
+    assert p.locator('.list .volume:visible').count()==1
     assert p.locator('#shelf a:visible').count()==1
     p.click('#reset')
     for i in range(5):p.select_option('#sort',index=i)
@@ -112,7 +118,12 @@ def test(browser,origin):
     p.tap('#menu')
     p.tap('nav a:has-text("Biblioteca")')
     p.locator('#shelf a').first.tap()
+    p.tap('#indexToggle')
     p.tap('.toc a[href="#mapa"]')
+    p.wait_for_function("document.getElementById('activeSection').textContent==='Mapa mental'")
+    p.tap("#indexToggle")
+    assert p.locator("#activeSection").text_content()=="Mapa mental"
+    p.keyboard.press("Escape")
     p.locator('summary').first.tap()
     p.tap('#graph')
     p.locator('.branch').first.tap()

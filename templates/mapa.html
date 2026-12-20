@@ -1,8 +1,8 @@
-<div id="mind">
+<div id="mind" role="region" aria-label="Mapa mental de {{b.titulo}}">
 <div class="row"><div class="buttons"><button id="graph">Mapa</button><button id="outline">Esquema</button></div><div class="buttons" id="controls">
 {% for k,t,i in [('out','Reducir','minus'),('in','Ampliar','plus'),('fit','Ajustar al espacio','grid-2x2'),('center','Centrar mapa','rotate-ccw'),('full','Alternar pantalla completa','maximize')] %}<button id="{{k}}" title="{{t}}" aria-label="{{t}}">{{icon(i)}}</button>{% endfor %}</div></div>
-<div id="viewport" tabindex="0" aria-label="Mapa desplazable"><div id="canvas"><div id="tree"></div></div></div>
-<div id="info" aria-live="polite">Elige una rama para explorar sus ideas. Arrastra para recorrer el mapa.</div>
+<div id="viewport" role="region" tabindex="0" aria-label="Mapa desplazable"><div id="canvas"><div id="tree"></div></div></div>
+<div id="info" tabindex="0" aria-live="polite">Elige una rama para explorar sus ideas. Arrastra para recorrer el mapa.</div>
 <div id="hierarchy">{% for branch in b.ramas %}<details><summary>{{branch.titulo}}</summary><div>{% for n in branch.ideas %}<a href="#idea-{{n}}">{{b.ideas[n-1].titulo}} →</a>{% endfor %}</div></details>{% endfor %}</div>
 </div>
 <script defer src="{{root}}static/map.js"></script>

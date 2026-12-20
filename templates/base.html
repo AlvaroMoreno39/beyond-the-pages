@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 {% set desc = (b.review.intro if route.startswith('reviews/') else b.html|striptags|truncate(160) if b else 'Una biblioteca de conocimientos para toda la vida. Libros, enseñanzas, hábitos y reseñas.') %}
 <title>{{title}} · Beyond the Pages</title>
 <meta name="description" content="{{desc}}"><meta property="og:title" content="{{title}} · Beyond the Pages"><meta property="og:description" content="{{desc}}"><meta property="og:type" content="{{'article' if b else 'website'}}">
 {% if site %}<link rel="canonical" href="{{url}}"><meta property="og:url" content="{{url}}"><meta property="og:image" content="{{site}}/static/libros.webp">{% endif %}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('btp.theme')||'light'}catch{}</script>
+{% for font in ['newsreader','dm-sans'] %}<link rel="preload" href="{{root}}static/{{font}}-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{% endfor %}
 <link rel="stylesheet" href="{{root}}static/site.css"><link rel="icon" href="{{root}}static/icons/book-open.svg">
 <script defer src="{{root}}static/data.js"></script><script defer src="{{root}}static/site.js"></script>
 </head><body data-root="{{root}}" data-id="{{b.id if b else ''}}">
@@ -15,9 +16,9 @@
 <nav id="nav" aria-label="Principal">{% for k in ['','biblioteca','ensenanzas','reviews','repaso'] %}<a href="{{root}}{{k+'/' if k else ''}}" {% if current==k %}aria-current="page"{% endif %}>{{nav[k]}}</a>{% endfor %}</nav>
 <div class="tools">
 <button id="search" aria-label="Buscar en todo el sitio" title="Buscar">{{icon('search')}}</button>
-<button id="theme" aria-label="Cambiar tema" title="Cambiar tema">{{icon('moon')}}{{icon('sun')}}</button>
+<button id="theme" aria-pressed="false" aria-label="Cambiar tema" title="Cambiar tema">{{icon('moon')}}{{icon('sun')}}</button>
 <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav">{{icon('menu')}}{{icon('x')}}</button></div></div></header>
-<dialog id="finder" aria-label="Buscar en la biblioteca"><div class="row">{{icon('search')}}<input type="search" autofocus id="query" placeholder="Libros, autores, ideas…" aria-label="Buscar en todo el sitio"><button aria-label="Cerrar" id="close">{{icon('x')}}</button></div><div id="results"></div></dialog>
+<dialog id="finder" aria-label="Buscar en la biblioteca"><div class="row">{{icon('search')}}<input type="search" autofocus id="query" autocomplete="off" placeholder="Libros, autores, ideas…" aria-label="Buscar en todo el sitio"><button aria-label="Cerrar" id="close">{{icon('x')}}</button></div><div id="results" aria-label="Resultados" role="region"></div></dialog>
 <main id="main">{% block hero %}{% endblock %}<div class="wrap content">{% if route in nav and route %}<h1>{{'Enseñanzas' if route in ['practica','frases'] else title}}</h1>{% endif %}{% block body %}{% endblock %}</div></main>
 <footer><div class="wrap row"><a class="brand" href="{{root}}">{{icon('book-open')}} Beyond the Pages</a><a href="{{root}}estadisticas/">Estadísticas</a><a href="{{root}}sobre-mi/">Sobre mí</a><a href="#main">Volver arriba ↑</a></div></footer>
 </body></html>

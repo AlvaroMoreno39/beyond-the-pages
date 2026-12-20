@@ -2,7 +2,7 @@
 {
   const b=books[id], mind=$('mind'), tree=$('tree'), view=$('viewport'), canvas=$('canvas')
   const opened=new Set()
-  let scale=1,fitMode=true,centerX,centerY,width,height,selection=null
+  let scale=1,width,height,selection=null,compact=false,mode="auto"
   const lines=document.createElementNS('http://www.w3.org/2000/svg','svg')
   lines.setAttribute('aria-hidden','true')
   tree.append(lines)
@@ -17,8 +17,8 @@
   const main=node(b.titulo,'central',()=>{
     $('info').textContent=b.repaso||b.titulo
     opened.clear()
-    fitMode=true
-    layout()
+    mode='auto'
+    layout(main)
   })
   main.title='Contraer todas las ramas'
   const branches=b.ramas.map((g,i)=>{
@@ -27,21 +27,23 @@
       if(opened.has(i))opened.delete(i)
       else opened.add(i)
       $('info').textContent=g.detalle||g.titulo
-      fitMode=true
-      layout()
+      mode='auto'
+      layout(head)
+      if(!opened.has(i)&&!reduced.matches)tree.animate([{opacity:.55},{opacity:1}],{duration:180})
       if(opened.has(i)){
-        if(scale<.76){resize(.85,head)}
         leaves.forEach(appear)
       }
     })
     const leaves=g.ideas.map(n=>{
       const idea=b.ideas[n-1]
       const leaf=node(idea.titulo,'twig'+tone,()=>{
-        selection?.classList.remove('selected')
+        if(selection)pressed(selection,false)
         selection=leaf
-        leaf.classList.add('selected')
+        pressed(leaf,true)
+        if(scale<.9){mode='manual';resize(1,leaf)}
         $('info').innerHTML='<b>'+esc(idea.titulo)+'</b> · '+esc(idea.explicacion)+(idea.ejemplo?' '+esc(idea.ejemplo):'')
       })
+      pressed(leaf,false)
       return leaf
     })
     return {head,leaves,side:i%2?1:-1}
@@ -53,29 +55,48 @@
   }
   function connect(a,z,sign,i){
     const x=a.cx+sign*a.offsetWidth/2,x2=z.cx-sign*z.offsetWidth/2,mid=(x+x2)/2
+    line(`M${x} ${a.cy} C${mid} ${a.cy},${mid} ${z.cy},${x2} ${z.cy}`,i)
+  }
+  function line(d,i){
     const path=document.createElementNS(lines.namespaceURI,'path')
-    path.setAttribute('d',`M${x} ${a.cy} C${mid} ${a.cy},${mid} ${z.cy},${x2} ${z.cy}`)
+    path.setAttribute('d',d)
     path.setAttribute('class','tone'+(i%4))
     lines.append(path)
   }
-  function layout(){
-    if(!view.clientWidth)return
-    lines.replaceChildren()
-    const sides=[-1,1].map(side=>branches.filter(g=>g.side===side))
+  // A vertical spine keeps labels at reading size on narrow screens.
+  function vertical(){
+    width=view.clientWidth
+    let y=14
+    function row(el,left){
+      place(el,left+el.offsetWidth/2,y+el.offsetHeight/2)
+      y+=el.offsetHeight+14
+    }
+    function join(parent,child,rail,i){
+      const x=child.cx-child.offsetWidth/2
+      line(`M${rail} ${parent.cy+parent.offsetHeight/2} V${child.cy-10} Q${rail} ${child.cy} ${rail+10} ${child.cy} H${x}`,i)
+    }
+    row(main,10)
     branches.forEach(({head,leaves},i)=>{
-      head.setAttribute('aria-expanded',opened.has(i))
-      leaves.forEach(el=>el.hidden=!opened.has(i))
+      row(head,34)
+      join(main,head,19,i)
+      for(const leaf of leaves.filter(el=>!el.hidden)){
+        row(leaf,58)
+        join(head,leaf,43,i)
+      }
     })
+    height=y
+  }
+  function radial(){
+    const sides=[-1,1].map(side=>branches.filter(g=>g.side===side))
     for(const g of branches){
       g.span=Math.max(138,g.head.offsetHeight+32,g.leaves.reduce((s,el)=>s+(el.hidden?0:el.offsetHeight+14),0)+12)
     }
     const size=side=>side.reduce((n,g)=>n+g.span,0)
     const extent=side=>side.some(g=>!g.leaves[0]?.hidden&&g.leaves.length)?550:316
-    centerX=extent(sides[0])
+    const centerX=extent(sides[0])
     width=centerX+extent(sides[1])
-    height=Math.max(320,...sides.map(size))+20
-    centerY=height/2
-    tree.style.width=width+'px';tree.style.height=height+'px'
+    height=Math.max(320,main.offsetHeight+26,...sides.map(size))+20
+    const centerY=height/2
     place(main,centerX,centerY)
     for(const side of sides){
       let top=centerY-size(side)/2
@@ -93,36 +114,71 @@
         top+=g.span
       }
     }
-    if(fitMode)fit()
-    else resize(scale)
+  }
+  function layout(anchor){
+    if(!view.clientWidth)return
+    const oldY=anchor?.cy*scale-view.scrollTop,previous=focusPoint()
+    lines.replaceChildren()
+    const wasCompact=compact
+    compact=view.clientWidth<624
+    if(wasCompact!==compact)mode='auto'
+    tree.classList.toggle('compact',compact)
+    if(compact)tree.style.width=view.clientWidth+'px'
+    if(anchor&&selection){pressed(selection,false);selection=null}
+    branches.forEach(({head,leaves},i)=>{
+      head.setAttribute('aria-expanded',opened.has(i))
+      leaves.forEach(el=>el.hidden=!opened.has(i))
+    })
+    if(compact)vertical()
+    else radial()
+    tree.style.width=width+'px'
+    tree.style.height=height+'px'
+    if(mode==='fit')fit()
+    else if(mode==='manual')resize(scale,selection||previous)
+    else if(selection)resize(1,selection)
+    else if(compact){
+      const top=anchor&&anchor!==main?Math.max(0,anchor.cy-Math.min(oldY||60,80)):0
+      resize(1,{cx:width/2,cy:top+view.clientHeight/2})
+    }else{
+      const s=Math.min(1.15,view.clientWidth/width,view.clientHeight/height)
+      const focus=anchor&&anchor!==main&&s<.94?anchor:main
+      resize(Math.max(.94,s),focus)
+    }
   }
   function resize(s,focus){
     scale=s
     const w=view.clientWidth,h=view.clientHeight
-    canvas.style.width=width*s+w+'px'
-    canvas.style.height=height*s+h+'px'
+    const x=compact?Math.max(0,w-width*s)/2:w/2
+    const y=compact?Math.max(0,h-height*s)/2:h/2
+    canvas.style.width=width*s+2*x+'px'
+    canvas.style.height=height*s+2*y+'px'
     tree.style.transform='scale('+s+')'
-    tree.style.left=w/2+'px';tree.style.top=h/2+'px'
-    view.scrollTo((focus?.cx??width/2)*s,(focus?.cy??height/2)*s)
+    tree.style.left=x+'px';tree.style.top=y+'px'
+    view.scrollTo((focus?.cx??width/2)*s+x-w/2,(focus?.cy??height/2)*s+y-h/2)
     $('in').disabled=s>=2
     $('out').disabled=s<=.35
     $('fit').title='Ajustar al espacio · '+Math.round(s*100)+' %'
   }
   function fit(){
-    fitMode=true
+    mode='fit'
     resize(Math.min(1.15,view.clientWidth/width,view.clientHeight/height))
   }
+  function focusPoint(){
+    return {cx:(view.scrollLeft+view.clientWidth/2-tree.offsetLeft)/scale,
+            cy:(view.scrollTop+view.clientHeight/2-tree.offsetTop)/scale}
+  }
   $('fit').onclick=fit
-  $('center').onclick=()=>resize(scale,main)
+  $('center').onclick=()=>{mode='auto';layout(main)}
   for(const [key,step] of [['in',.2],['out',-.2]])$(key).onclick=()=>{
-    fitMode=false
-    resize(Math.max(.35,Math.min(2,scale+step)),{cx:view.scrollLeft/scale,cy:view.scrollTop/scale})
+    mode='manual'
+    resize(Math.max(.35,Math.min(2,scale+step)),focusPoint())
   }
   function graph(on){
     pressed($('graph'),on);pressed($('outline'),!on)
     $('hierarchy').hidden=on
     for(const el of [view,$('info'),$('controls')])el.hidden=!on
-    if(on){layout();if(view.clientWidth<540)resize(.91,main)}
+    if(on)layout()
+    else exit()
   }
   $('graph').onclick=()=>graph(true)
   $('outline').onclick=()=>graph(false)
@@ -132,10 +188,19 @@
       try{await mind.requestFullscreen();return}catch{}
     }
     mind.classList.toggle('expanded')
+    syncFull()
   }
+  function syncFull(){
+    const full=Boolean(document.fullscreenElement)||mind.classList.contains('expanded')
+    $('full').setAttribute('aria-label',full?'Salir de pantalla completa':'Pantalla completa')
+    pressed($('full'),full)
+    for(const sibling of all('header,footer,aside,.lead,.content>.more,.prose>section:not(#mapa)'))sibling.inert=full
+  }
+  document.addEventListener('fullscreenchange',syncFull)
   function exit(){
     if(document.fullscreenElement)document.exitFullscreen()
     mind.classList.remove('expanded')
+    syncFull()
   }
   $('hierarchy').onclick=e=>{if(e.target.closest('a'))exit()}
   addEventListener('keydown',e=>{if(e.key==='Escape')exit()})
@@ -149,6 +214,12 @@
   view.onpointermove=e=>{if(drag)view.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)}
   view.onlostpointercapture=()=>drag=null
   graph(innerWidth>=640)
-  new ResizeObserver(layout).observe(view)
-  document.fonts.ready.then(layout)
+  let previousWidth=0,previousHeight=0
+  new ResizeObserver(()=>{
+    if(!view.clientWidth||previousWidth===view.clientWidth&&previousHeight===view.clientHeight)return
+    previousWidth=view.clientWidth
+    previousHeight=view.clientHeight
+    layout()
+  }).observe(view)
+  document.fonts.ready.then(()=>layout())
 }

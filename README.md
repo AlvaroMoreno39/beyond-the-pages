@@ -2,7 +2,7 @@
 
 [Abrir Beyond the Pages](https://alvaromoreno39.github.io/beyond-the-pages/)
 
-Una biblioteca de conocimientos para toda la vida. El sitio es de consulta. Las fichas, reseñas y propuestas de aplicación se editan únicamente en los archivos del repositorio. La única preferencia que guarda esta versión en el navegador es el tema visual.
+Una biblioteca de conocimientos para toda la vida. El sitio es de consulta. Las fichas, reseñas y propuestas de aplicación se editan únicamente en los archivos del repositorio. El tema se guarda en el navegador. Los filtros, la vista de la biblioteca y la tarjeta de repaso se conservan en la entrada del historial para que puedas volver atrás.
 
 ## Recuperar notas de la versión anterior
 
@@ -11,7 +11,7 @@ Si utilizaste la primera versión, tus apuntes y hábitos permanecen en el almac
 **No subas tus notas privadas al repositorio.** La web, el código, los borradores y el historial de Git son públicos.
 
 
-El sitio se compila con Python 3.12, Jinja, Markdown y YAML. Un solo proceso valida las fichas, crea páginas HTML enlazables y construye el índice compartido que usan los filtros, el repaso y las estadísticas. Este generador pequeño permite reutilizar los mismos datos en HTML y JavaScript sin instalar Ruby ni extensiones de Jekyll. GitHub Pages solo sirve archivos estáticos. Las fuentes, los iconos y las imágenes están incluidos.
+El sitio se compila con Python 3.12, Jinja, Markdown, YAML y Pillow. La compilación reserva el espacio de las portadas y genera una versión de 480 píxeles de la ilustración para móviles. Un solo proceso valida las fichas, crea páginas HTML enlazables y construye el índice compartido que usan los filtros, el repaso y las estadísticas. Este generador pequeño permite reutilizar los mismos datos en HTML y JavaScript sin instalar Ruby ni extensiones de Jekyll. GitHub Pages solo sirve archivos estáticos. Las fuentes, los iconos y las imágenes están incluidos.
 
 ## Publicar desde el navegador
 
@@ -52,7 +52,7 @@ En Windows activa el entorno con `.venv\Scripts\Activate.ps1`. Abre http://local
 | `templates/` | Base, componentes compartidos en ui.html y vistas |
 | `static/site.css` | Colores de los dos temas, componentes, adaptación móvil y movimiento |
 | `static/site.js` y `static/map.js` | Búsqueda, filtros, repaso y mapas |
-| `build.py`, `check.py` y `test_browser.py` | Compilación, comprobación de enlaces y pruebas funcionales |
+| `build.py`, `check.py`, `test_browser.py` y `test_layout.py` | Compilación, comprobación de enlaces y pruebas funcionales |
 
 ### Añadir un libro desde GitHub
 
@@ -92,9 +92,12 @@ Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente d
 python -m pip install playwright
 python -m playwright install chromium
 python test_browser.py
+python test_layout.py --screenshots
 ```
 
-La prueba usa Chromium del sistema si está disponible y sirve el sitio bajo un subdirectorio local. Verifica los tres anchos, la conservación de la clave antigua, navegación, filtros, búsqueda, copia, mapas y repaso. Adapta los recuentos y textos esperados si cambias los libros. Ante un fallo de compilación comprueba las sangrías YAML, identificadores, fechas, archivos de portada y referencias del mapa.
+La prueba de interacción usa Chromium del sistema si está disponible y sirve el sitio bajo un subdirectorio local. Verifica tres anchos, el regreso a la lista filtrada, el índice móvil, la conservación de la clave antigua, navegación, filtros, búsqueda, copia, mapas y repaso. Adapta los recuentos y textos esperados si cambias los libros. Ante un fallo de compilación comprueba las sangrías YAML, identificadores, fechas, archivos de portada y referencias del mapa.
+
+La prueba de composición recorre las páginas en modo claro y oscuro a 320, 375, 393, 430, 768, 1024, 1440 y 1920 píxeles. Comprueba desbordamientos, solapamientos y áreas táctiles. Con `--screenshots` guarda capturas del área visible en la carpeta temporal que imprime al arrancar. Revisa las imágenes y prueba también con gestos y teclado. La opción `--stress-only` ejecuta solo los casos de títulos largos, reseña de prueba y estanterías de 1, 2, 7 y 11 libros, en una copia temporal que queda fuera de la publicación.
 
 ## Fuentes y créditos
 

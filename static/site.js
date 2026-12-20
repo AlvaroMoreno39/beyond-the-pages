@@ -13,23 +13,53 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function appear(el){
   if(!reduced.matches)el.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:210})
 }
-$('theme').onclick=()=>{
-  const d=document.documentElement.dataset
-  d.theme=d.theme==='dark'?'light':'dark'
-  try{localStorage.setItem('btp.theme',d.theme)}catch{}
+function theme(value){
+  document.documentElement.dataset.theme=value
+  pressed($('theme'),value==='dark')
 }
+theme(document.documentElement.dataset.theme||'light')
+$('theme').onclick=()=>{
+  const value=document.documentElement.dataset.theme==='dark'?'light':'dark'
+  theme(value)
+  try{localStorage.setItem('btp.theme',value)}catch{}
+}
+addEventListener('pageshow',()=>{
+  try{theme(localStorage.getItem('btp.theme')||'light')}catch{}
+})
+const narrow=matchMedia('(max-width:900px)')
 function menu(open){
   $('nav').classList.toggle('open',open)
   $('menu').setAttribute('aria-expanded',open)
-  if(open)$('nav').querySelector('a').focus()
+  if(open)$('nav').querySelector('a').focus({preventScroll:true})
 }
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
-document.addEventListener('click',e=>{if(!e.target.closest('nav,#menu'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}})
+narrow.addEventListener('change',()=>menu(false))
+for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+  if(!e.target.closest('nav,#menu')||event==='click'&&e.target.closest('nav a'))menu(false)
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}
+})
+// Keep form values in this history entry only, including after a non-cached Back.
+const saved=history.state?.libraryView||{}
+function remember(values){
+  Object.assign(saved,values)
+  history.replaceState({...history.state,libraryView:saved},'')
+}
+function restore(fields){
+  for(const field of fields){
+    const value=saved[field.id]
+    if(value!=null&&(field.tagName!=='SELECT'||[...field.options].some(o=>o.value===value)))field.value=value
+  }
+}
+function rememberFields(fields){
+  remember(Object.fromEntries(fields.map(el=>[el.id,el.value])))
+}
+const behavior=()=>reduced.matches?'instant':'smooth'
 const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo].join(' ')
 const groups=[['Libros y autores',library.map(b=>[b.titulo,b.autor,url(b),norm([b.titulo,b.autor,...b.categorias,b.isbn].join(' '))])]]
 for(const [title,entries] of [['Enseñanzas',ideas],['Frases',quotes],['Aplicaciones prácticas',actions]]){
-  groups.push([title,entries.map(({b,item:i,n,k})=>[i.titulo||i.texto||i.habito,b.titulo,url(b)+(k==='ideas'?'#idea-'+(n+1):k==='frases'?'#frase-'+(n+1):'#accion-'+i.id),norm(terms(i))])])
+  groups.push([title,entries.map(({b,item:i,n,k})=>[i.titulo||i.texto||i.habito,b.titulo,url(b)+(k==='ideas'?'#idea-'+(n+1):k==='frases'?'#frase-'+(n+1):'#accion-'+i.id),norm(terms(i)+' '+b.titulo+' '+b.autor)])])
 }
 function search(){
   const q=norm($('query').value)
@@ -41,6 +71,14 @@ function search(){
 }
 $('search').onclick=()=>{$('finder').showModal();search();$('query').select()}
 $('query').oninput=search
+$('query').onkeydown=e=>{
+  if(!e.isComposing&&['Enter','ArrowDown'].includes(e.key)){
+    e.preventDefault()
+    const first=$('results').querySelector('a')
+    if(e.key==='Enter')first?.click()
+    else first?.focus()
+  }
+}
 $('close').onclick=()=>$('finder').close()
 $('results').onclick=e=>{if(e.target.closest('a'))$('finder').close()}
 if($('featured')){
@@ -56,15 +94,44 @@ if($('featured')){
 const matches=(name,value)=>!$(name).value||[value].flat().includes($(name).value)
 function count(n){$('count').textContent=n?(n===1?'1 resultado':n+' resultados'):'Sin resultados'}
 function bind(name,fn){
-  const fields=all('#'+name+' input, #'+name+' select').filter(el=>el.id!=='sort')
+  const controls=all('#'+name+' input, #'+name+' select')
+  const fields=controls.filter(el=>el.id!=='sort')
+  restore(controls)
   function run(){
     $('reset').hidden=!fields.some(el=>el.value)
     fn()
+    syncLabels()
   }
-  $(name).oninput=run
-  $('reset').onclick=()=>{fields.forEach(el=>el.value='');run()}
+  function change(){
+    rememberFields(controls)
+    run()
+  }
+  $(name).oninput=change
+  $('reset').onclick=()=>{
+    fields.forEach(el=>el.value='')
+    change()
+    $('term').focus({preventScroll:true})
+  }
+  addEventListener('pageshow',()=>{restore(controls);run()})
   run()
-  return run
+  return change
+}
+// Native pickers keep iOS keyboard and touch behavior. The label can wrap.
+const selects=all('.filters select')
+for(const field of selects){
+  const box=document.createElement('span')
+  box.className='picker'
+  const label=document.createElement('span')
+  label.setAttribute('aria-hidden','true')
+  field.before(box)
+  box.append(label,field)
+}
+function syncLabels(){
+  for(const field of selects){
+    field.previousElementSibling.textContent=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
+    field.parentElement.hidden=field.hidden
+    field.parentElement.classList.toggle('chosen',field.selectedIndex>0)
+  }
 }
 if($('shelf')){
   $('category').value=params.get('categoria')||''
@@ -84,8 +151,8 @@ if($('shelf')){
     pressed($('grid'),grid)
     pressed($('list'),!grid)
   }
-  layout(true)
-  for(const key of ['list','grid'])$(key).onclick=()=>layout(key==='grid')
+  layout(saved.grid!==false)
+  for(const key of ['list','grid'])$(key).onclick=()=>{remember({grid:key==='grid'});layout(saved.grid)}
 }
 if($('filters')){
   const entries=all('[data-from]').map(el=>{
@@ -114,8 +181,9 @@ if($('filters')){
     count(n)
   })
   for(const btn of tabs)btn.onclick=()=>{
+    if(tab===btn.dataset.tab)return
     select(btn.dataset.tab)
-    history.replaceState(null,'','?tipo='+tab)
+    history.replaceState(history.state,'','?tipo='+tab)
     run()
     appear(document.querySelector('.collection'))
   }
@@ -123,17 +191,23 @@ if($('filters')){
 for(const el of all('.copy'))el.onclick=async()=>{
   const block=el.closest('article').querySelector('blockquote')
   const old=el.innerHTML
+  const name=el.getAttribute('aria-label')
   try{await navigator.clipboard.writeText(block.textContent);el.textContent='Copiada ✓'}
   catch{getSelection().selectAllChildren(block);el.textContent='Texto seleccionado'}
+  el.setAttribute('aria-label',el.textContent)
   el.disabled=true
-  setTimeout(()=>{el.innerHTML=old;el.disabled=false},1800)
+  setTimeout(()=>{el.innerHTML=old;el.setAttribute('aria-label',name);el.disabled=false},1800)
 }
 if($('study')){
   let current
   if(books[params.get('id')])$('book').value=params.get('id')
-  function draw(){
+  restore(selects)
+  function draw(resume=false){
+    syncLabels()
+    $('reveal').setAttribute('aria-expanded',false)
     const a=[$('kind').value==='Frases'?[]:ideas,$('kind').value==='Enseñanzas'?[]:quotes].flat().filter(({b})=>matches('book',b.id)&&matches('category',b.categorias))
-    current=random(a,current)
+    current=(resume&&a.find(x=>x.b.id===saved.flashBook&&x.k===saved.flashKind&&x.n===saved.flashIndex))||random(a,current)
+    if(current)remember({flashBook:current.b.id,flashKind:current.k,flashIndex:current.n})
     $('reveal').hidden=!current
     $('next').hidden=a.length<2
     if(!current){$('flash').textContent='No hay tarjetas para esta selección.';return}
@@ -143,11 +217,12 @@ if($('study')){
     $('reveal').textContent='Mostrar respuesta'
     appear($('flash'))
   }
-  draw()
-  $('next').onclick=draw
-  all('#study select').forEach(el=>el.onchange=draw)
+  draw(true)
+  $('next').onclick=()=>draw()
+  selects.forEach(el=>el.onchange=()=>{rememberFields(selects);draw()})
   $('reveal').onclick=()=>{
     $('answer').hidden=!$('answer').hidden
+    $('reveal').setAttribute('aria-expanded',!$('answer').hidden)
     $('question').hidden=!$('answer').hidden
     $('reveal').textContent=$('answer').hidden?'Mostrar respuesta':'Ver pregunta'
     appear($('answer').hidden?$('question'):$('answer'))
@@ -166,15 +241,63 @@ if($('study')){
   }
   if(params.get('minutos')==='5')$('timer').click()
 }
+// Smooth in-page jumps only. Keep native fragment history and Back restoration.
+let endJump
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduced.matches)return
+  const a=e.target.closest('a[href^="#"]')
+  if(!a||!$(a.hash.slice(1)))return
+  document.documentElement.classList.add('jump')
+  clearTimeout(endJump)
+  endJump=setTimeout(()=>document.documentElement.classList.remove('jump'),1100)
+})
 if(document.querySelector('.toc')){
-  const links=all('.toc a')
+  const toggle=$('indexToggle'),links=all('.toc a'),aside=toggle.parentNode
+  const close=()=>toggle.setAttribute('aria-expanded','false')
+  toggle.onclick=()=>{
+    if(toggle.getAttribute('aria-expanded')==='true')return close()
+    track()
+    const top=aside.getBoundingClientRect().top
+    if(top+aside.offsetHeight+$('sections').offsetHeight>innerHeight)
+      window.scrollBy({top,behavior:'instant'})
+    toggle.setAttribute('aria-expanded','true')
+  }
+  document.addEventListener('click',e=>{if(!toggle.contains(e.target))close()})
+  document.addEventListener('focusin',e=>{if(!aside.contains(e.target))close()})
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus()}
+  })
+  narrow.addEventListener('change',close)
   function track(){
-    const active=links.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<=135).pop()||links[0]
-    if(!active||active.hasAttribute('aria-current'))return
-    links.forEach(a=>a.removeAttribute('aria-current'))
-    active.setAttribute('aria-current','location')
-    if(innerWidth<901)active.parentElement.scrollLeft=active.offsetLeft-16
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-3
+    const threshold=narrow.matches?aside.offsetHeight+100:112
+    const active=atEnd?links.at(-1):links.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<=threshold).pop()||links[0]
+    if(!active)return
+    if(!active.hasAttribute('aria-current')){
+      links.forEach(a=>a.removeAttribute('aria-current'))
+      active.setAttribute('aria-current','location')
+      $('activeSection').textContent=active.textContent
+    }
   }
   addEventListener('scroll',track,{passive:true})
+  addEventListener('pageshow',track)
+  new ResizeObserver(track).observe(document.querySelector('.reader .prose'))
+  const target=$(location.hash.slice(1))
+  let align=target&&performance.getEntriesByType('navigation')[0]?.type==='navigate'
+  if(align){
+    const cancel=()=>{align=false}
+    for(const event of ['pointerdown','wheel','keydown','hashchange'])
+      addEventListener(event,cancel,{once:true,passive:true})
+  }
+  document.fonts.ready.then(()=>{
+    if(align)target.scrollIntoView({behavior:'instant'})
+    track()
+  })
   track()
+}
+for(const entry of all('.collection .entry, #featured')){
+  entry.addEventListener('click',event=>{
+    if(event.target.closest('a,button')||getSelection()?.toString())return
+    entry.querySelector('a.source')?.click()
+  })
 }
