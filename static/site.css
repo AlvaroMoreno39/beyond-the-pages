@@ -12,7 +12,6 @@
  --yellow:#2d2e25;--gold:#ecd27e;--pink:#30272b;--rose:#ecafbf;--focus:#f8d079;--sky:#93b4d2;--purple:#c7a6da;--shade:#0005;--veil:#0009
 }
 @keyframes enter{from{opacity:.45}}
-@keyframes turn{from{opacity:.3;transform:rotate(-50deg)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.jump{scroll-behavior:smooth}
@@ -30,14 +29,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 DM,sans-serif;
 body,header,footer,.hero,.entry,.part,.jacket,#flash,.toc{transition:background-color var(--ease),color var(--ease),border-color var(--ease)}
 [hidden],#menu,#theme svg+svg,[data-theme=dark] #theme svg:first-child,#menu svg+svg,#menu[aria-expanded=true] svg:first-child{display:none!important}
 [data-theme=dark] #theme svg+svg,#menu[aria-expanded=true] svg+svg{display:block!important}
-#theme svg{animation:turn 240ms ease}
 button,input,select{font:inherit;color:inherit;max-width:100%}
 input,select{min-width:0}
 button,summary,select{cursor:pointer}
 a,button,input,select,summary,.cover,.jacket{transition:color var(--ease),background-color var(--ease),box-shadow var(--ease),transform var(--ease),border-color var(--ease)}
 button,a{color:inherit;text-decoration:none}
 button{border:0;background:none;padding:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px}
-button:hover,button[aria-pressed=true],summary:hover,.toc a:hover,.toc [aria-current]{background:var(--tint);color:var(--green)}
+button:hover,button[aria-pressed=true]:not(#theme),summary:hover,.toc a:hover,.toc [aria-current]{background:var(--tint);color:var(--green)}
 button:disabled{opacity:.65;cursor:default}
 button:active:not(:disabled),.btn:active{transform:translateY(1px)}
 a:hover,.prose p a,small a{text-decoration:underline;text-underline-offset:4px;color:var(--green)}

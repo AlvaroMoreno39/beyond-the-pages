@@ -21,6 +21,10 @@ theme(document.documentElement.dataset.theme||'light')
 $('theme').onclick=()=>{
   const value=document.documentElement.dataset.theme==='dark'?'light':'dark'
   theme(value)
+  if(!reduced.matches){
+    const icon=value==='dark'?$('theme').lastElementChild:$('theme').firstElementChild
+    icon.animate([{transform:'rotate(-20deg)'},{transform:'rotate(0)'}],{duration:180,easing:'ease-out'})
+  }
   try{localStorage.setItem('btp.theme',value)}catch{}
 }
 addEventListener('pageshow',()=>{
