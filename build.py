@@ -1,5 +1,6 @@
 """Generate independent HTML pages and the shared search index."""
 import json, os, re, shutil
+from zlib import crc32
 from collections import Counter
 from pathlib import Path
 from datetime import date
@@ -75,7 +76,9 @@ active=[b for b in books.values() if b.get('estado') in ('Leyendo','Releyendo')]
 done=sorted([b for b in books.values() if b.get('estado')=='Terminado'],key=lambda b:b.get('fin') or '',reverse=True)
 index = {k:{x:y for x,y in b.items() if x not in ('html','review')} for k,b in books.items()}
 (out/'static/data.js').write_text('const books='+json.dumps(index,ensure_ascii=False,default=str))
-env.globals.update(nav=nav,books=books,reviews=reviews,active=active,done=done,states=states,categories=categories,
+versions = {name: format(crc32((out/'static'/name).read_bytes()), '08x')
+            for name in ('site.css','site.js','data.js','map.js')}
+env.globals.update(versions=versions,nav=nav,books=books,reviews=reviews,active=active,done=done,states=states,categories=categories,
  counts=Counter(c for b in books.values() for c in b['categorias']),
  years=Counter(b['fin'][:4] for b in done if b.get('fin')),
  totals={f:sum(len(b[f]) for b in books.values()) for f in ('ideas','frases','acciones')},

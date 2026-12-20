@@ -5,4 +5,4 @@
 <div id="info" tabindex="0" aria-live="polite">Elige una rama para explorar sus ideas. Arrastra para recorrer el mapa.</div>
 <div id="hierarchy">{% for branch in b.ramas %}<details><summary>{{branch.titulo}}</summary><div>{% for n in branch.ideas %}<a href="#idea-{{n}}">{{b.ideas[n-1].titulo}} →</a>{% endfor %}</div></details>{% endfor %}</div>
 </div>
-<script defer src="{{root}}static/map.js"></script>
+<script defer src="{{root}}static/map.js?v={{versions['map.js']}}"></script>

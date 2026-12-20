@@ -14,20 +14,17 @@ function appear(el){
   if(!reduced.matches)el.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:210})
 }
 function theme(value){
-  document.documentElement.dataset.theme=value
+  if(document.documentElement.dataset.theme!==value)document.documentElement.dataset.theme=value
   pressed($('theme'),value==='dark')
 }
 theme(document.documentElement.dataset.theme||'light')
 $('theme').onclick=()=>{
   const value=document.documentElement.dataset.theme==='dark'?'light':'dark'
   theme(value)
-  if(!reduced.matches){
-    const icon=value==='dark'?$('theme').lastElementChild:$('theme').firstElementChild
-    icon.animate([{transform:'rotate(-20deg)'},{transform:'rotate(0)'}],{duration:180,easing:'ease-out'})
-  }
   try{localStorage.setItem('btp.theme',value)}catch{}
 }
-addEventListener('pageshow',()=>{
+addEventListener('pageshow',event=>{
+  if(!event.persisted)return
   try{theme(localStorage.getItem('btp.theme')||'light')}catch{}
 })
 const narrow=matchMedia('(max-width:900px)')

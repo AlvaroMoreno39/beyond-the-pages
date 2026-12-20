@@ -6,8 +6,8 @@
 {% if site %}<link rel="canonical" href="{{url}}"><meta property="og:url" content="{{url}}"><meta property="og:image" content="{{site}}/static/libros.webp">{% endif %}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('btp.theme')||'light'}catch{}</script>
 {% for font in ['newsreader','dm-sans'] %}<link rel="preload" href="{{root}}static/{{font}}-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{% endfor %}
-<link rel="stylesheet" href="{{root}}static/site.css"><link rel="icon" href="{{root}}static/icons/book-open.svg">
-<script defer src="{{root}}static/data.js"></script><script defer src="{{root}}static/site.js"></script>
+<link rel="stylesheet" href="{{root}}static/site.css?v={{versions['site.css']}}"><link rel="icon" href="{{root}}static/icons/book-open.svg">
+<script defer src="{{root}}static/data.js?v={{versions['data.js']}}"></script><script defer src="{{root}}static/site.js?v={{versions['site.js']}}"></script>
 </head><body data-root="{{root}}" data-id="{{b.id if b else ''}}">
 <a class="skip" href="#main">Saltar al contenido</a>
 {% set current='biblioteca' if route.startswith('libros/') else 'reviews' if route.startswith('reviews/') else 'ensenanzas' if route in ('mapas','frases','practica') else route %}

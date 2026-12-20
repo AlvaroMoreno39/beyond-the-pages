@@ -22,6 +22,18 @@ def test(browser,origin):
     p.click('#theme')
     p.reload()
     assert p.locator('html').get_attribute('data-theme')=='dark'
+    # Exercise short and tall pages with classic scrollbars enabled.
+    for mode in ('dark','light'):
+        if mode=='light':
+            p.click('#theme')
+        positions=[]
+        for path in ('biblioteca/','reviews/','ensenanzas/'):
+            visit(path)
+            icon=p.locator('#theme svg:visible')
+            assert icon.count()==1
+            assert 'lucide-'+('sun' if mode=='dark' else 'moon') in icon.get_attribute('class')
+            positions.append(icon.bounding_box())
+        assert all(rect==positions[0] for rect in positions),positions
     p.click('#search')
     p.fill('#query','ESCUCHA con atencion')
     p.locator('#results a').first.click()
@@ -136,7 +148,7 @@ if __name__=='__main__':
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+            browser=pw.chromium.launch(executable_path=shutil.which('chromium'),ignore_default_args=['--hide-scrollbars'])
             test(browser,'http://127.0.0.1:%s/_site/'%server.server_port)
             browser.close()
     finally:server.shutdown()
