@@ -1,0 +1,8 @@
+{% extends 'coleccion.html' %}{% block entries %}
+{% for v in books.values() %}{% for i in v.ideas %}
+<article class="panel yellow" data-from="{{v.id}}" data-n="{{loop.index0}}">
+<small>{{icon('lightbulb')}} Enseñanza · {{v.categorias|join(' · ')}}</small>
+<h3>{{i.titulo}}</h3><p>{{i.explicacion}}</p>{% if i.ejemplo %}<p><b>Ejemplo</b> · {{i.ejemplo}}</p>{% endif %}
+<div class="buttons">{% for tag in i.etiquetas %}<button class="tag">{{tag}}</button>{% endfor %}</div>
+<a class="more" href="{{root}}libros/{{v.id}}/#idea-{{loop.index}}">{{v.titulo}} · {{v.autor}}</a></article>
+{% endfor %}{% endfor %}{% endblock %}

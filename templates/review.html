@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
+<article class="prose"><div class="book">{{ui.cover(b)}}<div><small>Review · {{b.review.fecha}}</small><h1>{{b.titulo}}</h1>{{b.autor}} {% if b.valoracion %}· ★ {{b.valoracion}}/10{% endif %}</div></div>
+<p>{{b.review.intro}}</p>{{b.review.html}}<a class="btn primary" href="{{root}}libros/{{b.id}}/">Ficha completa</a></article>{% endblock %}

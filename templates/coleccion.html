@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
+<form id="filters" class="buttons"><input type="search" id="term" placeholder="Buscar…" aria-label="Buscar en {{title}}">{{ui.filters()}}{{ui.select('tag','Tema',[])}}{% if route=='frases' %}{{ui.select('type','Tipo',['Paráfrasis','Cita textual','Reflexión'])}}{% endif %}<button type="reset">Limpiar filtros</button></form>
+<p id="count" aria-live="polite"></p>
+<div class="cards" id="{{route}}">{% block entries %}{% endblock %}</div>
+{% endblock %}

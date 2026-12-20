@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 456">
+<defs><linearGradient id="l"><stop stop-color="#000" stop-opacity=".35"/><stop offset=".025" stop-color="#fff" stop-opacity=".2"/><stop offset=".045" stop-color="#000" stop-opacity=".15"/><stop offset=".07" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="n"><feTurbulence baseFrequency=".7"/></filter></defs>
+<path fill="#f3c344" d="M0 0H300V456H0Z"/><path fill="#af3524" d="M0 319H300V456H0Z"/>
+<g text-anchor="middle" font-family="Georgia,serif" font-weight="bold" fill="#241b14" font-size="46" letter-spacing="-2">
+<text x="155" y="61">Cómo</text><text x="155" y="105">ganar amigos</text><text x="155" y="150">e influir</text><text x="155" y="195">sobre las</text><text x="155" y="240">personas</text>
+<text x="155" y="292" font-size="32">❦</text>
+<text x="155" y="375" fill="#ffefcc" font-size="51">Dale</text><text x="155" y="425" fill="#ffefcc" font-size="51">Carnegie</text></g>
+<path filter="url(#n)" opacity=".18" d="M0 0H300V456H0Z"/><path fill="url(#l)" d="M0 0H300V456H0Z"/></svg>

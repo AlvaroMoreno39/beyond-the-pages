@@ -1,0 +1,7 @@
+<h2 id="mapa">{{icon('network')}} Mapa mental</h2>
+<div id="mind" class="panel">
+<div class="buttons"><button id="out" aria-label="Reducir">{{icon('minus')}}</button><button id="zoom">100 %</button><button id="in" aria-label="Ampliar">{{icon('plus')}}</button><button id="full" aria-label="Alternar pantalla completa">{{icon('maximize')}}</button></div>
+<div id="viewport" tabindex="0" aria-label="Mapa desplazable"><div id="tree"><button class="primary" aria-expanded="true">{{b.titulo}}</button><ul>
+{% for branch in b.ramas %}<li><button aria-expanded="false" data-info="{{branch.detalle or 'Selecciona un principio para leer su explicación.'}}">{{branch.titulo}}</button><ul hidden>
+{% for n in branch.ideas %}{% set i=b.ideas[n-1] %}<li><button data-info="{{i.explicacion}} {{i.ejemplo}}">{{i.titulo}}</button></li>{% endfor %}</ul></li>{% endfor %}
+</ul></div></div><div id="info" aria-live="polite">Pulsa una rama para desplegar sus ideas. Desliza para recorrer el mapa.</div></div>

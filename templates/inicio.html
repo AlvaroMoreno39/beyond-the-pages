@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}
+{% block hero %}
+<div class="hero"><div class="wrap"><div><h1>Beyond <em>the</em> Pages</h1>
+<p>Una biblioteca de conocimientos para toda la vida.</p>
+<div class="buttons"><a class="btn primary" href="biblioteca/">{{icon('library')}} Mi biblioteca</a><a class="btn" href="repaso/">{{icon('timer')}} Repasar 5 min</a></div>
+</div><img src="static/libros.webp" alt=""></div></div>
+{% endblock %}
+{% block body %}
+<div class="pair">
+<section><h2>{{icon('book-open')}} Leyendo ahora</h2>
+{% if active %}{{ui.book(active[0],true)}}{% if active|length>1 %}<a href="biblioteca/">Ver todas las lecturas</a>{% endif %}{% else %}<p>No hay lecturas en curso.</p>{% endif %}</section>
+<section><div class="row"><h2>{{icon('lightbulb')}} Enseñanza destacada</h2><button id="shuffle" aria-label="Otra enseñanza" title="Otra enseñanza">{{icon('shuffle')}}</button></div>
+<article class="panel yellow feature" id="featured" aria-live="polite"></article></section>
+</div>
+<h2>Explorar la biblioteca</h2>
+<div class="tiles">{% for k,i,n in [('ensenanzas','lightbulb','Enseñanzas'),('frases','quote','Frases'),('mapas','network','Mapas mentales'),('practica','sprout','Aplicación práctica')] %}<a class="panel" href="{{k}}/">{{icon(i)}}{{n}}{{icon('arrow-up-right')}}</a>{% endfor %}</div>
+<div class="pair"><section><h2>{{icon('quote')}} Frase destacada</h2><div id="phrase" class="panel"></div></section>
+<section><h2>{{icon('chart-column')}} Estadísticas</h2><div class="panel"><div class="row">{% for v,t in [(books|length,'Libros'),(active|length,'En lectura'),(done|length,'Terminados')] %}<div><h3>{{v}}</h3>{{t}}</div>{% endfor %}</div><a class="more" href="estadisticas/">Ver estadísticas {{icon('arrow-right')}}</a></div></section></div>
+<div class="pair"><section><h2>Últimos libros terminados</h2>{% for v in done[:3] %}{{ui.book(v)}}{% else %}Todavía no hay libros terminados.{% endfor %}</section>
+<section><h2>Últimas reseñas</h2>{% for r in reviews[:3] %}{{ui.review(r)}}{% else %}Todavía no hay reseñas publicadas.{% endfor %}</section></div>
+<h2>Categorías</h2><div class="buttons">{% for c in categories %}<a class="btn" href="biblioteca/?categoria={{c|urlencode}}">{{c}}</a>{% endfor %}</div>
+{% endblock %}

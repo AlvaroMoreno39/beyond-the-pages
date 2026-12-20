@@ -1,0 +1,21 @@
+{% macro cover(b) %}
+{% if b.portada %}<img class="cover" src="{{root}}static/portadas/{{b.portada}}" alt="Portada de {{b.titulo}}">{% else %}<div class="cover fallback">{{b.titulo}}<small>{{b.autor}}</small></div>{% endif %}
+{% endmacro %}
+{% macro progress(b) %}
+{% if b.progreso!=none and b.progreso is defined %}<div>Progreso · {{b.progreso}} %</div><progress max="100" value="{{b.progreso}}" aria-label="Progreso"></progress>{% else %}<small>Progreso sin registrar</small>{% endif %}
+{% endmacro %}
+{% macro book(b,home=false) %}
+<article class="panel book" data-book="{{b.id}}">
+<a href="{{root}}libros/{{b.id}}/">{{cover(b)}}</a>
+<div><span class="state">{{b.estado}}</span> {% if b.favorito %}♥{% endif %} {% if b.valoracion %} ★ {{b.valoracion}}/10{% endif %}
+<h3><a href="{{root}}libros/{{b.id}}/">{{b.titulo}}</a></h3><div class="author">{{b.autor}}</div>
+{% if not home %}<small>{{b.categorias|join(' · ')}}</small>{% endif %}
+{% if b.estado in ['Leyendo','Releyendo','Pausado'] %}{{progress(b)}}{% endif %}
+<a class="more" href="{{root}}libros/{{b.id}}/">Ver ficha {{icon('arrow-right')}}</a></div></article>
+{% endmacro %}
+{% macro review(r) %}
+{% set v=books[r.id] %}<article class="panel book">{{cover(v)}}<div><small>{{r.fecha}} · {{v.autor}} {% if v.valoracion %}· ★ {{v.valoracion}}/10{% endif %}</small><h3>{{v.titulo}}</h3><p>{{r.intro}}</p><a class="more" href="{{root}}reviews/{{r.id}}/">Leer reseña {{icon('arrow-right')}}</a></div></article>
+{% endmacro %}
+{% macro select(id,name,options) %}<select id="{{id}}" aria-label="{{name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
+{% macro filters() %}{{select('category','Categoría',categories)}}{{select('book','Libro',books.values()|map(attribute='titulo'))}}{% endmacro %}
+{% macro note(i) %}<small>{{i.capitulo or ''}}{% if i.pagina %} · pág. {{i.pagina}}{% endif %}</small>{% endmacro %}

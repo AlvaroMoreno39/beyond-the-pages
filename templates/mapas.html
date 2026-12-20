@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
+{% for v in books.values() if v.ramas %}<div class="panel book">{{ui.cover(v)}}<div><small>{{v.autor}}</small><h3>{{v.titulo}}</h3><a class="btn primary" href="{{root}}libros/{{v.id}}/#mapa">{{icon('network')}} Explorar mapa</a></div></div>{% else %}Aún no hay mapas.{% endfor %}
+{% endblock %}

@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
+{% for r in reviews %}{{ui.review(r)}}{% else %}<p>Todavía no hay reseñas publicadas.</p><a class="btn" href="{{root}}biblioteca/">Explorar libros</a>{% endfor %}{% endblock %}

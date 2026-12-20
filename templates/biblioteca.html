@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
+<form class="buttons" id="library">
+{{ui.select('category','Categoría',categories)}}{{ui.select('author','Autor',books.values()|map(attribute='autor')|unique)}}{{ui.select('state','Estado',states)}}{{ui.select('rating','Valoración',range(10,0,-1))}}{{ui.select('year','Año',[])}}{{ui.select('lang','Idioma',[])}}
+<label><input type="checkbox" id="fav"> Favoritos</label><button type="reset">Limpiar filtros</button></form>
+<div class="row toolbar"><span id="count" aria-live="polite"></span><select id="sort" aria-label="Ordenar por"><option>Fecha</option><option>Título</option><option>Valoración</option><option>Progreso</option></select>
+<button id="grid" aria-label="Cuadrícula">{{icon('grid-2x2')}}</button><button id="list" aria-label="Lista">{{icon('list')}}</button></div>
+<div class="cards grid" id="shelf">{% for v in books.values() %}{{ui.book(v)}}{% endfor %}</div>
+{% endblock %}
