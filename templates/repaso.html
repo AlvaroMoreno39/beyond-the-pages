@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
-<div id="study" class="prose"><div class="buttons">{{ui.filters()}}{{ui.select('kind','Todo',['Enseñanzas','Frases'])}}</div>
-<p><button class="more" id="timer">{{icon('timer')}} Empezar 5 minutos</button> <span id="clock"></span></p>
-<article class="panel yellow" id="flash"></article>
-<div class="buttons toolbar"><button class="btn" id="reveal">Mostrar respuesta</button><button class="btn primary" id="next">Otra tarjeta {{icon('shuffle')}}</button></div></div>{% endblock %}
+<div id="study"><div class="filters">{{ui.filters()}}{{ui.select('kind','Todo',['Enseñanzas','Frases'])}}</div>
+<div class="row tools"><button id="timer">{{icon('timer')}} Empezar 5 minutos</button><span id="clock" role="timer"></span></div>
+<article id="flash" aria-live="polite"></article>
+<div class="row"><button class="btn primary" id="reveal">Mostrar respuesta</button><button class="btn" id="next">Otra tarjeta {{icon('arrow-right')}}</button></div></div>{% endblock %}

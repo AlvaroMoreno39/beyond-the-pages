@@ -9,13 +9,15 @@
 <script defer src="{{root}}static/data.js"></script><script defer src="{{root}}static/site.js"></script>
 </head><body data-root="{{root}}" data-id="{{b.id if b else ''}}">
 <a class="skip" href="#main">Saltar al contenido</a>
-{% macro link(k) %}<a href="{{root}}{{k+'/' if k else ''}}" {% if route==k %}aria-current="page"{% endif %}>{{nav[k]}}</a>{% endmacro %}
+{% set current='biblioteca' if route.startswith('libros/') else 'reviews' if route.startswith('reviews/') else 'ensenanzas' if route in ('mapas','frases','practica') else route %}
 <header><div class="wrap bar">
 <a class="brand" href="{{root}}">{{icon('book-open')}} Beyond the Pages</a>
-<nav id="nav">{% for k in nav %}{% if loop.index==6 %}<details><summary>Más {{icon('chevron-down')}}</summary><div class="dropdown">{% endif %}{{link(k)}}{% endfor %}</div></details></nav>
-<div class="tools"><button id="search" aria-label="Buscar">{{icon('search')}}</button><button id="theme" aria-label="Cambiar tema">{{icon('moon')}}{{icon('sun')}}</button><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav">{{icon('menu')}}</button></div>
-</div></header>
-<dialog id="finder"><div class="row"><h2>Buscar en la biblioteca</h2><button aria-label="Cerrar" onclick="finder.close()">{{icon('x')}}</button></div><input type="search" autofocus id="query" placeholder="Libro, autor, tema o frase…" aria-label="Buscar en todo el sitio"><div id="results"></div></dialog>
-<main id="main">{% block hero %}{% endblock %}<div class="wrap content">{% if route in nav and route %}<h1>{{title}}</h1>{% endif %}{% block body %}{% endblock %}</div></main>
-<footer class="wrap row"><span>Beyond the Pages</span>{{link('sobre-mi')}}<a href="#main">Volver arriba ↑</a></footer>
+<nav id="nav" aria-label="Principal">{% for k in ['','biblioteca','ensenanzas','reviews','repaso'] %}<a href="{{root}}{{k+'/' if k else ''}}" {% if current==k %}aria-current="page"{% endif %}>{{nav[k]}}</a>{% endfor %}</nav>
+<div class="tools">
+<button id="search" aria-label="Buscar en todo el sitio" title="Buscar">{{icon('search')}}</button>
+<button id="theme" aria-label="Cambiar tema" title="Cambiar tema">{{icon('moon')}}{{icon('sun')}}</button>
+<button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav">{{icon('menu')}}{{icon('x')}}</button></div></div></header>
+<dialog id="finder" aria-label="Buscar en la biblioteca"><div class="row">{{icon('search')}}<input type="search" autofocus id="query" placeholder="Libros, autores, ideas…" aria-label="Buscar en todo el sitio"><button aria-label="Cerrar" id="close">{{icon('x')}}</button></div><div id="results"></div></dialog>
+<main id="main">{% block hero %}{% endblock %}<div class="wrap content">{% if route in nav and route %}<h1>{{'Enseñanzas' if route in ['practica','frases'] else title}}</h1>{% endif %}{% block body %}{% endblock %}</div></main>
+<footer><div class="wrap row"><a class="brand" href="{{root}}">{{icon('book-open')}} Beyond the Pages</a><a href="{{root}}estadisticas/">Estadísticas</a><a href="{{root}}sobre-mi/">Sobre mí</a><a href="#main">Volver arriba ↑</a></div></footer>
 </body></html>

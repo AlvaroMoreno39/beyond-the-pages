@@ -1,6 +1,15 @@
 # Beyond the Pages
 
-Una biblioteca de conocimientos para toda la vida.
+[Abrir Beyond the Pages](https://alvaromoreno39.github.io/beyond-the-pages/)
+
+Una biblioteca de conocimientos para toda la vida. El sitio es de consulta. Las fichas, reseñas y propuestas de aplicación se editan únicamente en los archivos del repositorio. La única preferencia que guarda esta versión en el navegador es el tema visual.
+
+## Recuperar notas de la versión anterior
+
+Si utilizaste la primera versión, tus apuntes y hábitos permanecen en el almacenamiento local de aquel dispositivo y perfil mientras no hayas borrado los datos. Esta versión no lee ni modifica la clave antigua. Para recuperarlos abre en ese mismo navegador la dirección original de la web. En Chrome o Edge abre las herramientas de desarrollador, entra en **Aplicación → Almacenamiento local** y selecciona el origen de la web. En Firefox usa **Almacenamiento → Almacenamiento local**. Busca la clave `btp.journal.v1`, copia el valor completo y guárdalo de forma privada como texto JSON. No hace falta ejecutar código. Conserva también cualquier copia que hayas descargado con la versión anterior. Si utilizaste un móvil, usa las herramientas de inspección remota del navegador de ese dispositivo.
+
+**No subas tus notas privadas al repositorio.** La web, el código, los borradores y el historial de Git son públicos.
+
 
 El sitio se compila con Python 3.12, Jinja, Markdown y YAML. Un solo proceso valida las fichas, crea páginas HTML enlazables y construye el índice compartido que usan los filtros, el repaso y las estadísticas. Este generador pequeño permite reutilizar los mismos datos en HTML y JavaScript sin instalar Ruby ni extensiones de Jekyll. GitHub Pages solo sirve archivos estáticos. Las fuentes, los iconos y las imágenes están incluidos.
 
@@ -34,57 +43,50 @@ En Windows activa el entorno con `.venv\Scripts\Activate.ps1`. Abre http://local
 
 | Ruta | Función |
 | --- | --- |
-| `libros/carnegie.md` | Ficha de ejemplo con sus 30 principios, ejemplos y acciones |
+| `libros/*.md` | Metadatos YAML, ideas, frases, aplicaciones y resumen en Markdown |
 | `plantillas/` | Modelos de ficha y reseña para copiar |
 | `reviews/` | Una reseña por libro, con el mismo nombre de archivo |
 | `mapas/` | Agrupaciones opcionales de principios en JSON |
-| `static/portadas/` | Imágenes locales |
-| `config.yml` y `sobre-mi.md` | Categorías y presentación |
+| `static/portadas/` | Miniaturas locales |
+| `sobre-mi.md` | Presentación |
 | `templates/` | Base, componentes compartidos en ui.html y vistas |
-| `static/site.css` y `static/site.js` | Estilos, interacción y preferencias locales |
+| `static/site.css` | Colores de los dos temas, componentes, adaptación móvil y movimiento |
+| `static/site.js` y `static/map.js` | Búsqueda, filtros, repaso y mapas |
 | `build.py`, `check.py` y `test_browser.py` | Compilación, comprobación de enlaces y pruebas funcionales |
 
-### Añadir un libro sin escribir HTML
+### Añadir un libro desde GitHub
 
-Copia el contenido en bruto de `plantillas/libro.md`. Desde **Add file → Create new file** crea por ejemplo `libros/mi-libro.md` y pega el modelo. El identificador debe ser único y estable, con minúsculas sin acentos, números y guiones. Los nombres se usan en las URL y para asociar las notas locales.
+Abre [la plantilla](plantillas/libro.md) en modo **Raw** y copia el contenido. Usa **Add file → Create new file** para crear por ejemplo `libros/mi-libro.md`. Elige un nombre estable con minúsculas sin acentos, números y guiones. Ese nombre identifica la URL y vincula la ficha con el mapa y la reseña.
 
-- Completa `titulo`, `autor`, `categorias` y `estado`. Usa Pendiente, Leyendo, Pausado, Terminado o Releyendo. Escribe el resumen en Markdown debajo del segundo delimitador de tres guiones.
-- Deja vacíos los datos que desconozcas. Usa fechas AAAA-MM-DD, números sin unidades en `paginas` y `leidas`, `progreso` de 0 a 100, `valoracion` de 1 a 10 y `favorito` como true o false. Escribe el idioma de forma consistente. Por ejemplo, Español. La valoración pública se edita en la ficha Markdown.
-- Para añadir una enseñanza, cambia `ideas: []` por `ideas:` y elimina el primer carácter # de las líneas de ejemplo correspondientes. Mantén los espacios y duplica el bloque que empieza con un guion para cada elemento. Sigue el mismo procedimiento con `frases`, `capitulos` y `acciones`. En YAML se sangra con espacios. Rodea con comillas los textos que incluyan dos puntos seguidos de espacio, almohadillas o números que deban interpretarse como texto.
-- Usa etiquetas idénticas en distintos libros para localizarlos juntos. Pulsa una etiqueta en Enseñanzas para ver las ideas relacionadas. Las categorías de libros se incorporan al catálogo automáticamente. Para crear una categoría vacía, añádela a `config.yml`.
-- En frases elige Cita textual, Paráfrasis o Reflexión. Registra página y capítulo solo si los conoces. Comprueba la edición y los derechos antes de reproducir material. Las frases del ejemplo son paráfrasis. La cubierta de Carnegie es una composición tipográfica original, no corresponde a una edición concreta.
-- Para hábitos, elige un `id` breve en minúsculas y guiones, distinto para cada acción del libro, y pon el título de la enseñanza en `idea`. Los estados válidos son Pendiente de aplicar, En práctica e Interiorizado.
-- Sube una imagen autorizada, preferiblemente WebP vertical con proporción cercana a 2:3, a `static/portadas/`. Escribe solo el nombre con extensión en `portada`. Si lo dejas en blanco se crea una cubierta de texto.
-- El campo `repaso` contiene una síntesis breve. Las tarjetas se crean desde las enseñanzas y frases. El botón de cinco minutos inicia una cuenta atrás voluntaria.
+1. Completa `titulo`, `autor` y `categorias`. Las categorías se generan desde las fichas. Para ordenar los libros puedes dar a `orden` un número. Los cinco primeros aparecen en Inicio. Escribe el resumen en Markdown debajo del segundo delimitador de tres guiones.
+2. Deja en blanco lo que desconozcas. Los estados opcionales son Pendiente, Leyendo, Pausado, Terminado y Releyendo. Usa AAAA-MM-DD para las fechas de lectura y una cifra entre 1 y 10 para `valoracion`. Las estadísticas por año requieren Terminado y `fin`. Cada categoría cuenta las fichas que la incluyen.
+3. Para añadir ideas cambia `ideas: []` por `ideas:` y elimina el primer carácter # de las líneas de ejemplo de ese bloque. Conserva los espacios y duplica la parte que empieza con un guion para cada elemento. Sigue el mismo procedimiento para capítulos, frases y acciones. En YAML usa espacios y entrecomilla textos con dos puntos seguidos de espacio, almohadillas o números que se deban interpretar como texto.
+4. Utiliza etiquetas comunes como empatía o atención para relacionar enseñanzas. En frases elige Cita textual, Paráfrasis o Reflexión. Registra página y capítulo solo si los conoces. El campo opcional `relacionada` puede indicar el título exacto de una idea del libro para mostrar su ejemplo durante el repaso. Cada aplicación necesita un identificador breve y único dentro del libro, como `escuchar`. El campo `repaso` contiene una síntesis breve.
+5. Sube una imagen autorizada a `static/portadas/` y escribe su nombre con extensión en `portada`. Se recomienda una miniatura WebP vertical de unos 300 píxeles de ancho. Si no hay imagen se crea una cubierta tipográfica. Para enlazar la referencia bibliográfica completa `editorial`, `isbn` y `fuente` con la URL de la edición.
+6. Confirma los cambios. La ficha y sus enlaces se generan en el siguiente despliegue. Conserva el orden de las ideas y frases cuando sea posible para mantener los enlaces a fragmentos ya compartidos.
 
 ### Mapas mentales
 
-Si hay enseñanzas y no hay JSON se agrupan automáticamente. Para elegir ramas crea `mapas/mi-libro.json`. Los números corresponden a la posición en `ideas` empezando por 1. Para un libro con tres ideas:
+Si existen enseñanzas y no hay JSON se agrupan automáticamente. Para elegir ramas crea `mapas/mi-libro.json`. Los números corresponden a la posición en `ideas` empezando por 1. Para un libro con tres ideas:
 
 ```json
 [
   {"titulo":"Fundamentos","ideas":[1,2],"detalle":"Explora las ideas de partida."},
-  {"titulo":"Práctica","ideas":[3]}
+  {"titulo":"Práctica","ideas":[3],"detalle":"Una propuesta cotidiana."}
 ]
 ```
 
-Si reordenas enseñanzas actualiza esos números. Mantén estable el orden de las ramas si has guardado notas por parte en el navegador. El botón central recoge todas las ramas. Pulsa una rama para abrirla y una idea para leer el detalle. Usa los controles de aumento, el porcentaje para restablecer la escala y el desplazamiento táctil. Escape sale de pantalla completa.
+Cada número debe aparecer exactamente una vez. Al reordenar enseñanzas actualiza esas referencias. Cada rama se puede desplegar. El nodo central recoge todas las ramas. Selecciona una enseñanza para leer más, arrastra el fondo, usa los controles de escala o ajusta el mapa completo. En móviles se ofrece primero el esquema con enlaces a los textos. Ambas vistas están disponibles en todas las fichas con ideas.
 
-### Reseñas
+### Reseñas y consulta
 
-Copia `plantillas/review.md` a `reviews/mi-libro.md` o edita `reviews/carnegie.md`. Escribe la introducción en `intro` y sustituye las preguntas por tu opinión, aprendizajes y recomendación. Completa `fecha`, actualiza la valoración en el libro y cambia `publicada` a true para generar `reviews/mi-libro/`. El borrador local de la ficha sirve para redactar. Copia manualmente al Markdown solo lo que desees publicar.
+Copia `plantillas/review.md` a `reviews/mi-libro.md` o edita una plantilla existente. Escribe la introducción en `intro` y sustituye las preguntas por tu opinión, aprendizajes y recomendación. Completa `fecha`, actualiza la valoración en el libro y cambia `publicada` a true para generar `reviews/mi-libro/`. Con false el borrador sigue visible en el repositorio público, aunque se excluye del sitio.
 
-## Privacidad, copias y estadísticas
-
-**Tanto la web como el repositorio público y su historial son accesibles a otras personas.** Un borrador con publicada en false queda fuera del HTML pero su fuente sigue siendo pública. Usa únicamente contenido de confianza. Nunca incluyas secretos ni notas confidenciales en el repositorio.
-
-Los campos de escritura de la ficha y los hábitos usan localStorage en este navegador y origen. No hay sincronización ni cifrado. Otras webs bajo el mismo origen, incluso otros subdirectorios de Pages, pueden compartir el almacenamiento. El tema y la vista de biblioteca son preferencias independientes. En **Aplicación práctica → Exportar datos** descarga un JSON privado de hábitos, notas y borradores antes de borrar datos, cambiar de dispositivo, dominio o navegador. **Importar datos** lee el archivo y pide confirmación para sustituir el diario local. Conserva una copia anterior. Importar no modifica el repositorio. Usa Git para respaldar el catálogo y conserva el JSON fuera del repositorio.
-
-El total incluye todos los libros. En lectura suma Leyendo y Releyendo. El año de finalización y los autores más leídos usan libros terminados. Las páginas suman solo `leidas` o, en libros terminados sin ese campo, `paginas`. Cada categoría cuenta el libro una vez y la media solo incluye valoraciones públicas disponibles. Las barras se escalan al grupo más numeroso. El seguimiento local prevalece sobre el estado de cada acción. El guion indica información desconocida.
+Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente de Enseñanzas. La búsqueda global no distingue tildes o mayúsculas. Las tarjetas se forman a partir de las ideas y frases. El temporizador de cinco minutos es voluntario y no guarda resultados.
 
 ## Verificación y mantenimiento
 
-`python check.py` verifica enlaces internos, archivos, identificadores y destinos dentro de la compilación. Se ejecuta en cada despliegue. Para reproducir las pruebas de interacción desde la raíz del proyecto:
+`python check.py` comprueba archivos, enlaces internos, identificadores y destinos dentro de la compilación. Se ejecuta en cada despliegue. Para repetir la prueba de interacción del catálogo inicial después de compilar:
 
 ```sh
 python -m pip install playwright
@@ -92,6 +94,16 @@ python -m playwright install chromium
 python test_browser.py
 ```
 
-La prueba usa Chromium del sistema si está disponible. Ejecuta una compilación temporal con un segundo libro y una reseña de prueba en un subdirectorio. Comprueba navegación, filtros, búsqueda, copia, mapas, preferencias, hábitos, exportación e importación, repaso y desbordamiento en tres anchos. No modifica la biblioteca publicada. Tras actualizar dependencias repite ambas verificaciones. Para diagnosticar un fallo en Actions comprueba primero las sangrías YAML, identificadores, fechas, rutas de imágenes y referencias numéricas del mapa.
+La prueba usa Chromium del sistema si está disponible y sirve el sitio bajo un subdirectorio local. Verifica los tres anchos, la conservación de la clave antigua, navegación, filtros, búsqueda, copia, mapas y repaso. Adapta los recuentos y textos esperados si cambias los libros. Ante un fallo de compilación comprueba las sangrías YAML, identificadores, fechas, archivos de portada y referencias del mapa.
+
+## Fuentes y créditos
+
+Las notas temáticas y los ejemplos son síntesis y propuestas originales. Las agrupaciones facilitan la consulta y no pretenden reproducir índices oficiales. Cada ficha incluye la referencia de la edición consultada. Las miniaturas se muestran para identificar los libros comentados. Sus derechos corresponden a los titulares originales y no se concede una licencia general sobre ellas. Se conservan las marcas de procedencia del catálogo.
+
+- [Dale Carnegie · Deusto](https://www.planetadelibros.com/libro-como-ganar-amigos-e-influir-sobre-las-personas/433310)
+- [James Clear · Diana](https://www.planetadelibros.com/libro-habitos-atomicos/310441)
+- [Robert Greene y 50 Cent · Espasa](https://www.todostuslibros.com/libros/la-ley-numero-50_978-84-670-3299-4)
+- [Joe Navarro y Marvin Karlins · Sirio](https://www.todostuslibros.com/libros/el-cuerpo-habla_978-84-7808-718-1)
+- [Marian Rojas Estapé · Espasa](https://www.planetadelibros.com/libro-como-hacer-que-te-pasen-cosas-buenas/273631)
 
 Las fuentes DM Sans y Newsreader y los iconos Lucide se distribuyen con sus licencias en `static/LICENSE-*`. La ilustración de inicio se generó para este proyecto.

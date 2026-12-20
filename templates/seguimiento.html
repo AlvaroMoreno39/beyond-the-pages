@@ -1,4 +1,0 @@
-{% set key=v.id+'-'+a.id %}
-<label>Estado<select data-save="{{key}}.estado">{% for s in ['Pendiente de aplicar','En práctica','Interiorizado'] %}<option {% if s==a.estado %}selected{% endif %}>{{s}}</option>{% endfor %}</select></label>
-<label>Fecha de inicio<input data-save="{{key}}.fecha" type="date" value="{{a.inicio}}"></label>
-<label>Reflexiones<textarea data-save="{{key}}.texto">{{a.reflexion}}</textarea></label>

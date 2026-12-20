@@ -1,0 +1,34 @@
+[
+  {
+    "titulo": "Identidad y sistemas",
+    "detalle": "Una meta indica la dirección. El sistema reúne las decisiones cotidianas que hacen posible avanzar.",
+    "ideas": [
+      1,
+      2
+    ]
+  },
+  {
+    "titulo": "Señales y entorno",
+    "detalle": "Lo que ves y lo que tienes a mano influye en la siguiente acción.",
+    "ideas": [
+      3,
+      4
+    ]
+  },
+  {
+    "titulo": "Facilidad y motivación",
+    "detalle": "El coste de arrancar y el atractivo inmediato influyen en las primeras repeticiones.",
+    "ideas": [
+      5,
+      6
+    ]
+  },
+  {
+    "titulo": "Continuidad y ajuste",
+    "detalle": "La recompensa llega antes cuando se reconoce el avance pequeño. Los fallos sirven también para revisar el sistema.",
+    "ideas": [
+      7,
+      8
+    ]
+  }
+]

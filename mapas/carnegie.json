@@ -5,7 +5,8 @@
       1,
       2,
       3
-    ]
+    ],
+    "detalle": "El punto de partida es la reacción que provoca nuestra manera de hablar. Antes de pedir un cambio conviene entender las razones de la otra persona."
   },
   {
     "titulo": "Cómo crear vínculos",
@@ -16,7 +17,8 @@
       7,
       8,
       9
-    ]
+    ],
+    "detalle": "Los vínculos se construyen también en los encuentros breves. Estos gestos ayudan a mostrar que lo que alguien cuenta tiene importancia."
   },
   {
     "titulo": "Cómo acercar puntos de vista",
@@ -33,7 +35,8 @@
       19,
       20,
       21
-    ]
+    ],
+    "detalle": "Una diferencia de opinión puede ser una oportunidad para investigar juntos. Aquí importa tanto el orden de las preguntas como el contenido de los argumentos."
   },
   {
     "titulo": "Liderar y corregir con respeto",
@@ -47,6 +50,7 @@
       28,
       29,
       30
-    ]
+    ],
+    "detalle": "Al revisar el trabajo de otra persona, deja sitio para que conserve su autonomía y pueda reconocer el siguiente paso."
   }
 ]

@@ -1,8 +1,0 @@
-{% extends 'base.html' %}{% block body %}
-<p>Los cambios se guardan en este navegador. No se sincronizan entre dispositivos. Al importar una copia se reemplazarán los hábitos y apuntes locales.</p>
-<div class="buttons"><button class="btn" id="export">Exportar datos</button><button class="btn" id="import">Importar datos</button><input id="file" type="file" accept=".json" hidden></div>
-<p role="status" id="status"></p><div class="cards">{% for v in books.values() %}{% for a in v.acciones %}
-<article class="panel pink"><small>{{icon('sprout')}} Cambio de hábitos</small><h3>{{a.habito}}</h3><p>{{a.accion}}</p><p><b>Ejemplo</b> · {{a.ejemplo}}</p>
-<a href="{{root}}libros/{{v.id}}/#ideas">{{a.idea}} · {{v.titulo}}</a>
-{% include 'seguimiento.html' %}</article>{% endfor %}{% endfor %}</div>
-{% endblock %}

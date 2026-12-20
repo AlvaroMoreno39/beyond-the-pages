@@ -2,16 +2,15 @@
 titulo: Título del libro
 autor: Nombre del autor
 categorias: [Otros]
-estado: Pendiente
+estado:
 portada:
-idioma:
-paginas:
-leidas:
+editorial:
+isbn:
+fuente:
+orden:
 inicio:
 fin:
-progreso:
 valoracion:
-favorito:
 ideas: []
 #  - titulo: Idea central
 #    explicacion: Explicación sencilla
@@ -19,7 +18,6 @@ ideas: []
 #    pagina:
 #    etiquetas: [comunicación, empatía]
 #    ejemplo:
-#    reflexion:
 capitulos: []
 #  - titulo: Primer capítulo
 #    resumen:
@@ -41,9 +39,6 @@ acciones: []
 #    idea: Idea central
 #    accion: Hacer una pregunta abierta
 #    ejemplo: Preguntar qué ha pasado
-#    estado: Pendiente de aplicar
-#    inicio:
-#    reflexion:
 repaso:
 ---
 Escribe aquí tu resumen en Markdown.

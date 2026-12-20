@@ -1,21 +1,31 @@
-{% macro cover(b) %}
-{% if b.portada %}<img class="cover" src="{{root}}static/portadas/{{b.portada}}" alt="Portada de {{b.titulo}}">{% else %}<div class="cover fallback">{{b.titulo}}<small>{{b.autor}}</small></div>{% endif %}
+{% macro cover(v) %}
+{% if v.portada %}<img class="cover" src="{{root}}static/portadas/{{v.portada}}" alt="Portada de {{v.titulo}}">{% else %}<div class="cover fallback">{{v.titulo}}</div>{% endif %}
 {% endmacro %}
-{% macro progress(b) %}
-{% if b.progreso!=none and b.progreso is defined %}<div>Progreso · {{b.progreso}} %</div><progress max="100" value="{{b.progreso}}" aria-label="Progreso"></progress>{% else %}<small>Progreso sin registrar</small>{% endif %}
+{% macro meta(v) %}
+{% if v.estado %}<span class="state">{{v.estado}}</span>{% endif %}{% if v.valoracion %} <span>★ {{v.valoracion}}/10</span>{% endif %}
 {% endmacro %}
-{% macro book(b,home=false) %}
-<article class="panel book" data-book="{{b.id}}">
-<a href="{{root}}libros/{{b.id}}/">{{cover(b)}}</a>
-<div><span class="state">{{b.estado}}</span> {% if b.favorito %}♥{% endif %} {% if b.valoracion %} ★ {{b.valoracion}}/10{% endif %}
-<h3><a href="{{root}}libros/{{b.id}}/">{{b.titulo}}</a></h3><div class="author">{{b.autor}}</div>
-{% if not home %}<small>{{b.categorias|join(' · ')}}</small>{% endif %}
-{% if b.estado in ['Leyendo','Releyendo','Pausado'] %}{{progress(b)}}{% endif %}
-<a class="more" href="{{root}}libros/{{b.id}}/">Ver ficha {{icon('arrow-right')}}</a></div></article>
-{% endmacro %}
-{% macro review(r) %}
-{% set v=books[r.id] %}<article class="panel book">{{cover(v)}}<div><small>{{r.fecha}} · {{v.autor}} {% if v.valoracion %}· ★ {{v.valoracion}}/10{% endif %}</small><h3>{{v.titulo}}</h3><p>{{r.intro}}</p><a class="more" href="{{root}}reviews/{{r.id}}/">Leer reseña {{icon('arrow-right')}}</a></div></article>
+{% macro book(v,home=false) %}
+<a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span>{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small><div>{{meta(v)}}</div>{% endif %}</div></a>
 {% endmacro %}
 {% macro select(id,name,options) %}<select id="{{id}}" aria-label="{{name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
-{% macro filters() %}{{select('category','Categoría',categories)}}{{select('book','Libro',books.values()|map(attribute='titulo'))}}{% endmacro %}
-{% macro note(i) %}<small>{{i.capitulo or ''}}{% if i.pagina %} · pág. {{i.pagina}}{% endif %}</small>{% endmacro %}
+{% macro filters() %}<select id="book" aria-label="Libro"><option value="">Todos los libros</option>{% for v in books.values() %}<option value="{{v.id}}">{{v.titulo}}</option>{% endfor %}</select>{{select('category','Categoría',categories)}}{% endmacro %}
+{% macro review(r) %}
+{% set v=books[r.id] %}<a class="lead review" href="{{root}}reviews/{{r.id}}/">{{cover(v)}}<div><small>{{r.fecha}} · {{v.autor}}</small><h2>{{v.titulo}}</h2><p>{{r.intro}}</p><span class="more">Leer reseña →</span></div></a>
+{% endmacro %}
+{% macro example(t) %}{% if t %}<p class="example"><b>Ejemplo</b> {{t}}</p>{% endif %}{% endmacro %}
+{% macro entry(v,i,n,kind,global=false) %}
+{% set anchor=('idea-'~n if kind=='ideas' else 'frase-'~n if kind=='frases' else 'accion-'~i.id) %}
+<article class="entry {{kind}}" id="{{v.id~'-' if global else ''}}{{anchor}}" {% if global %}data-from="{{v.id}}" data-kind="{{kind}}" data-n="{{n-1}}"{% endif %}>
+{% if kind=='ideas' %}
+<h3>{% if not global %}<span class="number">{{'%02d'|format(n)}}</span>{% endif %}{{i.titulo}}</h3><p>{{i.explicacion}}</p>{{example(i.ejemplo)}}
+{% if i.reflexion %}<p>{{i.reflexion}}</p>{% endif %}
+{% elif kind=='frases' %}
+<div class="row"><small>{{i.tipo}}{% if i.tema %} · {{i.tema}}{% endif %}</small><button class="copy" aria-label="Copiar frase" title="Copiar frase">{{icon('copy')}}</button></div>
+<blockquote>{{i.texto}}</blockquote>{% if i.interpretacion %}<p>{{i.interpretacion}}</p>{% endif %}
+{% else %}
+<small>{{icon('sprout')}} Cambio de hábito</small><h3>{{i.habito}}</h3><p>{{i.accion}}</p>{{example(i.ejemplo)}}{% if i.idea %}<small>Enseñanza · {{i.idea}}</small>{% endif %}
+{% endif %}
+{% if i.capitulo and (global or i.capitulo not in v.ramas|map(attribute='titulo')|list) %}<small>{{i.capitulo}}</small>{% endif %}{% if i.pagina %}<small>Pág. {{i.pagina}}</small>{% endif %}
+{% if global %}<a class="source" href="{{root}}libros/{{v.id}}/#{{anchor}}">{{v.titulo}} · {{v.autor}} →</a>{% endif %}
+</article>
+{% endmacro %}

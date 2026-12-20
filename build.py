@@ -1,5 +1,6 @@
 """Generate independent HTML pages and the shared search index."""
 import json, os, re, shutil
+from collections import Counter
 from pathlib import Path
 from datetime import date
 import yaml, markdown
@@ -12,14 +13,11 @@ if out.exists():
 shutil.copytree('static', out / 'static')
 site = os.getenv('SITE_URL','').rstrip('/')
 env = Environment(loader=FileSystemLoader('templates'), autoescape=True)
-nav = {'':'Inicio','biblioteca':'Mi biblioteca','reviews':'Reviews','ensenanzas':'Enseñanzas',
+nav = {'':'Inicio','biblioteca':'Biblioteca','reviews':'Reseñas','ensenanzas':'Enseñanzas',
        'frases':'Frases','mapas':'Mapas mentales','practica':'Aplicación práctica',
        'estadisticas':'Estadísticas','repaso':'Repaso','sobre-mi':'Sobre mí'}
 states = ['Pendiente','Leyendo','Pausado','Terminado','Releyendo']
-categories = yaml.safe_load(Path('config.yml').read_text())['categorias']
-questions = ['¿Qué me ha parecido el libro?', '¿Qué me ha gustado?', '¿Qué no me ha gustado?',
- '¿Qué ha cambiado en mi forma de pensar?', '¿A quién se lo recomendaría?', '¿Volvería a leerlo?']
-practice = ['¿Qué quiero cambiar en mi vida?', '¿Qué puedo empezar a hacer?', '¿En qué situaciones aplicaré esta enseñanza?', '¿Qué hábito quiero desarrollar?', '¿Cómo puedo comprobar si estoy mejorando?']
+categories = []
 def read(p):
     _,head,body = p.read_text().split('---',2)
     return dict(yaml.safe_load(head),id=p.stem,html=Markup(markdown.markdown(body)))
@@ -29,7 +27,7 @@ for p in sorted(Path('libros').glob('*.md')):
     b = read(p)
     k = b['id']
     assert re.fullmatch('[a-z0-9-]+', k), p
-    assert b['titulo'] and b['autor'] and b['estado'] in states and b['categorias'], p
+    assert b['titulo'] and b['autor'] and b.get('estado') in [None,*states] and b['categorias'], p
     for field in ('ideas','frases','acciones','capitulos'):
         b[field] = b.get(field) or []
     for field,lo,hi in [('valoracion',1,10),('progreso',0,100)]:
@@ -53,7 +51,11 @@ for p in sorted(Path('libros').glob('*.md')):
     b['ramas'] = json.loads(path.read_text()) if path.exists() else ([dict(titulo='Ideas principales', ideas=list(range(1,len(b['ideas'])+1)))] if b['ideas'] else [])
     for branch in b['ramas']:
         assert all(1<=n<=len(b['ideas']) for n in branch['ideas']), path
+    assert sorted(n for group in b['ramas'] for n in group['ideas'])==list(range(1,len(b['ideas'])+1)),path
+    assert all(re.fullmatch('[a-z0-9-]+',a['id']) for a in b['acciones']),p
     books[k]=b
+books=dict(sorted(books.items(),key=lambda x:x[1].get('orden') or 999))
+categories.sort()
 for p in Path('reviews').glob('*.md'):
     r=read(p)
     if r.get('publicada'):
@@ -61,12 +63,16 @@ for p in Path('reviews').glob('*.md'):
         books[r['id']]['review']=r
         reviews.append(r)
 reviews.sort(key=lambda r:r['fecha'],reverse=True)
-active=[b for b in books.values() if b['estado'] in ('Leyendo','Releyendo')]
-done=sorted([b for b in books.values() if b['estado']=='Terminado'],key=lambda b:b.get('fin') or '',reverse=True)
+active=[b for b in books.values() if b.get('estado') in ('Leyendo','Releyendo')]
+done=sorted([b for b in books.values() if b.get('estado')=='Terminado'],key=lambda b:b.get('fin') or '',reverse=True)
 index = {k:{x:y for x,y in b.items() if x not in ('html','review')} for k,b in books.items()}
 (out/'static/data.js').write_text('const books='+json.dumps(index,ensure_ascii=False,default=str))
 env.globals.update(nav=nav,books=books,reviews=reviews,active=active,done=done,states=states,categories=categories,
- questions=questions,practice=practice,about=Markup(markdown.markdown(Path('sobre-mi.md').read_text())),
+ counts=Counter(c for b in books.values() for c in b['categorias']),
+ years=Counter(b['fin'][:4] for b in done if b.get('fin')),
+ totals={f:sum(len(b[f]) for b in books.values()) for f in ('ideas','frases','acciones')},
+ topics=sorted({t for b in books.values() for i in b['ideas'] for t in i['etiquetas']}|{f['tema'] for b in books.values() for f in b['frases'] if f.get('tema')}),
+ about=Markup(markdown.markdown(Path('sobre-mi.md').read_text())),
  icon=lambda name:Markup(Path('static/icons/'+name+'.svg').read_text()))
 def page(route,template,title,b=None):
     folder=out/route
@@ -76,7 +82,7 @@ def page(route,template,title,b=None):
         url=site+'/'+(route+'/' if route else ''))
     (folder/'index.html').write_text(html)
 for route,title in nav.items():
-    page(route,route or 'inicio',title)
+    page(route,'ensenanzas' if route in ['frases','practica'] else route or 'inicio',title)
 for k,b in books.items():
     page('libros/'+k,'libro',b['titulo'],b)
     if 'review' in b:

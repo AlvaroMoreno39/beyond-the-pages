@@ -1,0 +1,34 @@
+[
+  {
+    "titulo": "Contexto y observación",
+    "detalle": "La conducta tiene sentido dentro de una situación concreta.",
+    "ideas": [
+      1,
+      2
+    ]
+  },
+  {
+    "titulo": "Cambios y secuencias",
+    "detalle": "La relación temporal entre un tema y un gesto sirve para formular preguntas prudentes.",
+    "ideas": [
+      3,
+      4
+    ]
+  },
+  {
+    "titulo": "Comodidad y espacio",
+    "detalle": "Las personas regulan la distancia y el movimiento de maneras diferentes.",
+    "ideas": [
+      5,
+      6
+    ]
+  },
+  {
+    "titulo": "Escucha responsable",
+    "detalle": "La observación es más útil cuando facilita una conversación abierta.",
+    "ideas": [
+      7,
+      8
+    ]
+  }
+]

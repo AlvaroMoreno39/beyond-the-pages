@@ -1,0 +1,34 @@
+[
+  {
+    "titulo": "Mirar la realidad",
+    "detalle": "El temor puede inclinar la atención hacia aquello que confirma una amenaza.",
+    "ideas": [
+      1,
+      2
+    ]
+  },
+  {
+    "titulo": "Independencia",
+    "detalle": "La autonomía aumenta cuando se comprende cómo se produce aquello de lo que se depende.",
+    "ideas": [
+      3,
+      4
+    ]
+  },
+  {
+    "titulo": "Adaptabilidad",
+    "detalle": "Una dificultad puede aportar información sobre el entorno que antes permanecía oculta.",
+    "ideas": [
+      5,
+      6
+    ]
+  },
+  {
+    "titulo": "Dominio del oficio",
+    "detalle": "La paciencia ayuda a atravesar etapas de aprendizaje que ofrecen pocas recompensas inmediatas.",
+    "ideas": [
+      7,
+      8
+    ]
+  }
+]

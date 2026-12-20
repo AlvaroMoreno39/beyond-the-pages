@@ -1,1 +1,4 @@
-{% extends 'base.html' %}{% block body %}<div class="cards" id="stats"></div>{% endblock %}
+{% extends 'base.html' %}{% block body %}
+<div class="stats">{% for t,n in [('Libros',books|length),('Terminados',done|length),('En lectura',active|length),('Enseñanzas',totals.ideas),('Frases',totals.frases)] %}{% if n %}<div><h2>{{n}}</h2>{{t}}</div>{% endif %}{% endfor %}</div>
+{% for title,items in [('Categorías',counts),('Lecturas por año',years)] %}{% if items %}<div class="chart"><h2>{{title}}</h2>{% for label,n in items.most_common() %}<div class="row">{{label}}<meter value="{{n}}" max="{{items.values()|max}}" aria-label="{{label}}"></meter>{{n}}</div>{% endfor %}</div>{% endif %}{% endfor %}
+{% endblock %}

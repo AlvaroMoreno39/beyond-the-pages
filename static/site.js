@@ -1,196 +1,162 @@
 'use strict'
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
 const {root,id}=document.body.dataset, library=Object.values(books), params=new URLSearchParams(location.search)
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url=b=>root+'libros/'+b.id+'/'
-const link=(href,text)=>`<a class="more" href="${href}">${esc(text)}</a>`
+const link=(href,text)=>`<a class="source" href="${href}">${esc(text)}</a>`
 const collect=k=>library.flatMap(b=>b[k].map((item,n)=>({b,item,n,k})))
 const ideas=collect('ideas'), quotes=collect('frases'), actions=collect('acciones')
 const random=(arr,last)=>{const a=arr.length>1?arr.filter(x=>x!==last):arr;return a[Math.floor(Math.random()*a.length)]}
-const read=k=>{try{return localStorage.getItem('btp.'+k)}catch{return null}}
-function save(k,v){
-  try{localStorage.setItem('btp.'+k,v)}
-  catch{alert('No se pudo guardar en este navegador. Comprueba el espacio y los permisos.');return false}
-  return true
+const pressed=(el,v)=>el.setAttribute('aria-pressed',v)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function appear(el){
+  if(!reduced.matches)el.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:210})
 }
 $('theme').onclick=()=>{
   const d=document.documentElement.dataset
   d.theme=d.theme==='dark'?'light':'dark'
-  save('theme',d.theme)
+  try{localStorage.setItem('btp.theme',d.theme)}catch{}
 }
 function menu(open){
   $('nav').classList.toggle('open',open)
   $('menu').setAttribute('aria-expanded',open)
-  document.querySelector('nav details').open=open
+  if(open)$('nav').querySelector('a').focus()
 }
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('nav,#menu'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const results=library.map(b=>[b.titulo,b.autor+' · '+b.categorias.join(', '),url(b)])
-for(const {b,item,n,k} of [...ideas,...quotes]){
-  results.push([item.titulo||item.texto,b.autor+' · '+(item.tema||item.etiquetas.join(', ')),url(b)+(k==='ideas'?'#idea-'+(n+1):'#frases'),JSON.stringify(item)])
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}})
+const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo].join(' ')
+const groups=[['Libros y autores',library.map(b=>[b.titulo,b.autor,url(b),norm([b.titulo,b.autor,...b.categorias,b.isbn].join(' '))])]]
+for(const [title,entries] of [['Enseñanzas',ideas],['Frases',quotes],['Aplicaciones prácticas',actions]]){
+  groups.push([title,entries.map(({b,item:i,n,k})=>[i.titulo||i.texto||i.habito,b.titulo,url(b)+(k==='ideas'?'#idea-'+(n+1):k==='frases'?'#frase-'+(n+1):'#accion-'+i.id),norm(terms(i))])])
 }
-for(const c of new Set(library.flatMap(b=>b.categorias)))results.push([c,'Categoría',root+'biblioteca/?categoria='+encodeURIComponent(c)])
 function search(){
-  const q=norm($('query').value.trim())
-  $('results').innerHTML=results.filter(a=>norm([a[0],a[1],a[3]].join(' ')).includes(q)).map(([t,d,u])=>`<a href="${u}">${esc(t)}<small>${esc(d)}</small></a>`).join('')||'Sin resultados.'
+  const q=norm($('query').value)
+  $('results').innerHTML=groups.slice(0,q?4:1).map(([name,items])=>{
+    const found=items.filter(a=>a[3].includes(q))
+    return found.length?`<small class="eyebrow">${name} · ${found.length}</small>`+found.map(([t,d,u])=>`<a href="${u}">${esc(t)}<small>${esc(d)}</small></a>`).join(''):''
+  }).join('')||'No hay coincidencias.'
+  $('results').scrollTop=0
 }
 $('search').onclick=()=>{$('finder').showModal();search();$('query').select()}
 $('query').oninput=search
-$('results').onclick=()=>$('finder').close()
-function anchor(){
-  const node=$(location.hash.slice(1))
-  if(node?.tagName==='DETAILS'){node.open=true;node.scrollIntoView()}
-}
-anchor()
-window.addEventListener('hashchange',anchor)
-
+$('close').onclick=()=>$('finder').close()
+$('results').onclick=e=>{if(e.target.closest('a'))$('finder').close()}
 if($('featured')){
   let current=ideas.find(x=>x.b.id==='carnegie'&&x.n===6)||ideas[0]
   function feature(){
-    if(!current){$('featured').textContent='Aún no hay enseñanzas.';return}
     const {b,item:i,n}=current
-    $('featured').innerHTML=`<h3>${esc(i.titulo)}</h3><p>${esc(i.explicacion)}</p><small>${esc(b.titulo)} · ${esc(b.autor)}</small>`+link(url(b)+'#idea-'+(n+1),'Ver enseñanza  →')
+    $('featured').innerHTML=`<h2>${esc(i.titulo)}</h2><p>${esc(i.explicacion)}</p>`+link(url(b)+'#idea-'+(n+1),b.titulo+' · '+b.autor+' →')
+    appear($('featured'))
   }
   feature()
-  $('shuffle').hidden=ideas.length<2
-  $('shuffle').onclick=()=>{current=random(ideas,current);feature()}
-  const f=quotes[0]
-  $('phrase').innerHTML=f?`<small>${esc(f.item.tipo)}</small><blockquote>${esc(f.item.texto)}</blockquote>`+link(url(f.b)+'#frases',f.b.autor):'Sin frases registradas.'
+  if($('shuffle'))$('shuffle').onclick=()=>{current=random(ideas,current);feature()}
 }
-const addOptions=(name,values)=>[...new Set(values.filter(Boolean))].sort().forEach(x=>$(name).add(new Option(x,x)))
-const matches=(name,value)=>!$(name).value||[value].flat().map(String).includes($(name).value)
+const matches=(name,value)=>!$(name).value||[value].flat().includes($(name).value)
 function count(n){$('count').textContent=n?(n===1?'1 resultado':n+' resultados'):'Sin resultados'}
-function bind(form,fn){
-  $(form).onsubmit=e=>e.preventDefault()
-  $(form).oninput=fn
-  $(form).onreset=()=>setTimeout(fn)
-  fn()
+function bind(name,fn){
+  const fields=all('#'+name+' input, #'+name+' select').filter(el=>el.id!=='sort')
+  function run(){
+    $('reset').hidden=!fields.some(el=>el.value)
+    fn()
+  }
+  $(name).oninput=run
+  $('reset').onclick=()=>{fields.forEach(el=>el.value='');run()}
+  run()
+  return run
 }
-const years=b=>[b.fin,b.inicio].filter(Boolean).map(d=>d.slice(0,4))
 if($('shelf')){
-  addOptions('year',library.flatMap(years))
-  addOptions('lang',library.map(b=>b.idioma))
   $('category').value=params.get('categoria')||''
-  const sorters=[(a,b)=>(b.fin||b.inicio||'').localeCompare(a.fin||a.inicio||''),(a,b)=>a.titulo.localeCompare(b.titulo,'es'),(a,b)=>(b.valoracion||0)-(a.valoracion||0),(a,b)=>(b.progreso??-1)-(a.progreso??-1)]
-  function display(){
+  const sorters=[()=>0,...['titulo','autor'].map(key=>(a,b)=>a[key].localeCompare(b[key],'es')),(a,b)=>(b.fin||b.inicio||'').localeCompare(a.fin||a.inicio||''),(a,b)=>(b.valoracion||0)-(a.valoracion||0)]
+  bind('library',()=>{
     let n=0
     for(const b of [...library].sort(sorters[$('sort').selectedIndex])){
       const el=document.querySelector('[data-book="'+b.id+'"]')
-      el.hidden=!(matches('category',b.categorias)&&matches('author',b.autor)&&matches('state',b.estado)&&matches('rating',b.valoracion)&&matches('year',years(b))&&matches('lang',b.idioma)&&(!$('fav').checked||b.favorito))
+      el.hidden=!(matches('category',b.categorias)&&matches('state',b.estado)&&norm(b.titulo+' '+b.autor).includes(norm($('term').value)))
       if(!el.hidden)n++
       $('shelf').append(el)
     }
     count(n)
-  }
-  bind('library',display)
-  $('sort').onchange=display
+  })
   function layout(grid){
-    $('shelf').classList.toggle('grid',grid)
-    $('grid').setAttribute('aria-pressed',grid)
-    $('list').setAttribute('aria-pressed',!grid)
+    $('shelf').classList.toggle('list',!grid)
+    pressed($('grid'),grid)
+    pressed($('list'),!grid)
   }
-  layout(read('view')!=='list')
-  for(const key of ['list','grid'])$(key).onclick=()=>{layout(key==='grid');save('view',key)}
+  layout(true)
+  for(const key of ['list','grid'])$(key).onclick=()=>layout(key==='grid')
 }
 if($('filters')){
-  const entries=$('frases')?quotes:ideas
-  const topics=i=>i.etiquetas||i.tema
-  addOptions('tag',entries.flatMap(x=>topics(x.item)))
-  $('tag').value=params.get('tema')||''
-  function filter(){
+  const entries=all('[data-from]').map(el=>{
+    const {from,kind,n}=el.dataset,b=books[from],i=b[kind][n]
+    return {el,b,kind,tags:i.etiquetas||[i.tema].filter(Boolean),text:norm([b.titulo,b.autor,b.categorias,terms(i)].join(' '))}
+  })
+  const tabs=all('[data-tab]')
+  let tab
+  function select(kind){
+    tab=kind
+    tabs.forEach(btn=>pressed(btn,btn.dataset.tab===kind))
+    const tags=new Set(entries.filter(x=>x.kind===tab).flatMap(x=>x.tags))
+    $('tag').replaceChildren(new Option('Tema',''),...[...tags].sort().map(t=>new Option(t,t)))
+    $('tag').hidden=!tags.size
+    $('term').placeholder=({ideas:'Buscar una idea…',frases:'Buscar una frase…',acciones:'Buscar una aplicación…'})[tab]
+  }
+  const route=location.pathname.split('/').filter(Boolean).pop()
+  select(tabs.find(btn=>btn.dataset.tab===params.get('tipo'))?.dataset.tab||({frases:'frases',practica:'acciones'})[route]||'ideas')
+  if(params.has('tema'))$('tag').value=params.get('tema')
+  const run=bind('filters',()=>{
     let n=0
-    all('[data-from]').forEach((el,j)=>{
-      const {b,item}=entries[j]
-      el.hidden=!(matches('category',b.categorias)&&matches('book',b.titulo)&&matches('tag',topics(item))&&(!$('type')||matches('type',item.tipo))&&norm(el.textContent).includes(norm($('term').value.trim())))
+    for(const {el,b,kind,tags,text} of entries){
+      el.hidden=!(tab===kind&&matches('category',b.categorias)&&matches('book',b.id)&&matches('tag',tags)&&text.includes(norm($('term').value)))
       if(!el.hidden)n++
-    })
+    }
     count(n)
-  }
-  bind('filters',filter)
-  for(const el of all('.tag'))el.onclick=()=>{$('tag').value=el.textContent;filter();$('tag').focus();$('filters').scrollIntoView()}
-  for(const el of all('.copy'))el.onclick=async()=>{
-    const t=el.closest('article').querySelector('blockquote').textContent
-    try{await navigator.clipboard.writeText(t);el.textContent='Copiada'}catch{prompt('Copia la frase',t)}
-  }
-}
-
-const key='journal.v1'
-let data=JSON.parse(read(key)||'{}')
-for(const field of all('[data-save]')){
-  const k=field.dataset.save
-  field.value=data[k]??field.value
-  field.oninput=()=>{if(field.validity.valid){data[k]=field.value;save(key,JSON.stringify(data))}}
-}
-if($('export')){
-  $('export').onclick=()=>{
-    const a=document.createElement('a')
-    a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,data},null,2)],{type:'application/json'}))
-    a.download='beyond-the-pages.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-  }
-  $('import').onclick=()=>$('file').click()
-  $('file').onchange=async()=>{
-    try{
-      const obj=JSON.parse(await $('file').files[0].text())
-      if(obj.version!==1||!obj.data||Array.isArray(obj.data)||typeof obj.data!=='object'||!Object.entries(obj.data).every(([k,v])=>/^[a-z0-9-]+\.[a-z0-9]+$/i.test(k)&&typeof v==='string'&&(!k.endsWith('.estado')||['Pendiente de aplicar','Interiorizado','En práctica'].includes(v))))throw Error()
-      if(confirm('¿Reemplazar los datos locales por esta copia?')&&save(key,JSON.stringify(obj.data)))location.reload()
-    }catch{$('status').textContent='Archivo no válido. Se mantienen los datos anteriores.'}
-    $('file').value=''
+  })
+  for(const btn of tabs)btn.onclick=()=>{
+    select(btn.dataset.tab)
+    history.replaceState(null,'','?tipo='+tab)
+    run()
+    appear(document.querySelector('.collection'))
   }
 }
-if($('mind')){
-  const tree=$('tree'),mind=$('mind')
-  let scale=1
-  function zoom(x){
-    scale=Math.max(.4,Math.min(2,x))
-    tree.style.zoom=scale
-    $('zoom').textContent=Math.round(scale*100)+' %'
-  }
-  $('out').onclick=()=>zoom(scale-.2)
-  $('in').onclick=()=>zoom(scale+.2)
-  $('zoom').onclick=()=>zoom(1)
-  $('full').onclick=async()=>{
-    if(document.fullscreenElement)return document.exitFullscreen()
-    if(!mind.classList.contains('expanded')&&mind.requestFullscreen){
-      try{await mind.requestFullscreen();return}catch{}
-    }
-    mind.classList.toggle('expanded')
-  }
-  window.addEventListener('keydown',e=>{if(e.key==='Escape')mind.classList.remove('expanded')})
-  for(const node of all('#tree button'))node.onclick=()=>{
-    const children=node.nextElementSibling
-    if(children){
-      children.hidden=!children.hidden
-      node.setAttribute('aria-expanded',!children.hidden)
-    }
-    all('#tree button').forEach(x=>x.classList.toggle('selected',x===node))
-    $('info').textContent=node.dataset.info||books[id].repaso||node.textContent
-    node.scrollIntoView({block:'nearest',inline:'nearest'})
-  }
+for(const el of all('.copy'))el.onclick=async()=>{
+  const block=el.closest('article').querySelector('blockquote')
+  const old=el.innerHTML
+  try{await navigator.clipboard.writeText(block.textContent);el.textContent='Copiada ✓'}
+  catch{getSelection().selectAllChildren(block);el.textContent='Texto seleccionado'}
+  el.disabled=true
+  setTimeout(()=>{el.innerHTML=old;el.disabled=false},1800)
 }
 if($('study')){
   let current
-  if(books[params.get('id')])$('book').value=books[params.get('id')].titulo
+  if(books[params.get('id')])$('book').value=params.get('id')
   function draw(){
-    const a=[$('kind').value==='Frases'?[]:ideas,$('kind').value==='Enseñanzas'?[]:quotes].flat().filter(({b})=>matches('book',b.titulo)&&matches('category',b.categorias))
+    const a=[$('kind').value==='Frases'?[]:ideas,$('kind').value==='Enseñanzas'?[]:quotes].flat().filter(({b})=>matches('book',b.id)&&matches('category',b.categorias))
     current=random(a,current)
     $('reveal').hidden=!current
     $('next').hidden=a.length<2
-    if(!current){$('flash').textContent='Sin tarjetas para esta selección.';return}
-    const {b,item:i}=current
-    $('flash').innerHTML=`<small>${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h3>${esc(i.titulo||i.texto)}</h3><p>${random(['¿En qué situación de hoy podrías aplicar esta idea?','¿Cómo se lo explicarías a un amigo?','¿Qué harías de otra manera la próxima vez?'])}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||b.repaso||'')}<p>${esc(i.ejemplo||'')}</p></div>`+link(url(b)+'#repaso','Resumen · '+b.titulo)
-    $('reveal').textContent=i.texto?'Ver contexto':'Mostrar respuesta'
+    if(!current){$('flash').textContent='No hay tarjetas para esta selección.';return}
+    const {b,item:i,n}=current
+    const original=b.ideas.find(x=>x.titulo===i.relacionada)
+    $('flash').innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
+    $('reveal').textContent='Mostrar respuesta'
+    appear($('flash'))
   }
   draw()
   $('next').onclick=draw
   all('#study select').forEach(el=>el.onchange=draw)
-  $('reveal').onclick=()=>{$('answer').hidden=false;$('reveal').hidden=true}
+  $('reveal').onclick=()=>{
+    $('answer').hidden=!$('answer').hidden
+    $('question').hidden=!$('answer').hidden
+    $('reveal').textContent=$('answer').hidden?'Mostrar respuesta':'Ver pregunta'
+    appear($('answer').hidden?$('question'):$('answer'))
+  }
   let interval
   $('timer').onclick=()=>{
     clearInterval(interval)
     const end=Date.now()+300000
-    $('timer').textContent='Reiniciar'
+    $('timer').textContent='Reiniciar 5 minutos'
     function tick(){
       const n=Math.ceil((end-Date.now())/1000)
       $('clock').textContent=n>0?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'Repaso completado'
@@ -198,21 +164,17 @@ if($('study')){
     }
     tick();interval=setInterval(tick,1000)
   }
+  if(params.get('minutos')==='5')$('timer').click()
 }
-if($('stats')){
-  const done=library.filter(b=>b.estado==='Terminado')
-  const rated=library.filter(b=>b.valoracion)
-  const pages=library.map(b=>b.leidas??(b.estado==='Terminado'?b.paginas:null)).filter(x=>x!=null)
-  const metrics={'Libros':library.length,'Terminados':done.length,'En lectura':library.filter(b=>['Leyendo','Releyendo'].includes(b.estado)).length,'Pendientes':library.filter(b=>b.estado==='Pendiente').length,'Páginas leídas registradas':pages.length?pages.reduce((a,b)=>a+b,0):'—','Valoración media':rated.length?(rated.reduce((a,b)=>a+b.valoracion,0)/rated.length).toLocaleString('es',{maximumFractionDigits:2})+' / 10':'—','Enseñanzas':ideas.length,'Frases':quotes.length,'Hábitos en práctica':actions.filter(({b,item:a})=>(data[b.id+'-'+a.id+'.estado']??a.estado)==='En práctica').length}
-  $('stats').innerHTML=Object.entries(metrics).map(([k,n])=>`<div class="panel">${k}<h3>${n}</h3></div>`).join('')
-  function chart(title,values){
-    const map=new Map()
-    for(const v of values.filter(Boolean))map.set(v,(map.get(v)||0)+1)
-    const rows=[...map].sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<div class="row">${esc(v)}<b>${n}</b></div><progress aria-label="${esc(v)}" max="${Math.max(...map.values())}" value="${n}"></progress>`)
-    $('stats').insertAdjacentHTML('beforeend',`<section class="panel"><h3>${title}</h3>${rows.join('')||'Sin datos'}</section>`)
+if(document.querySelector('.toc')){
+  const links=all('.toc a')
+  function track(){
+    const active=links.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<=135).pop()||links[0]
+    if(!active||active.hasAttribute('aria-current'))return
+    links.forEach(a=>a.removeAttribute('aria-current'))
+    active.setAttribute('aria-current','location')
+    if(innerWidth<901)active.parentElement.scrollLeft=active.offsetLeft-16
   }
-  chart('Lecturas por año',done.map(b=>b.fin?.slice(0,4)))
-  chart('Categorías',library.flatMap(b=>b.categorias))
-  chart('Idiomas',library.map(b=>b.idioma))
-  chart('Autores más leídos',done.map(b=>b.autor))
+  addEventListener('scroll',track,{passive:true})
+  track()
 }

@@ -1,6 +1,0 @@
-{% extends 'coleccion.html' %}{% block entries %}
-{% for v in books.values() %}{% for f in v.frases %}
-<article class="panel" data-from="{{v.id}}" data-n="{{loop.index0}}"><div class="row"><small>{{f.tipo}} · {{f.tema}}</small><button class="copy" aria-label="Copiar frase">{{icon('copy')}}</button></div>
-<blockquote>{{f.texto}}</blockquote>{{ui.note(f)}}{% if f.interpretacion %}<p>{{f.interpretacion}}</p>{% endif %}
-<a class="more" href="{{root}}libros/{{v.id}}/#frases">{{v.titulo}} · {{v.autor}}</a></article>
-{% endfor %}{% endfor %}{% endblock %}

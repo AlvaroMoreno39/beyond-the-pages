@@ -6,7 +6,7 @@ categorias:
 - Desarrollo personal
 - Comunicación
 - Relaciones humanas
-portada: carnegie.svg
+portada: carnegie.webp
 paginas: null
 idioma: null
 inicio: null
@@ -204,12 +204,15 @@ frases:
 - tipo: Paráfrasis
   texto: Escuchar con interés es una forma de hacer que alguien se sienta importante.
   tema: Escucha
+  relacionada: Escucha con atención
 - tipo: Paráfrasis
   texto: Una corrección resulta más fácil de aceptar cuando se conserva la dignidad de quien aprende.
   tema: Respeto
+  relacionada: Protege la dignidad
 - tipo: Paráfrasis
   texto: Para despertar entusiasmo, descubre primero qué ilusiona a la otra persona.
   tema: Motivación
+  relacionada: Conecta la propuesta con un deseo
 acciones:
 - id: escuchar
   habito: Escucha sin interrupciones
@@ -227,6 +230,10 @@ acciones:
   accion: Antes de pedir un cambio, identifica una limitación de la otra persona.
   ejemplo: Antes de insistir en una llamada temprana, revisa el horario local de tu colega.
 repaso: Pregunta antes de juzgar. Escucha y reconoce aportaciones concretas. En un desacuerdo, busca primero un punto común y admite tu parte del problema. Al corregir, protege la dignidad de la otra persona y acuerda un paso alcanzable.
+editorial: Deusto
+isbn: 978-84-234-4002-3
+fuente: https://www.planetadelibros.com/libro-como-ganar-amigos-e-influir-sobre-las-personas/433310
+orden: 1
 ---
 Carnegie explora cómo influye el trato cotidiano en la confianza. Sus treinta principios recorren cuatro situaciones: iniciar una relación, fortalecerla, resolver diferencias y acompañar a alguien que está aprendiendo. El hilo común es mirar la situación desde la perspectiva del otro.
 

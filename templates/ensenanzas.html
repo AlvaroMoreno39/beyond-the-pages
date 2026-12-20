@@ -1,8 +1,6 @@
-{% extends 'coleccion.html' %}{% block entries %}
-{% for v in books.values() %}{% for i in v.ideas %}
-<article class="panel yellow" data-from="{{v.id}}" data-n="{{loop.index0}}">
-<small>{{icon('lightbulb')}} Enseñanza · {{v.categorias|join(' · ')}}</small>
-<h3>{{i.titulo}}</h3><p>{{i.explicacion}}</p>{% if i.ejemplo %}<p><b>Ejemplo</b> · {{i.ejemplo}}</p>{% endif %}
-<div class="buttons">{% for tag in i.etiquetas %}<button class="tag">{{tag}}</button>{% endfor %}</div>
-<a class="more" href="{{root}}libros/{{v.id}}/#idea-{{loop.index}}">{{v.titulo}} · {{v.autor}}</a></article>
-{% endfor %}{% endfor %}{% endblock %}
+{% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
+<div class="tabs" id="tabs">{% for k,t in [('ideas','Enseñanzas'),('frases','Frases'),('acciones','Aplicaciones prácticas')] %}<button data-tab="{{k}}">{{t}}</button>{% endfor %}<a class="more" href="{{root}}mapas/">{{icon('network')}} Mapas mentales</a></div>
+<div class="filters" id="filters"><input type="search" id="term" placeholder="Buscar una idea…" aria-label="Buscar en la colección">{{ui.filters()}}{{ui.select('tag','Tema',topics)}}</div>
+<div class="row tools"><span id="count" aria-live="polite"></span><button id="reset" hidden>Limpiar filtros</button></div>
+<div class="collection">{% for k in ['ideas','frases','acciones'] %}{% for v in books.values() %}{% for i in v[k] %}{{ui.entry(v,i,loop.index,k,true)}}{% endfor %}{% endfor %}{% endfor %}</div>
+{% endblock %}

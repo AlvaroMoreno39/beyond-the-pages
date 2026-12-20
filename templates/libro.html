@@ -1,24 +1,19 @@
 {% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
-<div class="book lead">{{ui.cover(b)}}<div><span class="state">{{b.estado}}</span> {% if b.favorito %}♥ Favorito{% elif b.favorito==false %}♡{% endif %}
-<h1>{{b.titulo}}</h1><p>{{b.autor}} · {{b.categorias|join(' · ')}}</p>
-<small>{{b.paginas or '—'}} páginas · Idioma {{b.idioma or '—'}} · Inicio {{b.inicio or '—'}} · Fin {{b.fin or '—'}} · ★ {{b.valoracion or '—'}}/10</small>{{ui.progress(b)}}</div></div>
-<div class="buttons toolbar">{% for k,t in [('ideas','Enseñanzas'),('notas','Apuntes'),('frases','Frases'),('acciones','Aplicación práctica'),('mapa','Mapa mental'),('review','Review'),('repaso','Repaso rápido')] %}<a href="#{{k}}">{{t}}</a>{% endfor %}</div>
-<div class="prose"><h2>Resumen</h2>{{b.html}}
-<h2 id="ideas">Enseñanzas principales</h2>
-{% for i in b.ideas %}{% if loop.changed(i.capitulo) %}<h3>{{i.capitulo}}</h3>{% endif %}
-<details class="panel yellow" id="idea-{{loop.index}}"><summary>{{icon('lightbulb')}} {{loop.index}}. {{i.titulo}}</summary><p>{{i.explicacion}}</p>{% if i.ejemplo %}<p><b>Ejemplo</b> · {{i.ejemplo}}</p>{% endif %}{{ui.note(i)}}<p>{{i.reflexion}}</p>{% for tag in i.etiquetas %}<a class="tag" href="{{root}}ensenanzas/?tema={{tag|urlencode}}">{{tag}}</a>{% endfor %}</details>{% else %}Sin enseñanzas registradas.{% endfor %}
-<h2 id="notas">Notas por capítulos</h2>
-{% for cap in b.capitulos %}<h3>{{cap.titulo}}</h3>{% for label,value in cap.items() if label!='titulo' and value %}<p><b>{{label|capitalize}}</b> · {{value}}</p>{% endfor %}{% endfor %}
-<p><small>Los apuntes y borradores se guardan solo en este navegador. Puedes exportarlos en <a href="{{root}}practica/">Aplicación práctica</a>.</small></p>
-{% for branch in b.ramas %}<label>{{branch.titulo}}<textarea data-save="{{b.id}}.rama{{loop.index}}"></textarea></label>{% endfor %}
-<label>Apuntes y reflexiones<textarea data-save="{{b.id}}.notas"></textarea></label>
-<h2 id="frases">Frases favoritas</h2>{% for f in b.frases %}<blockquote>{{f.texto}}</blockquote><small>{{f.tipo}}</small> {{ui.note(f)}}<p>{{f.interpretacion}}</p>{% else %}Sin frases registradas.{% endfor %}
-<h2 id="acciones">Aplicación práctica</h2>
-{% for a in b.acciones %}<article class="panel pink"><small>{{icon('sprout')}} Cambio de hábitos</small><h3>{{a.habito}}</h3>{{a.accion}}</article>{% endfor %}
-<a class="more" href="{{root}}practica/">Seguimiento de hábitos →</a>
-{% for q in practice %}<label>{{q}}<textarea data-save="{{b.id}}.plan{{loop.index}}"></textarea></label>{% endfor %}</div>
-{% if b.ramas %}{% include 'mapa.html' %}{% else %}<p id="mapa">Mapa pendiente</p>{% endif %}
-<div class="prose"><h2 id="review">Mi review personal</h2>
-{% if b.review %}<a class="btn" href="{{root}}reviews/{{b.id}}/">Leer reseña</a>{% else %}<details><summary>Reseña pendiente · Escribir borrador local</summary>{% for q in questions %}<label>{{q}}<textarea data-save="{{b.id}}.opinion{{loop.index}}"></textarea></label>{% endfor %}<label>Valoración final del 1 al 10<input type="number" min="1" max="10" data-save="{{b.id}}.nota"></label></details>{% endif %}
-<h2 id="repaso">Repaso rápido</h2>{{b.repaso or 'Resumen pendiente.'}}<p><a class="btn primary" href="{{root}}repaso/?id={{b.id}}">Repasar con tarjetas</a></p></div>
+<a class="more" href="{{root}}biblioteca/">← Biblioteca</a>
+<div class="lead">{{ui.cover(b)}}<div>{{ui.meta(b)}}<h1>{{b.titulo}}</h1><p>{{b.autor}}</p><small>{{b.categorias|join(' · ')}}</small>
+{% if b.editorial %}<small>{{b.editorial}}{% if b.isbn %} · ISBN {{b.isbn}}{% endif %} {% if b.fuente %} · <a href="{{b.fuente}}">Ficha editorial →</a>{% endif %}</small>{% endif %}</div></div>
+<div class="reader"><aside><div class="toc">{% for k,t,show in [('resumen','Resumen',b.html or b.capitulos),('ideas','Enseñanzas',b.ideas),('frases','Frases',b.frases),('mapa','Mapa mental',b.ramas),('acciones','Aplicación práctica',b.acciones),('review','Mi reseña',b.review),('repaso','Repaso rápido',b.repaso)] %}{% if show %}<a href="#{{k}}">{{t}}</a>{% endif %}{% endfor %}</div></aside>
+<div class="prose">
+{% if b.html or b.capitulos %}<section id="resumen"><h2>Resumen</h2>{{b.html}}
+{% for cap in b.capitulos %}<h3>{{cap.titulo}}</h3>{% for label,value in cap.items() if label!='titulo' and value %}<p><b>{{label|capitalize}}</b> · {{value}}</p>{% endfor %}{% endfor %}</section>{% endif %}
+{% if b.ideas %}<section id="ideas"><h2>Enseñanzas</h2>
+{% if b.ramas|length>1 %}<ol class="parts">{% for group in b.ramas %}<li><a href="#parte-{{loop.index}}">{{group.titulo}}</a></li>{% endfor %}</ol>{% endif %}
+{% for group in b.ramas %}<div id="parte-{{loop.index}}" class="part"><small class="eyebrow">{{icon('lightbulb')}} Parte {{loop.index}}</small><h3>{{group.titulo}}</h3>{% if group.detalle %}<p>{{group.detalle}}</p>{% endif %}</div>
+{% for n in group.ideas %}{{ui.entry(b,b.ideas[n-1],n,'ideas')}}{% endfor %}{% endfor %}</section>{% endif %}
+{% if b.frases %}<section id="frases"><h2>Frases</h2>{% for f in b.frases %}{{ui.entry(b,f,loop.index,'frases')}}{% endfor %}</section>{% endif %}
+{% if b.ramas %}<section id="mapa"><h2>Mapa mental</h2>{% include 'mapa.html' %}</section>{% endif %}
+{% if b.acciones %}<section id="acciones"><h2>Aplicación práctica</h2>{% for a in b.acciones %}{{ui.entry(b,a,loop.index,'acciones')}}{% endfor %}</section>{% endif %}
+{% if b.review %}<section id="review"><h2>Mi reseña</h2><p>{{b.review.intro}}</p><a class="more" href="{{root}}reviews/{{b.id}}/">Leer la reseña completa →</a></section>{% endif %}
+{% if b.repaso %}<section id="repaso"><h2>Repaso rápido</h2><p>{{b.repaso}}</p>{% if b.ideas or b.frases %}<a class="btn primary" href="{{root}}repaso/?id={{b.id}}">Repasar con tarjetas {{icon('arrow-right')}}</a>{% endif %}</section>{% endif %}
+</div></div>
 {% endblock %}
