@@ -57,6 +57,102 @@ ideas:
   etiquetas:
   - crecimiento personal
   - hábitos
+- titulo: Reconocer el filtro de las expectativas
+  explicacion: La autora invita a observar cómo una expectativa previa orienta los detalles que seleccionamos y los que dejamos pasar.
+  ejemplo: Si das por hecho que alguien se opone a tu propuesta, busca también los puntos en los que sí ha mostrado acuerdo.
+  etiquetas:
+  - atención
+  - emociones
+- titulo: Distinguir un mal momento de un juicio global
+  explicacion: Una experiencia intensa puede teñir la valoración de un día entero. Examinar los momentos por separado permite describirlo con más precisión.
+  ejemplo: Después de una discusión por la noche, recuerda cómo transcurrieron la mañana y la tarde antes de calificar todo el día.
+  etiquetas:
+  - perspectiva
+  - bienestar
+- titulo: Notar cuándo la mente vuelve al pasado
+  explicacion: Revisar una experiencia puede ayudar a aprender. Cuando se repite la misma escena, la autora propone rescatar una lección y regresar a la actividad presente.
+  ejemplo: Si sigues pensando en una respuesta poco afortunada, decide si quieres disculparte y vuelve a lo que estabas haciendo.
+  etiquetas:
+  - atención
+  - emociones
+- titulo: Elegir un foco antes de empezar
+  explicacion: Tener claro a qué se quiere prestar atención ayuda a reconocer qué estímulos están compitiendo con esa intención.
+  ejemplo: Antes de abrir el correo, identifica la respuesta que necesitas enviar y empieza por ella.
+  etiquetas:
+  - atención
+  - prioridades
+- titulo: Descubrir situaciones que se repiten
+  explicacion: La autora propone identificar qué circunstancias suelen preceder a una reacción intensa para poder anticiparse con mayor cuidado.
+  ejemplo: Si las conversaciones sobre gastos se tensan siempre al final del día, prueba a elegir un momento de más calma.
+  etiquetas:
+  - estrés
+  - autoconocimiento
+- titulo: Escuchar las sensaciones con prudencia
+  explicacion: La tensión física puede invitar a hacer una pausa. Atribuir una molestia al estrés exige descartar otras explicaciones cuando corresponda.
+  ejemplo: Si un dolor persiste o te preocupa, consulta a un profesional en vez de dar por hecho que se debe al trabajo.
+  etiquetas:
+  - bienestar
+  - estrés
+- titulo: Pedir apoyo de forma concreta
+  explicacion: Explicar qué clase de ayuda se necesita permite que la otra persona responda con más claridad.
+  ejemplo: Antes de contar una preocupación, aclara si buscas consejo o simplemente unos minutos de escucha.
+  etiquetas:
+  - relaciones
+  - comunicación
+- titulo: Cuidar el efecto de las palabras
+  explicacion: La forma de describir un error puede hacer que una conversación se centre en la reparación o en defender la propia valía.
+  ejemplo: En vez de etiquetar a una persona como descuidada, menciona qué dato falta y cómo puede corregirlo.
+  etiquetas:
+  - empatía
+  - comunicación
+- titulo: Distinguir exigencia y perfeccionismo
+  explicacion: Un criterio de calidad ayuda a decidir cuándo terminar. La búsqueda de un resultado impecable puede hacer que incluso una tarea sencilla se prolongue sin límite.
+  ejemplo: Antes de redactar un aviso breve, decide qué tres datos necesita el destinatario.
+  etiquetas:
+  - autoconocimiento
+  - prioridades
+- titulo: Revisar la conversación interior
+  explicacion: El tono con el que interpretamos un tropiezo influye en la disposición a volver a intentarlo. Una descripción concreta facilita elegir qué corregir.
+  ejemplo: Después de un examen difícil, identifica qué tipo de ejercicio debes practicar en lugar de poner en duda toda tu capacidad.
+  etiquetas:
+  - emociones
+  - aprendizaje
+- titulo: Reconocer necesidades propias
+  explicacion: Comparar ritmos personales sin tener en cuenta las circunstancias puede llevar a asumir compromisos difíciles de sostener.
+  ejemplo: Antes de aceptar otro proyecto, revisa el descanso y las obligaciones familiares que necesitas proteger.
+  etiquetas:
+  - límites
+  - bienestar
+- titulo: Saber cuándo buscar ayuda
+  explicacion: Como límite de estas propuestas de reflexión, un malestar persistente que interfiere con la vida cotidiana merece atención profesional.
+  ejemplo: Si la preocupación impide descansar o trabajar de forma continuada, pide una cita para valorar qué ocurre.
+  etiquetas:
+  - apoyo
+  - bienestar
+- titulo: Traducir un valor en una elección
+  explicacion: Una prioridad abstracta se vuelve más clara al elegir entre dos usos concretos del tiempo.
+  ejemplo: Si quieres estar más presente en casa, termina una tarea prescindible mañana y comparte hoy la cena.
+  etiquetas:
+  - prioridades
+  - crecimiento personal
+- titulo: Reconocer el apoyo que recibes
+  explicacion: Reparar en un gesto concreto de otra persona permite expresar gratitud de una forma que esa persona pueda reconocer.
+  ejemplo: Agradece a quien te acompañó a una cita el tiempo que reservó para ti.
+  etiquetas:
+  - gratitud
+  - relaciones
+- titulo: Poner límites a conversaciones que desgastan
+  explicacion: Cuidar una relación también puede implicar decidir cuándo conviene interrumpir una conversación y en qué condiciones retomarla.
+  ejemplo: Si una llamada deriva en reproches, acuerda hablar al día siguiente sobre un asunto concreto.
+  etiquetas:
+  - límites
+  - relaciones
+- titulo: Dar continuidad a un proyecto con sentido
+  explicacion: Una actividad importante puede quedar desplazada por las urgencias aunque siga siendo valiosa. Revisarla periódicamente ayuda a mantenerla presente.
+  ejemplo: Si quieres recuperar el contacto con un familiar, acuerda la próxima visita antes de terminar la actual.
+  etiquetas:
+  - prioridades
+  - relaciones
 frases:
 - tipo: Paráfrasis
   texto: Entre lo que ocurre y lo que sientes también está la historia que te cuentas sobre lo ocurrido.
@@ -70,6 +166,14 @@ frases:
   texto: Una forma de reconocer lo que valoras es mirar a qué le reservas tiempo.
   tema: Prioridades
   relacionada: Reservar tiempo para lo valioso
+- tipo: Paráfrasis
+  texto: Un momento difícil puede ocupar toda tu atención sin representar todo tu día.
+  tema: Perspectiva
+  relacionada: Distinguir un mal momento de un juicio global
+- tipo: Paráfrasis
+  texto: Pedir a alguien que te escuche un rato también es una forma concreta de pedir ayuda.
+  tema: Apoyo
+  relacionada: Pedir apoyo de forma concreta
 acciones:
 - id: paso-4
   habito: Acotar una preocupación
@@ -81,6 +185,11 @@ acciones:
   idea: Crear una pausa
   accion: Date tiempo para revisar el tono de un mensaje delicado.
   ejemplo: Relee la primera frase y transforma el reproche en una petición concreta.
+- id: paso-13
+  habito: Reconocer un patrón de tensión
+  idea: Descubrir situaciones que se repiten
+  accion: Identifica una circunstancia que se repite y ensaya un cambio en el momento o el lugar.
+  ejemplo: Busca un rato tranquilo para una decisión familiar que suele discutirse con prisas.
 repaso: Distingue el hecho de la interpretación, identifica la preocupación y decide qué merece atención ahora. Reserva tiempo para vínculos importantes y busca apoyo si el malestar persiste.
 portada: cosas-buenas.webp
 ---

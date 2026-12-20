@@ -57,15 +57,19 @@ def test(browser,origin):
     p.click('article:visible .copy')
     p.wait_for_selector('text=Copiada')
     p.click('[data-tab=acciones]')
-    assert p.locator('article:visible').count()==11
+    assert p.locator('article:visible').count()==15
     p.locator('article:visible a').first.click()
     p.wait_for_url('**/#accion-escuchar')
     print('Filtros OK')
     for page in Path('_site/libros').iterdir():
         visit('libros/'+page.name+'/#mapa')
         p.wait_for_selector('.branch')
+        expected=30 if page.name=='carnegie' else 24
+        assert p.locator('.prose .ideas').count()==expected
+        assert p.locator('.prose .frases').count()==(3 if page.name=='carnegie' else 5)
         for branch in p.locator('.branch').all():
             branch.evaluate('e=>e.click()')
+        assert p.locator('.twig:visible').count()==expected
         assert p.evaluate('''() => {
           const a=[...document.querySelectorAll('#tree button')].map(e=>e.getBoundingClientRect())
           return a.every((r,i)=>a.every((s,j)=>i===j||r.right<=s.left||r.left>=s.right||r.top>=s.bottom||r.bottom<=s.top))

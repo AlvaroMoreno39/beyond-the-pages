@@ -4,7 +4,9 @@
     "detalle": "La conducta tiene sentido dentro de una situación concreta.",
     "ideas": [
       1,
-      2
+      2,
+      9,
+      10
     ]
   },
   {
@@ -12,7 +14,9 @@
     "detalle": "La relación temporal entre un tema y un gesto sirve para formular preguntas prudentes.",
     "ideas": [
       3,
-      4
+      4,
+      11,
+      12
     ]
   },
   {
@@ -20,7 +24,9 @@
     "detalle": "Las personas regulan la distancia y el movimiento de maneras diferentes.",
     "ideas": [
       5,
-      6
+      6,
+      13,
+      14
     ]
   },
   {
@@ -28,7 +34,29 @@
     "detalle": "La observación es más útil cuando facilita una conversación abierta.",
     "ideas": [
       7,
-      8
+      8,
+      15,
+      16
+    ]
+  },
+  {
+    "titulo": "Pies, piernas y torso",
+    "detalle": "La orientación y los movimientos del cuerpo entero amplían lo que se observa durante una conversación. Su significado depende de la persona y la situación.",
+    "ideas": [
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "titulo": "Manos, mirada y expresión",
+    "detalle": "Las señales más llamativas son a menudo las más fáciles de sobreinterpretar. Estas observaciones sirven para ajustar la conversación.",
+    "ideas": [
+      21,
+      22,
+      23,
+      24
     ]
   }
 ]

@@ -57,6 +57,102 @@ ideas:
   etiquetas:
   - valentía
   - aprendizaje
+- titulo: Buscar el dato que incomoda
+  explicacion: El deseo de que un proyecto salga bien puede volver invisibles sus puntos débiles. Buscar una objeción sólida ayuda a corregirlos pronto.
+  ejemplo: Pregunta a quien dejó de usar tu servicio qué le hizo abandonarlo.
+  etiquetas:
+  - realismo
+  - estrategia
+- titulo: Mirar más allá de la urgencia
+  explicacion: La presión del momento estrecha la perspectiva. Examinar las consecuencias a medio plazo permite comparar mejor las opciones.
+  ejemplo: Antes de aceptar un encargo urgente, calcula qué compromisos de la próxima semana pondría en riesgo.
+  etiquetas:
+  - decisiones
+  - realismo
+- titulo: Proteger la capacidad de decidir
+  explicacion: Una colaboración puede aportar recursos y, al mismo tiempo, limitar el control del trabajo. Aclara quién decide sobre las cuestiones esenciales.
+  ejemplo: Antes de compartir un proyecto creativo, acuerda quién aprueba la versión final.
+  etiquetas:
+  - independencia
+  - negociación
+- titulo: Convertir una etapa de dependencia en aprendizaje
+  explicacion: Trabajar bajo la dirección de otra persona ofrece la ocasión de observar cómo organiza recursos y responde ante dificultades.
+  ejemplo: Cuando acompañes a una responsable a una reunión, observa cómo prepara las alternativas y pregunta después por sus criterios.
+  etiquetas:
+  - aprendizaje
+  - autonomía
+- titulo: Aprovechar una limitación concreta
+  explicacion: La escasez de recursos obliga a examinar qué parte de la propuesta proporciona realmente valor.
+  ejemplo: Con presupuesto para una sola sesión, prueba el taller con un grupo pequeño y recoge dudas antes de ampliar el programa.
+  etiquetas:
+  - adaptabilidad
+  - creatividad
+- titulo: Reutilizar lo aprendido en otro entorno
+  explicacion: Una habilidad adquirida bajo unas reglas puede ser útil bajo otras si se comprende qué problema resolvía.
+  ejemplo: La experiencia de organizar conciertos puede ayudar a coordinar proveedores y tiempos en una feria profesional.
+  etiquetas:
+  - adaptabilidad
+  - aprendizaje
+- titulo: Aprender el trabajo menos visible
+  explicacion: Quien conoce los detalles que sostienen un resultado detecta mejor qué falla cuando aumenta la exigencia.
+  ejemplo: Antes de dirigir un evento, participa en el montaje y en la atención a los asistentes.
+  etiquetas:
+  - dominio
+  - liderazgo
+- titulo: Acortar el camino entre el intento y la corrección
+  explicacion: Recibir señales tempranas del resultado evita invertir demasiado tiempo en una técnica que necesita revisión.
+  ejemplo: Prueba el primer minuto de una charla ante un colega y ajusta el inicio antes de memorizarla entera.
+  etiquetas:
+  - aprendizaje
+  - estrategia
+- titulo: Hacer explícita una tensión
+  explicacion: Evitar una conversación incómoda puede dejar que el problema crezca. Identificar el desacuerdo permite decidir si merece una negociación.
+  ejemplo: Si dos equipos creen que el otro hará las pruebas, reúne a ambos para repartir el trabajo antes de la entrega.
+  etiquetas:
+  - conflictos
+  - valentía
+- titulo: Elegir qué merece una confrontación
+  explicacion: Responder a toda provocación entrega a otros el control de tu atención. Pregúntate qué resultado cambiaría al intervenir.
+  ejemplo: Deja pasar una pulla menor y reserva la conversación para aclarar una decisión que afecta al equipo.
+  etiquetas:
+  - conflictos
+  - estrategia
+- titulo: Dar el primer paso como líder
+  explicacion: Asumir una parte del riesgo que se pide a los demás vuelve más creíble una propuesta.
+  ejemplo: Si pides al equipo que exponga errores para aprender, comparte primero una decisión propia que corregirías.
+  etiquetas:
+  - liderazgo
+  - responsabilidad
+- titulo: Sostener un límite con claridad
+  explicacion: El temor a perder una oportunidad puede llevar a aceptar condiciones que hacen inviable el trabajo.
+  ejemplo: Ante una petición de última hora, indica qué tarea habría que aplazar para poder asumirla.
+  etiquetas:
+  - límites
+  - independencia
+- titulo: Revisar las etiquetas ajenas
+  explicacion: Una reputación adquirida en una etapa puede reducir las opciones que uno se atreve a explorar después.
+  ejemplo: Aunque te conozcan por tu trabajo técnico, prepara una propuesta para facilitar una reunión de diseño.
+  etiquetas:
+  - identidad
+  - mentalidad
+- titulo: Separar la crítica del permiso
+  explicacion: La opinión de otros puede aportar información sin decidir por ti qué vale la pena intentar.
+  ejemplo: Pide comentarios sobre el coste de un proyecto y decide con tus propios criterios si merece una prueba.
+  etiquetas:
+  - autonomía
+  - valentía
+- titulo: Considerar el coste de esperar
+  explicacion: Posponer una decisión también tiene consecuencias. Comparar el riesgo de actuar con el de permanecer inmóvil cambia la evaluación.
+  ejemplo: Calcula qué perderías si dejaras pasar otro curso antes de solicitar una beca.
+  etiquetas:
+  - decisiones
+  - miedo
+- titulo: Mirar las prioridades desde el final
+  explicacion: Recordar que el tiempo es limitado puede dar otra medida a una incomodidad pasajera.
+  ejemplo: Imagina qué lamentarías más dentro de unos años, un rechazo puntual o haber renunciado a presentar tu trabajo.
+  etiquetas:
+  - perspectiva
+  - valentía
 frases:
 - tipo: Paráfrasis
   texto: Antes de renunciar por miedo, distingue lo que sabes de lo que imaginas que puede salir mal.
@@ -70,6 +166,14 @@ frases:
   texto: Puedes cambiar de estrategia sin renunciar a lo que quieres conseguir.
   tema: Adaptabilidad
   relacionada: Cambiar de táctica a tiempo
+- tipo: Paráfrasis
+  texto: Cuando más deseas que una idea funcione, más útil resulta escuchar a quien ve su punto débil.
+  tema: Realismo
+  relacionada: Buscar el dato que incomoda
+- tipo: Paráfrasis
+  texto: También pagas un precio por esperar. Inclúyelo al calcular el riesgo de actuar.
+  tema: Decisiones
+  relacionada: Considerar el coste de esperar
 acciones:
 - id: paso-1
   habito: Examinar una preocupación
@@ -81,6 +185,11 @@ acciones:
   idea: Cambiar de táctica a tiempo
   accion: Ensaya un cambio pequeño que puedas revertir.
   ejemplo: Prueba un formato nuevo de reunión durante una semana.
+- id: paso-23
+  habito: Comparar el coste de actuar y esperar
+  idea: Considerar el coste de esperar
+  accion: Valora qué puede ocurrir si pruebas algo pequeño y qué perderías al posponerlo.
+  ejemplo: Compara enviar hoy una propuesta piloto con dejar pasar el plazo de inscripción.
 repaso: Separa hechos y temores, identifica tus dependencias y busca una prueba reversible. Observa cómo responde el entorno. Cambia el método si hace falta y protege el tiempo de práctica.
 portada: la-ley-numero-50.webp
 ---
