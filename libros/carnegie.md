@@ -2,6 +2,7 @@
 titulo: Cómo ganar amigos e influir sobre las personas
 autor: Dale Carnegie
 estado: Leyendo
+nombre_grupo: Parte
 categorias:
 - Desarrollo personal
 - Comunicación
@@ -201,6 +202,69 @@ ideas:
   - liderazgo
   - motivación
   capitulo: Parte IV · Capítulo 9
+- titulo: Pedir consejo con una pregunta precisa
+  explicacion: Una petición de consejo puede dar a quien conoce el problema un papel real en la solución. Conviene explicar qué decisión está abierta y por qué su experiencia importa.
+  ejemplo: Vas a cambiar las instrucciones de acogida. Escribe a alguien que llegó hace un mes y pregúntale en qué paso necesitó ayuda. Cuando revises la guía, cuéntale qué hiciste con su sugerencia.
+  etiquetas:
+  - comunicación
+  - escritura
+  capitulo: Parte V · Cartas
+- titulo: Escribir desde la situación del destinatario
+  explicacion: Antes de enviar una carta, piensa qué sabe ya quien la recibe, cuánto tiempo tiene y qué puede aportar sin asumir una obligación inesperada.
+  ejemplo: Quieres invitar a una antigua profesora a hablar con tu clase. Explica qué pregunta se hacen los alumnos, ofrece una intervención breve y deja que ella decida si prefiere contestar por escrito.
+  etiquetas:
+  - empatía
+  - escritura
+  capitulo: Parte V · Cartas
+- titulo: Salir del ciclo de los reproches
+  explicacion: Una queja que se repite puede tapar el acuerdo que falta. Para salir del bucle hace falta concretar qué necesita cada persona y quién se ocupará de ello.
+  ejemplo: Llevas varios días recordando que falta comida en casa. Reservad diez minutos para repartir la planificación, la compra y la reposición. Decidid también quién revisa lo que queda.
+  etiquetas:
+  - pareja
+  - convivencia
+  capitulo: Parte VI · Capítulo 1
+- titulo: Dejar espacio a los gustos propios
+  explicacion: La convivencia permite compartir proyectos y conservar aficiones distintas. El deseo de pasar tiempo juntos puede negociarse sin exigir que el otro cambie su carácter.
+  ejemplo: A ti te encanta invitar gente a cenar y tu pareja descansa mejor en silencio. Buscad una frecuencia que os venga bien y deja otros encuentros para fuera de casa.
+  etiquetas:
+  - pareja
+  - autonomía
+  capitulo: Parte VI · Capítulo 2
+- titulo: Hablar de la conducta que duele
+  explicacion: Una crítica global convierte un incidente en un juicio sobre la persona. Describir el efecto de un gesto concreto ayuda a plantear una reparación.
+  ejemplo: Durante una cena se hizo una broma con un asunto privado. Explica a solas por qué te incomodó y acordad qué temas requieren permiso antes de contarlos.
+  etiquetas:
+  - pareja
+  - comunicación
+  capitulo: Parte VI · Capítulo 3
+- titulo: Reconocer el trabajo que se da por hecho
+  explicacion: Una parte del trabajo doméstico consiste en anticipar lo que hará falta. Nombrar ese esfuerzo permite hablar también de cómo repartirlo.
+  ejemplo: Descubres que tu pareja lleva meses coordinando las citas familiares. Reconoce el tiempo que supone y propón encargarte de las próximas, incluidos los cambios de hora.
+  etiquetas:
+  - pareja
+  - gratitud
+  capitulo: Parte VI · Capítulo 4
+- titulo: Recordar los detalles que importan
+  explicacion: Un gesto cobra valor cuando recoge algo que la otra persona te ha contado. Preguntarse qué le haría ilusión ayuda a evitar los regalos por compromiso.
+  ejemplo: Tu pareja mencionó una exposición que cierra pronto. Averigua el horario y propón ir juntos el sábado, dejando que decida si le apetece.
+  etiquetas:
+  - pareja
+  - atención
+  capitulo: Parte VI · Capítulo 5
+- titulo: Mantener la cortesía en casa
+  explicacion: La familiaridad puede hacer que demos por disponible el tiempo del otro. Pedir las cosas con respeto importa también en los días de prisa.
+  ejemplo: Cuando necesitas el coche a primera hora, pregunta si tu pareja ya contaba con él antes de coger las llaves. Si vuestros planes coinciden, buscad juntos otra opción.
+  etiquetas:
+  - pareja
+  - respeto
+  capitulo: Parte VI · Capítulo 6
+- titulo: Poder hablar de intimidad
+  explicacion: Carnegie dedica el cierre a la educación sexual en la pareja. Una aplicación actual es poder hablar de dudas, preferencias y límites con libertad para dejar la conversación cuando se quiera.
+  ejemplo: En un momento tranquilo, pregunta si apetece hablar de cómo os sentís últimamente. Si la respuesta es que ahora no, respétala. Para una duda de salud, podéis acudir a un profesional cualificado.
+  etiquetas:
+  - pareja
+  - comunicación
+  capitulo: Parte VI · Capítulo 7
 frases:
 - tipo: Paráfrasis
   texto: Escuchar con interés es una forma de hacer que alguien se sienta importante.
@@ -216,9 +280,9 @@ frases:
   relacionada: Conecta la propuesta con un deseo
 - tipo: Cita textual
   texto: Y éste es un libro de acción.
-  interpretacion: Carnegie invita a probar sus principios fuera de la lectura. Elige uno y piensa en la próxima conversación en que podrías ensayarlo.
+  interpretacion: En la introducción, Carnegie cuenta que sus alumnos ensayaban las ideas y compartían lo ocurrido. Puedes probarlo con una petición real y observar qué respuesta recibes.
   tema: Práctica
-  relacionada: Escucha con atención
+  relacionada: Pedir consejo con una pregunta precisa
   capitulo: Introducción
 - tipo: Paráfrasis
   texto: Antes de juzgar una decisión, averigua qué opciones veía quien la tomó.
@@ -252,6 +316,22 @@ frases:
   texto: Señalar un avance concreto ayuda a quien aprende a saber qué repetir.
   tema: Aprendizaje
   relacionada: Celebra los pequeños avances
+- tipo: Paráfrasis
+  texto: Es más fácil comprometerse con una decisión cuando has podido darle forma.
+  tema: Cooperación
+  relacionada: Deja espacio para que la idea sea suya
+- tipo: Paráfrasis
+  texto: Al pedir consejo, explica qué parte de la decisión sigue abierta.
+  tema: Escritura
+  relacionada: Pedir consejo con una pregunta precisa
+- tipo: Paráfrasis
+  texto: Querer a alguien también implica dejarle espacio para seguir siendo quien es.
+  tema: Pareja
+  relacionada: Dejar espacio a los gustos propios
+- tipo: Paráfrasis
+  texto: La confianza que se gana en casa merece la misma cortesía que ofreces fuera.
+  tema: Convivencia
+  relacionada: Mantener la cortesía en casa
 acciones:
 - id: escuchar
   habito: Escucha sin interrupciones
@@ -298,7 +378,27 @@ acciones:
   idea: Celebra los pequeños avances
   accion: Describe un avance observable y pregunta qué hizo posible repetirlo.
   ejemplo: Un compañero ya explica los presupuestos sin leerlos. Dile en qué momento entendiste el coste y pregúntale cómo preparó ese ejemplo para conservarlo en la siguiente presentación.
-repaso: Pregunta antes de juzgar. Escucha y reconoce aportaciones concretas. En un desacuerdo, busca primero un punto común y admite tu parte del problema. Al corregir, protege la dignidad de la otra persona y acuerda un paso alcanzable.
+- id: tacto
+  habito: Corregir sin poner a nadie en evidencia
+  idea: Señala el problema con tacto
+  accion: Si detectas una equivocación en una reunión, decide qué dato necesita el grupo ahora y qué puede conversarse después en privado.
+  ejemplo: El gráfico mezcla dos trimestres. Pide confirmar el período antes de decidir y ofrece revisar la tabla con quien la preparó durante la pausa.
+- id: carta
+  habito: Revisar una petición antes de enviarla
+  idea: Pedir consejo con una pregunta precisa
+  accion: Lee el mensaje desde el lugar de quien lo recibirá. Subraya la única pregunta que necesitas que responda y elimina las que puedan esperar.
+  ejemplo: En vez de adjuntar cuarenta páginas para pedir una opinión general, señala la página del presupuesto y pregunta si el tiempo estimado para el montaje es realista.
+- id: reparto
+  habito: Repartir una responsabilidad entera
+  idea: Reconocer el trabajo que se da por hecho
+  accion: Elegid una tarea frecuente y enumerad juntos qué hay que prever, hacer y comprobar. Acordad quién se encarga de cada paso.
+  ejemplo: Si asumes la compra esta semana, revisa la despensa, prepara la lista y repón lo que falta. El domingo comentad si la otra persona pudo olvidarse de verdad del encargo.
+- id: detalle
+  habito: Retomar algo que te contaron
+  idea: Recordar los detalles que importan
+  accion: Recuerda un acontecimiento importante para tu pareja y pregunta por él cuando haya pasado. Dale margen para decidir si quiere hablar.
+  ejemplo: Si hoy iba a pedir un cambio de horario, al volver a casa pregúntale cómo fue. Si prefiere descansar, deja para después las preguntas sobre los nuevos planes.
+repaso: Pregunta antes de juzgar. Escucha y reconoce aportaciones concretas. En un desacuerdo, busca primero un punto común y admite tu parte del problema. Al corregir, protege la dignidad de la otra persona y acuerda un paso alcanzable. Al escribir, aclara qué necesitas de quien te lee. En casa, conserva la cortesía y pregunta qué gesto haría sentir cuidada a tu pareja.
 editorial: Deusto
 isbn: 978-84-234-4002-3
 fuente: https://www.planetadelibros.com/libro-como-ganar-amigos-e-influir-sobre-las-personas/433310
@@ -306,4 +406,4 @@ orden: 1
 ---
 Carnegie explora cómo influye el trato cotidiano en la confianza. Sus treinta principios recorren cuatro situaciones: iniciar una relación, fortalecerla, resolver diferencias y acompañar a alguien que está aprendiendo. El hilo común es mirar la situación desde la perspectiva del otro.
 
-**Guía de lectura.** Los treinta principios se encuentran en las cuatro primeras partes de la [edición de Deusto](https://www.planetadelibros.com/libros-primeros-capitulos/como-ganar-amigos-e-influir-sobre-las-personas/433310). Cada parte vuelve a empezar por el capítulo 1. Esta selección deja fuera las dos partes finales de esa edición.
+**Guía de lectura.** Los treinta principios se encuentran en las cuatro primeras partes de la [edición de Deusto](https://www.planetadelibros.com/libros-primeros-capitulos/como-ganar-amigos-e-influir-sobre-las-personas/433310). Cada parte vuelve a empezar por el capítulo 1. Las cartas de la quinta parte y la vida en pareja de la sexta se trabajan aparte. Las situaciones actuales que acompañan a estas ideas son propuestas de la biblioteca.

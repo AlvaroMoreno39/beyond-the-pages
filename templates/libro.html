@@ -8,7 +8,7 @@
 {% for cap in b.capitulos %}<h3>{{cap.titulo}}</h3>{% for label,value in cap.items() if label!='titulo' and value %}<p><b>{{label|capitalize}}</b> · {{value}}</p>{% endfor %}{% endfor %}</section>{% endif %}
 {% if b.ideas %}<section id="ideas"><h2>Enseñanzas</h2>
 {% if b.ramas|length>1 %}<ol class="parts">{% for group in b.ramas %}<li><a href="#parte-{{loop.index}}">{{group.titulo}}</a></li>{% endfor %}</ol>{% endif %}
-{% set position=namespace(n=0) %}{% for group in b.ramas %}<div id="parte-{{loop.index}}" class="part"><small class="eyebrow">{{icon('lightbulb')}} Parte {{loop.index}}</small><h3>{{group.titulo}}</h3>{% if group.detalle %}<p>{{group.detalle}}</p>{% endif %}</div>
+{% set position=namespace(n=0) %}{% for group in b.ramas %}<div id="parte-{{loop.index}}" class="part"><small class="eyebrow">{{icon('lightbulb')}} {{b.nombre_grupo or 'Tema'}} {{loop.index}}</small><h3>{{group.titulo}}</h3>{% if group.detalle %}<p>{{group.detalle}}</p>{% endif %}</div>
 {% for n in group.ideas %}{% set position.n=position.n+1 %}{{ui.entry(b,b.ideas[n-1],n,'ideas',number=position.n)}}{% endfor %}{% endfor %}</section>{% endif %}
 {% if b.frases %}<section id="frases"><h2>Frases</h2>{% for f in b.frases %}{{ui.entry(b,f,loop.index,'frases')}}{% endfor %}</section>{% endif %}
 {% if b.ramas %}<section id="mapa"><h2>Mapa mental</h2>{% include 'mapa.html' %}</section>{% endif %}

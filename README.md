@@ -95,13 +95,15 @@ python test_browser.py
 python test_layout.py --screenshots
 ```
 
-La prueba de interacción usa Chromium del sistema si está disponible y sirve el sitio bajo un subdirectorio local. Verifica tres anchos, el regreso a la lista filtrada, el índice móvil, la conservación de la clave antigua, navegación, filtros, búsqueda, copia, mapas y repaso. Adapta los recuentos y textos esperados si cambias los libros. Ante un fallo de compilación comprueba las sangrías YAML, identificadores, fechas, archivos de portada y referencias del mapa.
+La prueba de interacción usa Chromium del sistema si está disponible y sirve el sitio bajo un subdirectorio local. Verifica tres anchos, el regreso a la lista filtrada, el índice móvil, la conservación de la clave antigua, navegación, filtros, búsqueda, copia, mapas y repaso. Los recuentos y los destinos de los enlaces se comprueban contra cada Markdown. Si sustituyes los libros del catálogo inicial, adapta los ejemplos de búsqueda y navegación. Ante un fallo de compilación comprueba las sangrías YAML, identificadores, fechas, archivos de portada y referencias del mapa.
 
 La prueba de composición recorre las páginas en modo claro y oscuro a 320, 375, 393, 430, 768, 1024, 1440 y 1920 píxeles. Comprueba desbordamientos, solapamientos y áreas táctiles. Con `--screenshots` guarda capturas del área visible en la carpeta temporal que imprime al arrancar. Revisa las imágenes y prueba también con gestos y teclado. La opción `--stress-only` ejecuta solo los casos de títulos largos, reseña de prueba y estanterías de 1, 2, 7 y 11 libros, en una copia temporal que queda fuera de la publicación.
 
 ## Referencias de lectura
 
-El orden de las ramas es temático. Escribe la ubicación en `capitulo` de cada idea, por ejemplo `Parte II · Capítulo 4`. La cifra que precede a una enseñanza en la ficha solo indica su posición en la selección. Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
+Cada libro tiene su propia extensión. Antes de publicar, compara la ficha con el índice de la edición, identifica las ideas distintivas y revisa qué aporta cada ejemplo. Añade frases cuando merezcan recordarse por sí mismas y aplicaciones cuando permitan ensayar una conducta concreta. No hay un mínimo ni un objetivo común de elementos.
+
+El orden de las ramas es temático. Utiliza el campo opcional `nombre_grupo: Parte` solo cuando los grupos sigan las partes de la edición. El valor predeterminado es «Tema». Escribe la ubicación en `capitulo` de cada idea, por ejemplo `Parte II · Capítulo 4`. La cifra que precede a una enseñanza en la ficha solo indica su posición en la selección. Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
 
 Vincula una frase con `relacionada` o una acción con `idea` usando el título exacto de la enseñanza. La compilación genera el enlace y completa la referencia de capítulo de las paráfrasis y acciones que carecen de ella. Si renombras una enseñanza, actualiza esos títulos también. Las citas textuales siempre necesitan su propia localización verificada. Las páginas nunca se heredan.
 

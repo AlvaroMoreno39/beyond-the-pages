@@ -179,13 +179,41 @@ ideas:
   - comunicación
   - empatía
   capitulo: Capítulo 7
+- titulo: Notar cuándo se interrumpe el movimiento
+  explicacion: Navarro describe la inmovilidad, el alejamiento y la confrontación como posibles respuestas ante una amenaza percibida. En una conversación, quedarse quieto también puede ser una forma de concentrarse.
+  ejemplo: Una compañera deja de tomar notas al oír un cambio de fecha. Si preguntas qué necesita revisar, quizá descubras que estaba calculando si llegará el material. La pausa por sí sola no dice qué pensaba.
+  etiquetas:
+  - lenguaje corporal
+  - contexto
+  capitulo: Capítulo 2
+- titulo: Observar el espacio que ocupan los brazos
+  explicacion: La posición de los brazos influye en el espacio del que disponen los demás. Esa consecuencia es más fácil de observar que la supuesta intención de imponer autoridad.
+  ejemplo: Durante una comida, alguien apoya ambos antebrazos a los lados del plato y la persona de al lado apenas puede moverse. Repartir el espacio resuelve algo concreto sin sacar conclusiones sobre el carácter de nadie.
+  etiquetas:
+  - espacio
+  - respeto
+  capitulo: Capítulo 5
+- titulo: Poner el saludo en su contexto
+  explicacion: El modo de dar la mano varía con la cultura, la salud, el contexto profesional y las preferencias de cada persona. Una impresión inicial puede condicionar injustamente cómo interpretas el resto del encuentro.
+  ejemplo: Entrevistas a alguien que ofrece la mano con poca fuerza. Al valorar la candidatura, revisa los ejemplos de trabajo que ha dado antes de atribuirle falta de confianza por el saludo.
+  etiquetas:
+  - contexto
+  - observación
+  capitulo: Capítulo 6
+- titulo: Poner a prueba la primera impresión del rostro
+  explicacion: Navarro se fija en pequeños cambios de los labios y los párpados. Es fácil recordar solo la expresión que encaja con lo que ya pensabas de la otra persona.
+  ejemplo: Al presentar una oferta, un cliente aprieta los labios. Crees que el precio le parece alto. Pregunta qué necesita revisar y deja que identifique el problema. Quizá esté sumando los plazos de dos proveedores.
+  etiquetas:
+  - comunicación no verbal
+  - contexto
+  capitulo: Capítulo 7
 frases:
 - tipo: Paráfrasis
   texto: Para reconocer un cambio de conducta, primero conoce la manera habitual de moverse de esa persona.
   tema: Observación
   relacionada: Establecer una referencia personal
 - tipo: Paráfrasis
-  texto: Un gesto aislado no demuestra que alguien mienta. Hasta el frío puede explicar unos brazos cruzados.
+  texto: El significado de unos brazos cruzados cambia si sabes que la sala está helada.
   tema: Contexto
   relacionada: Mirar el cuerpo en conjunto
 - tipo: Paráfrasis
@@ -193,7 +221,7 @@ frases:
   tema: Comunicación
   relacionada: Comprobar una hipótesis con tacto
 - tipo: Paráfrasis
-  texto: A veces se escucha mejor a quien sabe que puede marcharse cuando lo necesite.
+  texto: La distancia que una persona elige al hablar también forma parte de la conversación.
   tema: Espacio
   relacionada: Dejar libertad de movimiento
 - tipo: Paráfrasis
@@ -228,6 +256,10 @@ frases:
   texto: Una sonrisa cordial deja abierta la pregunta de si hay acuerdo.
   tema: Comunicación
   relacionada: Reconocer los límites de una sonrisa
+- tipo: Paráfrasis
+  texto: Que alguien se quede quieto señala un cambio de conducta. Su motivo sigue siendo una pregunta.
+  tema: Observación
+  relacionada: Notar cuándo se interrumpe el movimiento
 acciones:
 - id: paso-2
   habito: Describir antes de interpretar
@@ -274,7 +306,12 @@ acciones:
   idea: Evitar usar la mirada como prueba
   accion: Cuando dos relatos no encajen, busca una fuente independiente y da ocasión a todos de explicar la diferencia.
   ejemplo: Dos compañeros recuerdan horas distintas para una entrega. Abrid el historial del documento y comprobad si uno habla del borrador y el otro de la última versión.
-repaso: Observa cómo se mueve la persona en ese entorno, detecta cambios y considera varias explicaciones. Si algo importa, pregunta con respeto. Una señal de incomodidad no prueba una mentira.
+- id: espacio-mesa
+  habito: Revisar el espacio que ocupas
+  idea: Observar el espacio que ocupan los brazos
+  accion: En la próxima reunión presencial, comprueba si quienes se sientan a tu lado pueden utilizar la mesa y ver el documento que comentáis.
+  ejemplo: Si tu portátil y tus papeles obligan a otra persona a escribir sobre las rodillas, despeja una zona, comparte la hoja y pregúntale desde dónde la ve mejor.
+repaso: Empieza por la situación y el comportamiento habitual de esa persona. Mira qué cambia, en qué momento y qué ocurre después. Recorre mentalmente pies, torso, brazos, manos y rostro. Formula dos posibles explicaciones y, si importa, pregunta. Ni la mirada ni la inquietud demuestran que alguien mienta.
 portada: el-cuerpo-habla.webp
 ---
 Joe Navarro, con Marvin Karlins, propone observar la comunicación no verbal a partir de cambios en la postura, los movimientos y la distancia interpersonal. Sus ejemplos invitan a mirar el conjunto de una conversación y a considerar qué acaba de ocurrir.

@@ -4,7 +4,6 @@
     "detalle": "El temor puede inclinar la atención hacia aquello que confirma una amenaza.",
     "ideas": [
       1,
-      2,
       9,
       10
     ]
@@ -20,23 +19,21 @@
     ]
   },
   {
-    "titulo": "Adaptabilidad",
+    "titulo": "Aprovechar un cambio de circunstancias",
     "detalle": "Una dificultad puede aportar información sobre el entorno que antes permanecía oculta.",
     "ideas": [
-      5,
-      6,
       13,
+      6,
       14
     ]
   },
   {
-    "titulo": "Dominio del oficio",
+    "titulo": "Aprender el oficio",
     "detalle": "La paciencia ayuda a atravesar etapas de aprendizaje que ofrecen pocas recompensas inmediatas.",
     "ideas": [
-      7,
-      8,
       15,
-      16
+      7,
+      8
     ]
   },
   {
@@ -46,17 +43,29 @@
       17,
       18,
       19,
-      20
+      20,
+      27
     ]
   },
   {
-    "titulo": "Tiempo y perspectiva",
+    "titulo": "Ambición y perspectiva",
     "detalle": "La reflexión sobre la propia vulnerabilidad invita a reconsiderar la aprobación ajena, la ambición y el uso de un tiempo limitado.",
     "ideas": [
       21,
       22,
+      2,
       23,
       24
+    ]
+  },
+  {
+    "titulo": "Escuchar al público",
+    "detalle": "Los autores presentan el contacto directo con quienes reciben el trabajo como una forma de poner a prueba el propio criterio.",
+    "ideas": [
+      5,
+      16,
+      25,
+      26
     ]
   }
 ]

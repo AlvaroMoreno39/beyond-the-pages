@@ -131,7 +131,7 @@ ideas:
   - valentía
   capitulo: Capítulo 5
 - titulo: Elegir qué merece una confrontación
-  explicacion: Responder a toda provocación entrega a otros el control de tu atención. Pregúntate qué resultado cambiaría al intervenir.
+  explicacion: Los autores dan importancia a elegir los conflictos y a reconocer cuándo la pasividad permite que un problema crezca. En el trabajo conviene valorar el perjuicio, el poder de cada parte y las vías seguras para plantearlo.
   ejemplo: Deja pasar una pulla menor y reserva la conversación para aclarar una decisión que afecta al equipo. Si el comentario se repite y empieza a afectar a alguien, aborda también ese patrón. Elegir el momento no obliga a tolerarlo.
   etiquetas:
   - conflictos
@@ -179,6 +179,27 @@ ideas:
   - perspectiva
   - valentía
   capitulo: Capítulo 10
+- titulo: Contrastar la opinión con el uso real
+  explicacion: A veces la gente elogia un producto que luego apenas utiliza. El contacto directo con el público permite investigar esa diferencia sin asumir que todos quieren lo mismo.
+  ejemplo: Tu alumnado dice que le gusta la guía de estudio, pero nadie la trae a clase. Pide a dos personas que te enseñen cómo prepararon el último ejercicio. Quizá descubras que imprimen solo la hoja de ejemplos.
+  etiquetas:
+  - estrategia
+  - escucha
+  capitulo: Capítulo 7
+- titulo: Decidir qué hacer con una crítica
+  explicacion: Escuchar al público y conservar la iniciativa son dos tareas distintas. Un comentario revela una experiencia. La solución propuesta por quien lo hace es una posibilidad entre varias.
+  ejemplo: Varios oyentes piden que acortes un pódcast. Al preguntar cuándo lo abandonan, descubres que les cuesta encontrar la entrevista. Prueba a añadir un índice antes de recortar una conversación que valoran.
+  etiquetas:
+  - criterio
+  - estrategia
+  capitulo: Capítulo 7
+- titulo: Dar una dirección en mitad de la incertidumbre
+  explicacion: En el enfoque de Greene y 50 Cent, quien dirige debe dar al grupo una pauta para actuar incluso si faltan datos. En un equipo de trabajo eso implica explicar qué se ha decidido y qué podría hacer cambiar de rumbo.
+  ejemplo: Se cancela el tren de parte del equipo antes de un evento. Confirma quién puede abrir la sala, asigna la bienvenida y fija una hora para decidir si la primera ponencia se hará a distancia.
+  etiquetas:
+  - liderazgo
+  - estrategia
+  capitulo: Capítulo 6
 frases:
 - tipo: Paráfrasis
   texto: Antes de renunciar por miedo, distingue lo que sabes de lo que imaginas que puede salir mal.
@@ -209,11 +230,11 @@ frases:
   tema: Estrategia
   relacionada: Aprovechar una limitación concreta
 - tipo: Paráfrasis
-  texto: Tu público sabe algo que tú no puedes adivinar desde tu mesa.
+  texto: El público te muestra la distancia entre lo que pretendías ofrecer y lo que de verdad recibió.
   tema: Escucha
   relacionada: Escuchar a quienes reciben el resultado
 - tipo: Paráfrasis
-  texto: La parte más lenta de aprender un oficio suele ser la que luego parece fácil.
+  texto: Dominar un oficio exige atravesar la etapa en que repetir lo básico ya resulta aburrido.
   tema: Disciplina
   relacionada: Tolerar la repetición
 - tipo: Paráfrasis
@@ -274,7 +295,17 @@ acciones:
   idea: Elegir una dificultad útil
   accion: Separa una dificultad concreta y repítela en condiciones en las que puedas corregirla enseguida.
   ejemplo: Si al presentar un presupuesto te cuesta explicar un sobrecoste, ensaya solo ese minuto con una compañera. Pregúntale qué importe ha entendido y qué duda le queda.
-repaso: Separa hechos y temores, identifica tus dependencias y busca una prueba reversible. Observa cómo responde el entorno. Cambia el método si hace falta y protege el tiempo de práctica.
+- id: critica
+  habito: Separar el problema de la solución sugerida
+  idea: Decidir qué hacer con una crítica
+  accion: Elige una petición de cambio y averigua qué intentaba hacer la persona cuando apareció la dificultad. Diseña dos respuestas posibles antes de comprometerte con una.
+  ejemplo: Te piden más reuniones para conocer el estado de un proyecto. Si la duda habitual es quién tiene la siguiente decisión, probad a cerrar cada correo con un responsable y una fecha. Pregunta después qué sigue sin quedar claro.
+- id: perspectiva
+  habito: Revisar una decisión que aplazas
+  idea: Mirar las prioridades desde el final
+  accion: Los autores usan la conciencia de la muerte para revisar prioridades. Piensa en algo valioso que aplazas sin fecha y busca un primer paso que puedas asumir sin poner en riesgo tus obligaciones.
+  ejemplo: Quieres conservar las historias de tu abuelo y llevas meses buscando equipo de grabación. Pregúntale si le apetece conversar y qué preferiría dejar en privado. Una tarde juntos puede ser suficiente para empezar.
+repaso: Separa lo que sabes del miedo que estás anticipando. Identifica de quién dependes, qué podrías aprender y qué alternativa tienes. Contrasta tu propuesta con el público, mantén tu criterio y decide cuándo revisar el rumbo. Si sigues esperando, pregúntate qué parte de tu tiempo estás dispuesto a dedicar a esa espera.
 portada: la-ley-numero-50.webp
 ---
 Greene y 50 Cent parten de episodios de la trayectoria del músico para explorar cómo el miedo condiciona las decisiones. El libro recorre el tránsito entre entornos muy distintos y pregunta qué permite conservar margen de maniobra cuando cambian las reglas.

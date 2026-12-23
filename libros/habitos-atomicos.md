@@ -179,6 +179,43 @@ ideas:
   - identidad
   - adaptabilidad
   capitulo: Capítulo 20
+- titulo: Hacer un inventario de lo que ya haces
+  explicacion: Clear propone observar una secuencia cotidiana y valorar cada gesto según la identidad que quieres construir. La utilidad de un hábito depende de lo que persigues.
+  ejemplo: Al despertar apagas la alarma, consultas los mensajes y abres las noticias. Si te interesa salir de casa con calma, observa en qué momento pierdes la noción del tiempo. Tal vez quieras conservar la alarma y mover la lectura de noticias al trayecto en tren.
+  etiquetas:
+  - atención
+  - hábitos
+  capitulo: Capítulo 4
+  caso: Clear describe cómo el personal ferroviario japonés señala y nombra en voz alta elementos como las señales y los indicadores de velocidad. Hacer explícita una comprobación ayuda a prestar atención a una secuencia muy ensayada.
+- titulo: Evitar la señal antes de tener que resistir
+  explicacion: Si el impulso aparece siempre en el mismo sitio, cambiar una señal del entorno puede ahorrarte muchas decisiones. Es especialmente útil cuando estás cansado.
+  ejemplo: Cada vez que abres el navegador aparece una página de ofertas. Configura una pestaña vacía como inicio. Sigues pudiendo comprar cuando lo decidas, pero ya no tienes que decidirlo cada vez que vas a consultar el correo.
+  etiquetas:
+  - entorno
+  - autocontrol
+  capitulo: Capítulo 7
+- titulo: Descubrir qué recompensa estás buscando
+  explicacion: Una costumbre puede ser la solución aprendida a una necesidad más amplia. Entender qué esperas sentir abre otras maneras de satisfacerla.
+  ejemplo: Te levantas a por otro café justo antes de una tarea difícil. Un día sales a estirar las piernas y otro hablas un momento con un compañero. Observa si echabas de menos el café, un descanso o algo de compañía.
+  etiquetas:
+  - motivación
+  - hábitos
+  capitulo: Capítulo 10
+- titulo: Elegir un terreno donde te resulte natural practicar
+  explicacion: Clear propone probar actividades distintas antes de especializarse. El gusto por el proceso y las facilidades de cada persona influyen en las posibilidades de sostenerlo.
+  ejemplo: Quieres hacer más ejercicio y llevas meses abandonando el gimnasio. Prueba una ruta en bici y una clase de baile. Fíjate en qué actividad te dan ganas de repetir incluso la parte que todavía te cuesta.
+  etiquetas:
+  - aprendizaje
+  - motivación
+  capitulo: Capítulo 18
+- titulo: Reconocer el progreso que tarda en aparecer
+  explicacion: Los primeros resultados visibles pueden llegar mucho después de las primeras repeticiones. Conviene distinguir entre una habilidad que todavía se está formando y una práctica que necesita ajustes.
+  ejemplo: Tras varios ensayos aún tardas lo mismo en tocar una pieza. Al comparar dos grabaciones descubres que ahora mantienes el pulso en el estribillo. Conserva ese ejercicio y trabaja por separado los cambios de acorde.
+  etiquetas:
+  - constancia
+  - progreso
+  capitulo: Capítulo 1
+  caso: En el primer capítulo, Clear imagina un cubito de hielo en una habitación que se calienta poco a poco. El deshielo se ve al cruzar el umbral de fusión, aunque la habitación llevaba tiempo calentándose.
 frases:
 - tipo: Cita textual
   texto: No te elevas al nivel de tus metas. Desciendes al nivel de tus sistemas.
@@ -205,7 +242,7 @@ frases:
 - tipo: Paráfrasis
   texto: Hay esfuerzos que solo se hacen visibles cuando se han acumulado durante un tiempo.
   tema: Constancia
-  relacionada: El efecto acumulado de lo pequeño
+  relacionada: Reconocer el progreso que tarda en aparecer
 - tipo: Paráfrasis
   texto: La primera opción que ves puede decidir qué haces cuando vas con prisa.
   tema: Entorno
@@ -230,6 +267,18 @@ frases:
   texto: Si cambia lo que puedes hacer, busca otra manera de expresar lo que valoras.
   tema: Identidad
   relacionada: Mantener flexible la identidad
+- tipo: Paráfrasis
+  texto: Para cambiar una rutina, empieza por descubrir en qué momento la haces sin darte cuenta.
+  tema: Atención
+  relacionada: Hacer un inventario de lo que ya haces
+- tipo: Paráfrasis
+  texto: Una misma necesidad puede encontrar salida en costumbres muy distintas.
+  tema: Motivación
+  relacionada: Descubrir qué recompensa estás buscando
+- tipo: Paráfrasis
+  texto: Cuando elijas qué practicar, fíjate también en qué dificultad estás dispuesto a repetir.
+  tema: Aprendizaje
+  relacionada: Elegir un terreno donde te resulte natural practicar
 acciones:
 - id: paso-3
   habito: Leer después del desayuno
@@ -276,11 +325,39 @@ acciones:
   idea: Revisar el piloto automático
   accion: Elige una tarea que domines y pide a alguien que observe una ejecución completa.
   ejemplo: Mientras explicas una herramienta a una compañera nueva, pídele que te detenga en el primer paso que des por supuesto. Incorpóralo a la guía y vuelve a probarla con otra persona.
-repaso: Elige qué clase de persona quieres ser y diseña una acción mínima que lo exprese. Dale una señal visible, un comienzo sencillo y un cierre satisfactorio. Si un día falla, vuelve en la siguiente ocasión.
+- id: inventario
+  habito: Reconstruir una mañana
+  idea: Hacer un inventario de lo que ya haces
+  accion: Escribe en un papel qué haces desde que suena el despertador hasta que sales de casa. Señala una acción que ayuda a tu propósito y otra que lo complica.
+  ejemplo: Si preparas la mochila al levantarte y sueles olvidar algo, prueba a colocarla junto a la puerta después de cenar. Comprueba qué cambia a la mañana siguiente.
+- id: alternativa
+  habito: Probar una recompensa alternativa
+  idea: Descubrir qué recompensa estás buscando
+  accion: Cuando aparezca el impulso de distraerte, di qué esperas obtener y ensaya otra respuesta breve que pueda dártelo.
+  ejemplo: Si abres redes al terminar una tarea porque te apetece hablar con alguien, envía un mensaje directo a un amigo. Al volver, pregúntate si sigues buscando el mismo descanso.
+- id: acuerdo
+  habito: Pactar un compromiso que se pueda comprobar
+  idea: Acordar responsabilidades con otra persona
+  accion: Elige a alguien que quiera acompañarte. Acordad qué harás, cuándo se revisará y cómo retomaréis la práctica si un día se interrumpe.
+  ejemplo: Para preparar una charla, queda el jueves con una compañera y llévale una grabación de la apertura. Si te atascas, utiliza la cita para ensayarla delante de ella.
+- id: probar
+  habito: Explorar antes de especializarte
+  idea: Elegir un terreno donde te resulte natural practicar
+  accion: Prueba distintas maneras de aprender la misma destreza y compara qué parte de cada una te apetece repetir por iniciativa propia.
+  ejemplo: Para mejorar tu inglés, prueba una conversación, un relato corto y un vídeo subtitulado. Si vuelves al relato por curiosidad, úsalo como punto de partida para contar después la historia en voz alta.
+repaso: Reconstruye el último hábito que repetiste hoy. ¿Qué lo activó, qué buscabas, qué hiciste y qué obtuviste? Para consolidarlo, haz que la señal destaque, que te apetezca empezar, que el primer paso sea fácil y que el cierre resulte satisfactorio. Para debilitarlo, invierte esas condiciones. Observa qué identidad refuerza lo que repites.
 portada: habitos-atomicos.webp
 ---
 James Clear examina por qué repetimos ciertos comportamientos incluso cuando queremos cambiarlos. Propone observar la secuencia que une una señal, un deseo, una respuesta y una recompensa. Intervenir en uno de esos momentos puede hacer más fácil empezar o más difícil actuar por inercia.
 
 El libro combina dos escalas de tiempo. Hoy se puede cambiar de sitio un objeto. Con la repetición, ese pequeño ajuste puede contribuir a cambiar la idea que tenemos de nosotros mismos.
 
+### Las cuatro leyes en una misma tarde
+
+Quieres leer al llegar a casa, pero acabas viendo vídeos. Para favorecer la lectura, deja la novela en el sillón, elige una historia que te apetezca, empieza con una sola página y al terminar cuéntale a un amigo qué te ha intrigado. Así trabajas la señal, el deseo, la respuesta y la recompensa.
+
+Puedes aplicar las [cuatro leyes de Clear](https://jamesclear.com/atomic-habits-summary) en sentido inverso. Quita los avisos de vídeos, recuerda la frustración que te deja una hora de reproducción automática, desactiva esa reproducción y acuerda comentar con tu amigo qué hiciste con el rato que querías reservar. Haz un cambio cada vez para saber cuál te ayuda.
+
 **Guía de lectura.** Los capítulos siguen el [sumario de Diana](https://proassetspdlcom.cdnstatics2.com/usuaris/libros_contenido/arxius/43/42723_Habitos_atomicos.pdf). Para encontrar la regla de los dos minutos, por ejemplo, ve al capítulo 13. Las páginas indicadas corresponden a esa edición.
+
+Clear también explica el [inventario de hábitos](https://jamesclear.com/habits-scorecard) con un ejemplo de los ferrocarriles japoneses.

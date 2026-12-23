@@ -178,6 +178,48 @@ ideas:
   - prioridades
   - relaciones
   capitulo: Capítulo 9
+- titulo: Entender la respuesta de alerta
+  explicacion: Rojas Estapé utiliza el cortisol para explicar cómo el organismo se prepara ante situaciones exigentes. Es una hormona que cumple funciones normales y varía a lo largo del día. Sentirse en tensión no permite deducir su concentración.
+  ejemplo: Antes de una entrevista notas el pulso rápido. Al salir, la tensión cede. Si el malestar se mantiene durante semanas, describe su duración y su efecto en tu vida al consultar con un profesional. No hace falta atribuirlo a una hormona concreta.
+  etiquetas:
+  - estrés
+  - bienestar
+  capitulo: Capítulo 3
+- titulo: Distinguir preparación y preocupación repetida
+  explicacion: El libro explora cómo anticipar una amenaza puede prolongar la sensación de alarma. Una forma de distinguir la preparación de la preocupación repetitiva es mirar si cada vuelta al problema aporta información útil.
+  ejemplo: Esperas el resultado de una prueba. Preparar las preguntas para la consulta te deja una lista útil. Releer diez veces el mismo mensaje puede aumentar tu inquietud sin cambiar el siguiente paso.
+  etiquetas:
+  - estrés
+  - atención
+  capitulo: Capítulo 3
+- titulo: Advertir la prisa incluso en el tiempo libre
+  explicacion: La autora llama cronopatía a la obsesión por aprovechar cada minuto. El término describe aquí una forma de relacionarse con el tiempo. Convertir todo descanso en una tarea puede quitarle su función de descanso.
+  ejemplo: Esperas a un amigo y abres una lección de idiomas para aprovechar tres minutos. Al llegar, te irrita tener que interrumpirla. Pregúntate qué habrías preferido hacer con ese breve rato de espera.
+  etiquetas:
+  - tiempo
+  - atención
+  capitulo: Capítulo 7
+- titulo: Volver a lo que estás haciendo
+  explicacion: En su apartado sobre atención plena, la autora propone ejercitar la vuelta al presente. Puedes practicarla al notar que te has distraído y elegir una sensación de la actividad que tienes entre manos.
+  ejemplo: Mientras cocinas vuelves mentalmente a una discusión. Identifica que estás repasándola y lleva un momento la atención al sonido del hervor. Decide después si queda algo que quieras conversar con calma.
+  etiquetas:
+  - atención
+  - bienestar
+  capitulo: Capítulo 8
+- titulo: Separar placer inmediato y sentido
+  explicacion: La autora distingue la satisfacción de una experiencia agradable de la dirección que dan los vínculos y proyectos. Una misma actividad puede reunir ambas cosas.
+  ejemplo: Te encanta preparar postres. Hacer una receta de tu abuela con tus sobrinos añade al disfrute de cocinar la posibilidad de transmitir una historia familiar.
+  etiquetas:
+  - propósito
+  - bienestar
+  capitulo: Capítulo 1
+- titulo: Distinguir la culpa de la reparación
+  explicacion: En su reflexión sobre el pasado, la autora trata la culpa y el perdón. Es útil diferenciar aquello de lo que puedes hacerte cargo de la reacción que corresponde a la otra persona.
+  ejemplo: Olvidaste una fecha importante. Puedes reconocer el daño y preguntar si hay algo que puedas reparar. Tu disculpa no obliga a nadie a perdonarte ni a retomar el contacto.
+  etiquetas:
+  - emociones
+  - relaciones
+  capitulo: Capítulo 4
 frases:
 - tipo: Paráfrasis
   texto: Entre lo que ocurre y lo que sientes también está la historia que te cuentas sobre lo ocurrido.
@@ -229,6 +271,14 @@ frases:
   texto: Un proyecto empieza a ocupar un lugar en tu vida cuando sabes qué pequeño paso viene después.
   tema: Propósito
   relacionada: Dar continuidad a un proyecto con sentido
+- tipo: Paráfrasis
+  texto: Hasta el descanso puede convertirse en una obligación cuando necesitas aprovechar cada minuto.
+  tema: Tiempo
+  relacionada: Advertir la prisa incluso en el tiempo libre
+- tipo: Paráfrasis
+  texto: Una experiencia agradable y una vida con sentido responden a preguntas distintas.
+  tema: Propósito
+  relacionada: Separar placer inmediato y sentido
 acciones:
 - id: paso-4
   habito: Acotar una preocupación
@@ -275,7 +325,17 @@ acciones:
   idea: Traducir un valor en una elección
   accion: Elige algo que dices valorar y decide a qué actividad le quitarás tiempo para poder cuidarlo.
   ejemplo: Si quieres volver a dibujar, deja libre la primera media hora del domingo antes de abrir las noticias. Prepara el cuaderno y elige un objeto sencillo de casa para empezar.
-repaso: Distingue el hecho de la interpretación, identifica la preocupación y decide qué merece atención ahora. Reserva tiempo para vínculos importantes y busca apoyo si el malestar persiste.
+- id: sin-prisa
+  habito: Dejar una espera libre
+  idea: Advertir la prisa incluso en el tiempo libre
+  accion: Elige una espera breve que suelas llenar por inercia. Deja el móvil guardado y observa qué te impulsa a ocupar ese rato.
+  ejemplo: Mientras llega el autobús, fíjate en si necesitas consultar la hora o si te incomoda estar un minuto sin tarea. Puedes decidir escuchar música por gusto y no por obligación.
+- id: reparar
+  habito: Ofrecer una reparación concreta
+  idea: Distinguir la culpa de la reparación
+  accion: Si has causado un perjuicio, reconoce la parte que te corresponde y ofrece una opción realista. Deja a la persona afectada decidir si la acepta.
+  ejemplo: Cancelaste un plan después de que un amigo pagara una reserva. Pregunta cuánto se perdió y ofrece cubrir tu parte sin pedirle que te tranquilice por lo ocurrido.
+repaso: Distingue lo que ocurrió de lo que esperabas que ocurriera. Nombra la emoción y pregúntate si seguir pensando aporta algo que puedas hacer. Deja espacio para descansar, cuidar un vínculo o reparar un daño. La tensión que sientes merece atención, pero por sí sola no identifica una causa médica.
 portada: cosas-buenas.webp
 ---
 Marian Rojas Estapé explora cómo la atención, las expectativas y los vínculos influyen en la forma de vivir los acontecimientos. Combina relatos clínicos, divulgación y propuestas para reconocer preocupaciones repetitivas y recuperar espacio para lo que valoramos.

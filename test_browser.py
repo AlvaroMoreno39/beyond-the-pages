@@ -2,12 +2,17 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
 import threading,shutil
+import yaml
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
 def test(browser,origin):
+    catalog={path.stem:yaml.safe_load(path.read_text().split('---',2)[1])
+             for path in Path('libros').glob('*.md')}
+    def total(kind):
+        return sum(len(b.get(kind) or []) for b in catalog.values())
     errors=[]
     p=browser.new_page(viewport={'width':1366,'height':940},has_touch=True,permissions=['clipboard-write','clipboard-read'])
     p.on('pageerror',lambda e: errors.append(str(e)))
@@ -39,7 +44,7 @@ def test(browser,origin):
     p.locator('#results a').first.click()
     p.wait_for_selector('#idea-7')
     assert p.url.endswith('#idea-7')
-    assert p.locator('.prose .ideas').count()==30
+    assert p.locator('.prose .ideas').count()==len(catalog['carnegie']['ideas'])
     p.click('#search')
     p.fill('#query','cuidar la red')
     p.locator('#results a').first.click()
@@ -48,7 +53,7 @@ def test(browser,origin):
     visit('biblioteca/')
     assert p.is_hidden('#reset')
     p.click('#list')
-    assert p.locator('.list .volume').count()==5
+    assert p.locator('.list .volume').count()==len(catalog)
     p.click('#grid')
     for key,v in [('category','Bienestar emocional'),('state','Leyendo')]:
         p.select_option('#'+key,v)
@@ -65,29 +70,39 @@ def test(browser,origin):
     p.click('#reset')
     for i in range(5):p.select_option('#sort',index=i)
     visit('ensenanzas/')
+    assert p.locator('article:visible').count()==total('ideas')
     p.select_option('#tag','empatía')
     assert p.locator('article:visible').count()>1
     p.fill('#term','precipitada')
     assert p.locator('article:visible').count()>0
     p.click('#reset')
     p.click('[data-tab=frases]')
+    assert p.locator('article:visible').count()==total('frases')
     p.select_option('#tag','Escucha')
     p.click('article:visible .copy')
     p.wait_for_selector('text=Copiada')
     p.click('[data-tab=acciones]')
-    assert p.locator('article:visible').count()==45
+    assert p.locator('article:visible').count()==total('acciones')
     p.locator('article:visible a').first.click()
     p.wait_for_url('**/#accion-escuchar')
     print('Filtros OK')
     for page in Path('_site/libros').iterdir():
         visit('libros/'+page.name+'/#mapa')
+        book=catalog[page.name]
+        for kind in ('ideas','frases','acciones'):
+            assert p.locator('.prose .'+kind).count()==len(book.get(kind) or []),(page,kind)
+        titles={idea['titulo']:n for n,idea in enumerate(book.get('ideas') or [],1)}
+        expected=len(book.get('ideas') or [])
+        for kind,key in [('frases','relacionada'),('acciones','idea')]:
+            for n,item in enumerate(book.get(kind) or [],1):
+                if not item.get(key):
+                    continue
+                target=titles[item[key]]
+                name='frase-'+str(n) if kind=='frases' else 'accion-'+item['id']
+                assert p.locator('#'+name+' a.source').get_attribute('href')=='#idea-'+str(target)
+        if not expected:
+            continue
         p.wait_for_selector('.branch')
-        expected=30 if page.name=='carnegie' else 24
-        assert p.locator('.prose .ideas').count()==expected
-        assert p.locator('.prose .frases').count()==12
-        assert p.locator('.prose .acciones').count()==9
-        assert p.locator('.prose .reference').count()==expected+21
-        assert p.locator('.prose .frases a[href^="#idea-"],.prose .acciones a[href^="#idea-"]').count()==21
         for branch in p.locator('.branch').all():
             branch.evaluate('e=>e.click()')
         assert p.locator('.twig:visible').count()==expected
