@@ -57,7 +57,7 @@ function rememberFields(fields){
   remember(Object.fromEntries(fields.map(el=>[el.id,el.value])))
 }
 const behavior=()=>reduced.matches?'instant':'smooth'
-const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo].join(' ')
+const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo,i.caso].join(' ')
 const groups=[['Libros y autores',library.map(b=>[b.titulo,b.autor,url(b),norm([b.titulo,b.autor,...b.categorias,b.isbn].join(' '))])]]
 for(const [title,entries] of [['Enseñanzas',ideas],['Frases',quotes],['Aplicaciones prácticas',actions]]){
   groups.push([title,entries.map(({b,item:i,n,k})=>[i.titulo||i.texto||i.habito,b.titulo,url(b)+(k==='ideas'?'#idea-'+(n+1):k==='frases'?'#frase-'+(n+1):'#accion-'+i.id),norm(terms(i)+' '+b.titulo+' '+b.autor)])])
@@ -214,7 +214,7 @@ if($('study')){
     if(!current){$('flash').textContent='No hay tarjetas para esta selección.';return}
     const {b,item:i,n}=current
     const original=b.ideas.find(x=>x.titulo===i.relacionada)
-    $('flash').innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
+    $('flash').innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+(i.capitulo?'<small>'+esc([i.capitulo,b.referencia,i.pagina&&'Pág. '+i.pagina].filter(Boolean).join(' · '))+'</small>':'')+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
     $('reveal').textContent='Mostrar respuesta'
     appear($('flash'))
   }

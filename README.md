@@ -99,6 +99,12 @@ La prueba de interacción usa Chromium del sistema si está disponible y sirve e
 
 La prueba de composición recorre las páginas en modo claro y oscuro a 320, 375, 393, 430, 768, 1024, 1440 y 1920 píxeles. Comprueba desbordamientos, solapamientos y áreas táctiles. Con `--screenshots` guarda capturas del área visible en la carpeta temporal que imprime al arrancar. Revisa las imágenes y prueba también con gestos y teclado. La opción `--stress-only` ejecuta solo los casos de títulos largos, reseña de prueba y estanterías de 1, 2, 7 y 11 libros, en una copia temporal que queda fuera de la publicación.
 
+## Referencias de lectura
+
+El orden de las ramas es temático. Escribe la ubicación en `capitulo` de cada idea, por ejemplo `Parte II · Capítulo 4`. La cifra que precede a una enseñanza en la ficha solo indica su posición en la selección. Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
+
+Vincula una frase con `relacionada` o una acción con `idea` usando el título exacto de la enseñanza. La compilación genera el enlace y completa la referencia de capítulo de las paráfrasis y acciones que carecen de ella. Si renombras una enseñanza, actualiza esos títulos también. Las citas textuales siempre necesitan su propia localización verificada. Las páginas nunca se heredan.
+
 ## Fuentes y créditos
 
 Las notas temáticas y los ejemplos son síntesis y propuestas originales. Las agrupaciones facilitan la consulta y no pretenden reproducir índices oficiales. Cada ficha incluye la referencia de la edición consultada. Las miniaturas se muestran para identificar los libros comentados. Sus derechos corresponden a los titulares originales y no se concede una licencia general sobre ellas. Se conservan las marcas de procedencia del catálogo.

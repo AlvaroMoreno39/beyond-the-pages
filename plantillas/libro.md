@@ -18,6 +18,7 @@ ideas: []
 #    pagina:
 #    etiquetas: [comunicación, empatía]
 #    ejemplo:
+#    caso: Episodio del libro resumido con su referencia
 capitulos: []
 #  - titulo: Primer capítulo
 #    resumen:
@@ -30,6 +31,7 @@ frases: []
 #  - tipo: Paráfrasis
 #    texto: Texto breve
 #    tema: Comunicación
+#    relacionada: Idea central
 #    capitulo:
 #    pagina:
 #    interpretacion:

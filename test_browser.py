@@ -75,7 +75,7 @@ def test(browser,origin):
     p.click('article:visible .copy')
     p.wait_for_selector('text=Copiada')
     p.click('[data-tab=acciones]')
-    assert p.locator('article:visible').count()==15
+    assert p.locator('article:visible').count()==45
     p.locator('article:visible a').first.click()
     p.wait_for_url('**/#accion-escuchar')
     print('Filtros OK')
@@ -84,7 +84,10 @@ def test(browser,origin):
         p.wait_for_selector('.branch')
         expected=30 if page.name=='carnegie' else 24
         assert p.locator('.prose .ideas').count()==expected
-        assert p.locator('.prose .frases').count()==(3 if page.name=='carnegie' else 5)
+        assert p.locator('.prose .frases').count()==12
+        assert p.locator('.prose .acciones').count()==9
+        assert p.locator('.prose .reference').count()==expected+21
+        assert p.locator('.prose .frases a[href^="#idea-"],.prose .acciones a[href^="#idea-"]').count()==21
         for branch in p.locator('.branch').all():
             branch.evaluate('e=>e.click()')
         assert p.locator('.twig:visible').count()==expected

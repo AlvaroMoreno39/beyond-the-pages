@@ -41,7 +41,8 @@
         selection=leaf
         pressed(leaf,true)
         if(scale<.9){mode='manual';resize(1,leaf)}
-        $('info').innerHTML='<b>'+esc(idea.titulo)+'</b> · '+esc(idea.explicacion)+(idea.ejemplo?' '+esc(idea.ejemplo):'')
+        $('info').innerHTML='<b>'+esc(idea.titulo)+'</b> · '+esc(idea.explicacion)+(idea.ejemplo?' '+esc(idea.ejemplo):'')+
+          (idea.capitulo?'<small>'+esc([idea.capitulo,b.referencia].filter(Boolean).join(' · '))+'</small>':'')
       })
       pressed(leaf,false)
       return leaf

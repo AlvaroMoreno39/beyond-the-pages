@@ -53,6 +53,15 @@ for p in sorted(Path('libros').glob('*.md')):
     for i in b['ideas']:
         assert i['titulo'] and i['explicacion'], p
         i.setdefault('etiquetas',[])
+    # Related items share a chapter reference but never inherit a page.
+    by_title = {item['titulo']:(n,item) for n,item in enumerate(b['ideas'],1)}
+    for item in b['frases'] + b['acciones']:
+        related = by_title.get(item.get('relacionada') or item.get('idea'))
+        if related:
+            n, idea = related
+            item['idea_num'] = n
+            if not item.get('capitulo') and idea.get('capitulo') and item.get('tipo')!='Cita textual':
+                item['capitulo'] = idea['capitulo']
     for f in b['frases']:
         assert f['texto'] and f['tipo'] in ('Paráfrasis','Reflexión','Cita textual'), p
     assert len({a['id'] for a in b['acciones']}) == len(b['acciones']), p

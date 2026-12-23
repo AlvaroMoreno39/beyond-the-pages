@@ -17,15 +17,17 @@
 {% set anchor=('idea-'~n if kind=='ideas' else 'frase-'~n if kind=='frases' else 'accion-'~i.id) %}
 <article class="entry {{kind}}" id="{{v.id~'-' if global else ''}}{{anchor}}" {% if global %}data-from="{{v.id}}" data-kind="{{kind}}" data-n="{{n-1}}"{% endif %}>
 {% if kind=='ideas' %}
-<h3>{% if not global %}<span class="number">{{'%02d'|format(number or n)}}</span>{% endif %}{{i.titulo}}</h3><p>{{i.explicacion}}</p>{{example(i.ejemplo)}}
+<h3>{% if not global %}<span class="number">{{'%02d'|format(number or n)}}</span>{% endif %}{{i.titulo}}</h3><p>{{i.explicacion}}</p>
+{% if i.caso %}<p class="example"><b>En el libro</b> {{i.caso}}</p>{% endif %}{{example(i.ejemplo)}}
 {% if i.reflexion %}<p>{{i.reflexion}}</p>{% endif %}
 {% elif kind=='frases' %}
 <div class="row"><small>{{i.tipo}}{% if i.tema %} · {{i.tema}}{% endif %}</small><button class="copy" aria-live="polite" aria-label="Copiar frase" title="Copiar frase">{{icon('copy')}}</button></div>
 <blockquote>{{i.texto}}</blockquote>{% if i.interpretacion %}<p>{{i.interpretacion}}</p>{% endif %}
 {% else %}
-<small>{{icon('sprout')}} Cambio de hábito</small><h3>{{i.habito}}</h3><p>{{i.accion}}</p>{{example(i.ejemplo)}}{% if i.idea %}<small>Enseñanza · {{i.idea}}</small>{% endif %}
+<small>{{icon('sprout')}} Cambio de hábito</small><h3>{{i.habito}}</h3><p>{{i.accion}}</p>{{example(i.ejemplo)}}
 {% endif %}
-{% if i.capitulo and (global or i.capitulo not in v.ramas|map(attribute='titulo')|list) %}<small>{{i.capitulo}}</small>{% endif %}{% if i.pagina %}<small>Pág. {{i.pagina}}</small>{% endif %}
+{% if i.capitulo or i.pagina %}<small class="reference">{% if i.capitulo %}{{i.capitulo}}{% if v.referencia %} · {{v.referencia}}{% endif %}{% endif %}{% if i.pagina %}{{' · ' if i.capitulo else ''}}Pág. {{i.pagina}}{% endif %}</small>{% endif %}
+{% if i.idea_num and not global %}<small><a class="source" href="#idea-{{i.idea_num}}">{{i.idea or i.relacionada}} →</a></small>{% elif i.idea %}<small>Enseñanza · {{i.idea}}</small>{% endif %}
 {% if global %}<a class="source" href="{{root}}libros/{{v.id}}/#{{anchor}}">{{v.titulo}} · {{v.autor}} →</a>{% endif %}
 </article>
 {% endmacro %}
