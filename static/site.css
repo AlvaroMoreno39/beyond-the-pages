@@ -104,7 +104,25 @@ small svg{margin-right:5px}
 .caption{font-size:15px;color:var(--muted)}
 .caption h3{color:var(--ink)}
 .caption small{margin-top:9px;font-size:13px}
-.state{display:inline-flex;align-items:center;background:var(--tint);color:var(--green);padding:4px 10px;font-size:13px;border-radius:30px;gap:7px;font-weight:600;margin-top:9px}
+.state{display:inline-flex;align-items:center;background:var(--tint);color:var(--green);padding:4px 10px;font-size:13px;border-radius:30px;gap:7px;font-weight:600}
+.book-meta,.rating{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+.book-meta{margin-top:10px}
+.rating,.favorite{font-size:14px;color:var(--green);font-weight:600;line-height:1.4}
+.rating{gap:4px 8px}
+.stars{display:inline-flex;gap:1px;color:var(--focus)}
+.stars svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
+.stars .filled{fill:currentColor}
+.review{display:grid;grid-template-columns:clamp(115px,15%,155px) minmax(0,1fr);column-gap:34px;align-items:start;max-width:920px;border-bottom:1px solid var(--line);padding:30px 0;line-height:1.65}
+.review .cover{grid-row:1/4;max-height:215px;justify-self:center;align-self:start}
+.review h2,.home .review h2{margin:9px 0 2px;font-size:clamp(26px,3vw,34px)}
+.review .author{display:block;color:var(--muted);margin-bottom:8px}
+.review p{margin:15px 0 2px;max-width:72ch}
+.review:hover{color:inherit;text-decoration:none}
+.review:hover h2,.review:hover .more{text-decoration:underline;color:var(--green)}
+.review:hover .cover{transform:translateY(-3px)}
+.review-page .lead{margin-bottom:30px}
+.review-page .intro{font-family:var(--serif);font-size:clamp(23px,2.4vw,27px);line-height:1.42}
+.review-page .btn{margin-top:12px}
 .state:before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
 .volume:hover{text-decoration:none}
 .volume:hover h3{color:var(--green)}
@@ -121,12 +139,15 @@ footer .brand{margin-right:auto;font-size:21px}
 footer .brand svg{width:26px}
 footer .row{gap:24px}
 .filters{display:grid;grid-template-columns:1.55fr 1.15fr 1fr 1fr;gap:12px;align-items:stretch}
-#filters{grid-template-columns:1.3fr 1.6fr 1.2fr 1fr}
-#filters:has(.picker[hidden]),#study .filters{grid-template-columns:1.6fr 1fr 1fr}
-.picker{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background-color var(--ease),border-color var(--ease)}
+#filters{grid-template-columns:1.25fr 1.03fr 1.4fr 1.1fr 1fr}
+#study .filters{grid-template-columns:1fr 1.3fr 1.05fr 1fr}
+.picker:has(select:disabled){color:var(--muted);background:var(--bg);border-style:dashed}
+#filters+.tools{min-height:44px;margin:6px 0 14px}
+#filters input{width:100%}
+.picker{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background-color var(--ease),border-color var(--ease)}
 .picker>span{min-width:0}
 .picker:after{content:'';flex:none;width:7px;height:7px;margin:0 3px 4px 0;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
-.picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:auto;padding:0;min-height:0}
+.picker select{position:absolute;text-overflow:ellipsis;inset:0;width:100%;height:100%;opacity:0;appearance:auto;padding:0;min-height:0}
 .picker:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 .chosen{box-shadow:inset 0 0 0 1px var(--green)}
 input,select,.picker{padding:11px 14px;color:var(--ink);border:1px solid var(--rim);border-radius:9px;background:var(--paper);min-height:46px}
@@ -279,7 +300,22 @@ details[open] summary:after{content:'−'}
  .collection{grid-template-columns:1fr}
  .tabs .more{margin-left:0}
 }
+@media(min-width:681px) and (max-width:1000px){
+ #filters,#study .filters{grid-template-columns:1fr 1.2fr}
+ #filters input{grid-column:1/-1}
+}
 @media(max-width:680px){
+ .review{grid-template-columns:min(24vw,105px) minmax(0,1fr);column-gap:17px;padding:24px 0}
+ .review .cover{grid-row:1;max-height:155px}
+ .review p,.review .more{grid-column:1/-1}
+ .review-page .lead{margin-bottom:18px}
+ .book-meta{gap:6px}
+ .rating,.favorite{font-size:13px}
+ .stars svg{width:16px;height:16px}
+ #study #timer{font-size:14px}
+ #study #clock:empty{display:none}
+ #study .tools{margin:8px 0 6px}
+ #flash{margin-top:6px}
 
  .bar{height:65px;gap:0;width:calc(100% - 2 * max(10px,env(safe-area-inset-left),env(safe-area-inset-right)))}
  .brand{font-size:clamp(18px,5.4vw,21px);gap:6px}
@@ -316,17 +352,16 @@ details[open] summary:after{content:'−'}
  .lead .cover{max-width:28%}
  .lead h1{font-size:28px;margin-top:10px}
  .lead p{font-size:17px}.lead small{font-size:13px}
- .state{margin:0}
- .caption .state{margin-top:8px}
  .prose{font-size:17px}
  .part h3{font-size:27px}
  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:15px}
  .tabs .more{justify-content:center;margin:0;font-size:14px}
  .tabs button{height:100%}
  .tabs button{padding:8px 4px}
- .filters,#filters,#filters:has(.picker[hidden]),#study .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .filters input,.picker:has(#book,#sort),#filters:has(.picker[hidden]) .picker:has(#category){grid-column:1/-1}
+ .filters,#filters,#study .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .filters input,.picker:has(#sort){grid-column:1/-1}
  select,.picker{padding:10px;font-size:16px;line-height:1.4}
+ .picker.chosen>span{font-size:14px;line-height:1.35;text-wrap:balance}
  .row.tools{row-gap:6px}
  .row.tools #reset{font-size:14px}
 
@@ -352,13 +387,14 @@ details[open] summary:after{content:'−'}
  .btn svg{width:16px}
  .lead{display:block}.lead .cover{margin-bottom:14px}
  .tools button{padding:7px}
+ .review-page .lead{display:flex;flex-wrap:nowrap}
+ .review-page .lead h1{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 input::placeholder{color:var(--muted);opacity:1}
 @media(min-width:681px) and (max-width:849px){
- .filters,#filters,#filters:has(.picker[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
- #study .filters{grid-template-columns:2fr 1fr 1fr}
+ #library{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 

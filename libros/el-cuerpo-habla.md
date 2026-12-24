@@ -1,5 +1,8 @@
 ---
 orden: 4
+estado: Terminado
+valoracion: 8.5
+calificacion: Notable alto
 titulo: El cuerpo habla
 autor: Joe Navarro y Marvin Karlins
 editorial: Sirio

@@ -1,5 +1,8 @@
 ---
 orden: 3
+estado: Terminado
+valoracion: 7.5
+calificacion: Notable
 titulo: La ley número 50
 autor: Robert Greene y 50 Cent
 editorial: Espasa

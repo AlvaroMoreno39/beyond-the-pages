@@ -35,7 +35,7 @@ for p in sorted(Path('libros').glob('*.md')):
     assert b['titulo'] and b['autor'] and b.get('estado') in [None,*states] and b['categorias'], p
     for field in ('ideas','frases','acciones','capitulos'):
         b[field] = b.get(field) or []
-    for field,lo,hi in [('valoracion',1,10),('progreso',0,100)]:
+    for field,lo,hi in [('valoracion',0,10),('progreso',0,100)]:
         if b.get(field) is not None:
             assert lo <= b[field] <= hi, p
     for field in ['inicio','fin']:
@@ -80,7 +80,7 @@ for p in Path('reviews').glob('*.md'):
         r['fecha']=date.fromisoformat(str(r['fecha'])).isoformat()
         books[r['id']]['review']=r
         reviews.append(r)
-reviews.sort(key=lambda r:r['fecha'],reverse=True)
+reviews.sort(key=lambda r:(r['fecha'], -(books[r['id']].get('orden') or 999)),reverse=True)
 active=[b for b in books.values() if b.get('estado') in ('Leyendo','Releyendo')]
 done=sorted([b for b in books.values() if b.get('estado')=='Terminado'],key=lambda b:b.get('fin') or '',reverse=True)
 index = {k:{x:y for x,y in b.items() if x not in ('html','review')} for k,b in books.items()}
@@ -91,7 +91,7 @@ env.globals.update(versions=versions,nav=nav,books=books,reviews=reviews,active=
  counts=Counter(c for b in books.values() for c in b['categorias']),
  years=Counter(b['fin'][:4] for b in done if b.get('fin')),
  totals={f:sum(len(b[f]) for b in books.values()) for f in ('ideas','frases','acciones')},
- topics=sorted({t for b in books.values() for i in b['ideas'] for t in i['etiquetas']}|{f['tema'] for b in books.values() for f in b['frases'] if f.get('tema')}),
+ 
  about=Markup(markdown.markdown(Path('sobre-mi.md').read_text())),
  icon=lambda name:Markup(Path('static/icons/'+name+'.svg').read_text().replace('<svg', '<svg aria-hidden="true"')))
 def page(route,template,title,b=None):

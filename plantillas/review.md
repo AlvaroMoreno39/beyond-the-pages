@@ -1,5 +1,6 @@
 ---
 publicada: false
+en_curso: false
 fecha:
 intro:
 ---

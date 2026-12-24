@@ -85,7 +85,34 @@ def test(browser,origin):
     assert p.locator('article:visible').count()==total('acciones')
     p.locator('article:visible a').first.click()
     p.wait_for_url('**/#accion-escuchar')
+    visit('ensenanzas/')
+    p.select_option('#category','Comunicación')
+    assert p.locator('#book option').count()==1+sum('Comunicación' in b['categorias'] for b in catalog.values())
+    p.select_option('#chapter',label='Parte II · Capítulo 4')
+    assert p.input_value('#book')=='carnegie'
+    assert p.is_visible('#carnegie-idea-7')
+    assert p.locator('article:visible').count()==1
+    p.click('[data-tab=frases]')
+    p.click('#carnegie-frase-1 .source')
+    p.wait_for_url('**/#frase-1')
+    p.go_back()
+    assert p.input_value('#chapter')=='carnegie|Parte II · Capítulo 4'
+    p.click('[data-tab=acciones]')
+    assert p.is_visible('#carnegie-accion-escuchar')
+    p.click('#reset')
+    assert p.locator('article:visible').count()==total('acciones')
     print('Filtros OK')
+    visit('reviews/')
+    for card in p.locator('a.review').all():
+        href=card.get_attribute('href')
+        slug=href.rstrip('/').split('/')[-1]
+        book=catalog[slug]
+        assert card.locator('.stars').count()==int(book.get('valoracion') is not None)
+    for review in Path('_site/reviews').glob('*/index.html'):
+        visit('reviews/'+review.parent.name+'/')
+        assert p.locator('h1').inner_text()==catalog[review.parent.name]['titulo']
+        assert p.locator('.review-page .btn').get_attribute('href').endswith('libros/'+review.parent.name+'/')
+    print('Reseñas OK')
     for page in Path('_site/libros').iterdir():
         visit('libros/'+page.name+'/#mapa')
         book=catalog[page.name]
@@ -134,6 +161,14 @@ def test(browser,origin):
         assert p.is_visible('#answer .example')
     p.select_option('#kind','Enseñanzas')
     assert p.is_visible('#reveal')
+    p.click('#reset')
+    p.select_option('#book','habitos-atomicos')
+    p.select_option('#chapter',label='Capítulo 13')
+    p.select_option('#kind','Frases')
+    assert 'Capítulo 13' in p.inner_text('#flash')
+    assert 'habitos-atomicos/#frase-' in p.locator('#flash a').get_attribute('href')
+    p.click('#reset')
+    assert p.inner_text('#count')==str(total('ideas')+total('frases'))+' tarjetas'
     print('Repaso OK')
     for w in (1366,768,375):
         p.set_viewport_size(dict(width=w,height=850))

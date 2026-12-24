@@ -11,6 +11,8 @@ orden:
 inicio:
 fin:
 valoracion:
+calificacion:
+favorito:
 ideas: []
 #  - titulo: Idea central
 #    explicacion: Explicación sencilla

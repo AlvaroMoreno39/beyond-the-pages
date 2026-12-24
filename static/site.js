@@ -129,14 +129,15 @@ for(const field of selects){
 }
 function syncLabels(){
   for(const field of selects){
-    field.previousElementSibling.textContent=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
+    const label=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
+    field.previousElementSibling.textContent=field.id==='chapter'?label.replace(' · Capítulo ',' · Cap. '):label
     field.parentElement.hidden=field.hidden
     field.parentElement.classList.toggle('chosen',field.selectedIndex>0)
   }
 }
 if($('shelf')){
   $('category').value=params.get('categoria')||''
-  const sorters=[()=>0,...['titulo','autor'].map(key=>(a,b)=>a[key].localeCompare(b[key],'es')),(a,b)=>(b.fin||b.inicio||'').localeCompare(a.fin||a.inicio||''),(a,b)=>(b.valoracion||0)-(a.valoracion||0)]
+  const sorters=[()=>0,...['titulo','autor'].map(key=>(a,b)=>a[key].localeCompare(b[key],'es')),(a,b)=>(b.fin||b.inicio||'').localeCompare(a.fin||a.inicio||''),(a,b)=>(b.valoracion??-1)-(a.valoracion??-1)]
   bind('library',()=>{
     let n=0
     for(const b of [...library].sort(sorters[$('sort').selectedIndex])){
@@ -155,29 +156,112 @@ if($('shelf')){
   layout(saved.grid!==false)
   for(const key of ['list','grid'])$(key).onclick=()=>{remember({grid:key==='grid'});layout(saved.grid)}
 }
+// Derive the available choices from the actual entries on the current tab.
+const order=new Intl.Collator('es',{numeric:true,sensitivity:'base'})
+function chapterOrder(a,b){
+  const first=t=>/^(introducción|prólogo)/i.test(t)?0:1
+  const part=t=>['I','II','III','IV','V','VI','VII','VIII','IX','X'].indexOf(t.match(/^Parte ([IVX]+)\b/)?.[1])
+  return first(a)-first(b)||part(a)-part(b)||order.compare(a,b)
+}
+function choices(field,options,preferred){
+  field.replaceChildren(field.options[0],...options)
+  field.value=preferred||''
+  if(field.selectedIndex<0)field.selectedIndex=0
+  field.disabled=field.options.length===1
+  return field.value
+}
+function chapterKey({b,item}){
+  return item.capitulo?b.id+'|'+item.capitulo:''
+}
+function selectEntries(entries,values){
+  const available=library.filter(b=>entries.some(x=>x.b===b))
+  const owner=values.chapter?.split('|')[0]
+  const selected=available.find(b=>b.id===(values.book||owner))
+  const cats=[...new Set(selected?.categorias||available.flatMap(b=>b.categorias))].sort(order.compare)
+  const category=choices($('category'),cats.map(t=>new Option(t,t)),values.category)
+  const titles=available.filter(b=>!category||b.categorias.includes(category))
+  // Chapters belong to one book, including when selected via an optgroup.
+  const book=choices($('book'),titles.map(b=>new Option(b.titulo,b.id)),values.book||owner)
+  const scoped=titles.filter(b=>!book||b.id===book)
+  const groups=[]
+  for(const b of scoped){
+    const labels=new Set(entries.filter(x=>x.b===b).map(x=>x.item.capitulo).filter(Boolean))
+    if(!labels.size)continue
+    const options=[...labels].sort(chapterOrder).map(t=>new Option(t,b.id+'|'+t))
+    if(scoped.length===1)groups.push(...options)
+    else{
+      const group=document.createElement('optgroup')
+      group.label=b.titulo
+      group.append(...options)
+      groups.push(group)
+    }
+  }
+  const chapter=choices($('chapter'),groups,values.chapter)
+  let result=entries.filter(x=>scoped.includes(x.b)&&(!chapter||chapterKey(x)===chapter))
+  if($('tag')){
+    const tags=[...new Set(result.flatMap(x=>x.tags))].sort(order.compare)
+    const tag=choices($('tag'),tags.map(t=>new Option(t,t)),values.tag)
+    if(tag)result=result.filter(x=>x.tags.includes(tag))
+  }else{
+    const types=['Enseñanzas','Frases'].filter(t=>result.some(x=>x.type===t))
+    const kind=choices($('kind'),types.map(t=>new Option(t,t)),values.kind)
+    if(kind)result=result.filter(x=>x.type===kind)
+  }
+  syncLabels()
+  return result
+}
+function readingFilters(source,render){
+  const fields=$('term')?[...selects,$('term')]:selects
+  const values=()=>Object.fromEntries(fields.map(f=>[f.id,f.value]))
+  function refresh(initial,sourceChanged=false){
+    if($('term'))$('term').value=initial.term||''
+    const results=selectEntries(source(),initial)
+    $('reset').hidden=!fields.some(f=>f.value)
+    if(sourceChanged)rememberFields(fields)
+    render(results,!sourceChanged)
+  }
+  refresh({book:params.get('id'),category:params.get('categoria'),tag:params.get('tema'),...saved})
+  for(const field of selects)field.onchange=()=>{
+    const state=values()
+    if(field.id==='book')state.chapter=''
+    refresh(state,true)
+  }
+  if($('term'))$('term').oninput=()=>{
+    $('reset').hidden=!fields.some(f=>f.value)
+    rememberFields(fields)
+    render(null,false)
+  }
+  $('reset').onclick=()=>{
+    refresh({},true)
+    $('category').focus({preventScroll:true})
+  }
+  addEventListener('pageshow',e=>{if(e.persisted)refresh(saved)})
+  return ()=>refresh({...values(),tag:''},true)
+}
 if($('filters')){
   const entries=all('[data-from]').map(el=>{
-    const {from,kind,n}=el.dataset,b=books[from],i=b[kind][n]
-    return {el,b,kind,tags:i.etiquetas||[i.tema].filter(Boolean),text:norm([b.titulo,b.autor,b.categorias,terms(i)].join(' '))}
+    const {from,kind,n}=el.dataset,b=books[from],item=b[kind][n]
+    const tags=item.etiquetas||(item.tema?[item.tema]:b.ideas[item.idea_num-1]?.etiquetas||[])
+    return {el,b,kind,item,tags,text:norm([b.titulo,b.autor,b.categorias,terms(item),tags].join(' '))}
   })
   const tabs=all('[data-tab]')
-  let tab
+  let tab,filtered
   function select(kind){
     tab=kind
     tabs.forEach(btn=>pressed(btn,btn.dataset.tab===kind))
-    const tags=new Set(entries.filter(x=>x.kind===tab).flatMap(x=>x.tags))
-    $('tag').replaceChildren(new Option('Tema',''),...[...tags].sort().map(t=>new Option(t,t)))
-    $('tag').hidden=!tags.size
-    $('term').placeholder=({ideas:'Buscar una idea…',frases:'Buscar una frase…',acciones:'Buscar una aplicación…'})[tab]
+    const label=({ideas:'Buscar una idea…',frases:'Buscar una frase…',acciones:'Buscar una aplicación…'})[tab]
+    $('term').placeholder=label
+    $('term').setAttribute('aria-label',label)
   }
   const route=location.pathname.split('/').filter(Boolean).pop()
   select(tabs.find(btn=>btn.dataset.tab===params.get('tipo'))?.dataset.tab||({frases:'frases',practica:'acciones'})[route]||'ideas')
-  if(params.has('tema'))$('tag').value=params.get('tema')
-  const run=bind('filters',()=>{
+  const run=readingFilters(()=>entries.filter(x=>x.kind===tab),result=>{
+    if(result)filtered=new Set(result)
+    const q=norm($('term').value)
     let n=0
-    for(const {el,b,kind,tags,text} of entries){
-      el.hidden=!(tab===kind&&matches('category',b.categorias)&&matches('book',b.id)&&matches('tag',tags)&&text.includes(norm($('term').value)))
-      if(!el.hidden)n++
+    for(const entry of entries){
+      entry.el.hidden=!filtered.has(entry)||!entry.text.includes(q)
+      if(!entry.el.hidden)n++
     }
     count(n)
   })
@@ -200,13 +284,11 @@ for(const el of all('.copy'))el.onclick=async()=>{
   setTimeout(()=>{el.innerHTML=old;el.setAttribute('aria-label',name);el.disabled=false},1800)
 }
 if($('study')){
-  let current
-  if(books[params.get('id')])$('book').value=params.get('id')
-  restore(selects)
+  let current,deck
+  const cards=[...ideas,...quotes].map(x=>({...x,type:x.k==='ideas'?'Enseñanzas':'Frases'}))
   function draw(resume=false){
-    syncLabels()
+    const a=deck
     $('reveal').setAttribute('aria-expanded',false)
-    const a=[$('kind').value==='Frases'?[]:ideas,$('kind').value==='Enseñanzas'?[]:quotes].flat().filter(({b})=>matches('book',b.id)&&matches('category',b.categorias))
     current=(resume&&a.find(x=>x.b.id===saved.flashBook&&x.k===saved.flashKind&&x.n===saved.flashIndex))||random(a,current)
     if(current)remember({flashBook:current.b.id,flashKind:current.k,flashIndex:current.n})
     $('reveal').hidden=!current
@@ -218,9 +300,12 @@ if($('study')){
     $('reveal').textContent='Mostrar respuesta'
     appear($('flash'))
   }
-  draw(true)
+  readingFilters(()=>cards,(results,resume)=>{
+    deck=results
+    $('count').textContent=deck.length+(deck.length===1?' tarjeta':' tarjetas')
+    draw(resume)
+  })
   $('next').onclick=()=>draw()
-  selects.forEach(el=>el.onchange=()=>{rememberFields(selects);draw()})
   $('reveal').onclick=()=>{
     $('answer').hidden=!$('answer').hidden
     $('reveal').setAttribute('aria-expanded',!$('answer').hidden)

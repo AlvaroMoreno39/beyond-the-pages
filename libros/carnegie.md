@@ -14,7 +14,7 @@ inicio: null
 fin: null
 progreso: null
 valoracion: null
-favorito: null
+favorito: true
 ideas:
 - titulo: Antes de criticar, intenta comprender
   explicacion: Una crítica precipitada puede poner a la otra persona a la defensiva. Averiguar qué ocurrió abre espacio para resolver el problema.

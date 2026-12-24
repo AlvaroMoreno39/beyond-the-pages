@@ -1,3 +1,8 @@
 {% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
-<article class="prose"><div class="lead">{{ui.cover(b)}}<div><small>Reseña · {{b.review.fecha}}</small><h1>{{b.titulo}}</h1>{{b.autor}} {% if b.valoracion %}· ★ {{b.valoracion}}/10{% endif %}</div></div>
-<p>{{b.review.intro}}</p>{{b.review.html}}<a class="btn primary" href="{{root}}libros/{{b.id}}/">Ficha completa</a></article>{% endblock %}
+<article class="prose review-page">
+<a class="more" href="{{root}}reviews/">← Reseñas</a>
+<div class="lead">{{ui.cover(b)}}<div>{{ui.byline(b.review)}}<h1>{{b.titulo}}</h1><p>{{b.autor}}</p>
+{% if b.favorito %}<span class="favorite">♥ Favorito</span>{% endif %}{{ui.rating(b)}}
+</div></div>
+<p class="intro">{{b.review.intro}}</p>{{b.review.html}}
+<a class="btn primary" href="{{root}}libros/{{b.id}}/">Ficha completa {{icon('arrow-right')}}</a></article>{% endblock %}
