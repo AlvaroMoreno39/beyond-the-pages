@@ -152,14 +152,10 @@ footer .row{gap:24px}
 #filters input{width:100%}
 .picker{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background-color var(--ease),border-color var(--ease)}
 .picker>span{min-width:0}
+.picker:has(#book){min-height:62px}
 .picker small{font-size:13px;line-height:1.35;margin-bottom:3px}
-@media(min-width:1001px){
- #filters:has(#category[hidden]):has(#chapter[hidden]){grid-template-columns:1fr 1.3fr 1fr}
- #study .filters:has(#category[hidden]):has(#chapter[hidden]){grid-template-columns:1.3fr 1fr}
-}
-@media(max-width:1000px){
- #study .filters .picker:last-child,#filters .picker:last-child{grid-column:1/-1}
-}
+/* Keep the book in place when the chapter replaces the category. */
+:is(#filters,#study .filters):has(#category[hidden]):has(#chapter[hidden]) .picker:last-child{grid-column:span 2}
 .picker:after{content:'';flex:none;width:7px;height:7px;margin:0 3px 4px 0;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
 .picker select{position:absolute;text-overflow:ellipsis;inset:0;width:100%;height:100%;opacity:0;appearance:none;overflow:hidden;padding:0;min-height:0}
 .picker:focus-within{outline:3px solid var(--focus);outline-offset:2px}
@@ -332,9 +328,11 @@ details[open] summary:after{content:'−'}
  .collection{grid-template-columns:1fr}
  .tabs .more{margin-left:0}
 }
-@media(min-width:681px) and (max-width:1000px){
- #filters,#study .filters{grid-template-columns:1fr 1.2fr}
- #filters input{grid-column:1/-1}
+@media(max-width:1000px){
+ #filters,#study .filters{grid-template-columns:1.2fr 1fr}
+ #filters input,.picker:has(#book){grid-column:1/-1}
+ .picker:has(#book) small{display:inline}
+ .picker:has(#book) small:after{content:' · '}
 }
 @media(max-width:680px){
  .review{grid-template-columns:min(24vw,105px) minmax(0,1fr);column-gap:17px;padding:24px 0}

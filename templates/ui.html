@@ -23,7 +23,7 @@
 {% endmacro %}
 {% macro select(id,name,options) %}<select id="{{id}}" {% if id=='chapter' %}hidden disabled {% endif %}aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
 {% macro filters() %}
-{{select('category','Categoría',[])}}{{select('book','Todos los libros',[])}}{{select('chapter','Capítulo',[])}}
+{{select('book','Todos los libros',[])}}{{select('category','Categoría',[])}}{{select('chapter','Capítulo',[])}}
 {% endmacro %}
 {% macro byline(r) %}<small>{{'En lectura' if r.en_curso else 'Reseña'}} · <time datetime="{{r.fecha}}">{{r.fecha[8:]}}/{{r.fecha[5:7]}}/{{r.fecha[:4]}}</time></small>{% endmacro %}
 {% macro review(r) %}

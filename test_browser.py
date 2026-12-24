@@ -121,15 +121,24 @@ def test(browser,origin):
             groups=list(dict.fromkeys(k.split(' · ')[0] for k in keys if ' · ' in k))
             assert p.locator('#chapter optgroup').evaluate_all('a=>a.map(g=>g.label)')==groups
             assert p.is_hidden('#category') and not p.locator('#branch').count()
+    def filter_positions():
+        return p.locator('.filters select:visible').evaluate_all('''fields=>fields.map(field=>{
+            const {x,y,width}=field.getBoundingClientRect()
+            return [field.id==='chapter'?'category':field.id,x,y+scrollY,width]
+        })''')
     for route in ['ensenanzas/','repaso/']:
         visit(route)
+        p.evaluate('document.fonts.ready')
+        positions=filter_positions()
         assert p.is_hidden('#chapter') and p.is_disabled('#chapter')
         p.select_option('#category','Productividad y hábitos')
         assert p.locator('#book option').count()==2
         assert p.input_value('#book')=='' and p.is_hidden('#chapter')
         p.select_option('#book','habitos-atomicos')
+        assert filter_positions()==positions
         p.select_option('#chapter',label='Capítulo 2 · Identidad')
         p.select_option('#book','')
+        assert filter_positions()==positions
         assert p.is_hidden('#chapter') and not p.input_value('#chapter')
         p.select_option('#book','habitos-atomicos')
         p.select_option('#chapter',label='Capítulo 2 · Identidad')
@@ -140,11 +149,21 @@ def test(browser,origin):
         p.select_option('#category','Comunicación')
         p.select_option('#book','carnegie')
         p.select_option('#chapter',label='Capítulo 4 · Escucha activa')
+        assert filter_positions()==positions
         p.select_option('#book','el-cuerpo-habla')
         assert not p.input_value('#chapter') and p.is_hidden('#category')
         p.click('#reset')
         assert p.is_visible('#category') and not p.input_value('#category')
         assert not p.input_value('#book') and p.is_hidden('#chapter')
+        assert p.locator('#book:focus').count()==1
+        desktop=p.viewport_size
+        p.set_viewport_size(dict(width=375,height=812))
+        mobile=filter_positions()
+        p.select_option('#book','carnegie')
+        assert filter_positions()==mobile
+        p.select_option('#book','')
+        assert filter_positions()==mobile
+        p.set_viewport_size(desktop)
     visit('ensenanzas/?id=habitos-atomicos')
     p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
     assert p.locator('article:visible').count()==2

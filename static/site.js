@@ -263,7 +263,7 @@ function readingFilters(source,render){
   }
   $('reset').onclick=()=>{
     refresh({},true)
-    $('category').focus({preventScroll:true})
+    $('book').focus({preventScroll:true})
   }
   addEventListener('pageshow',e=>{if(e.persisted)refresh(saved)})
   return ()=>refresh({...values(),tag:''},true)
