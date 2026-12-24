@@ -21,10 +21,9 @@
 {% macro book(v,home=false) %}
 <a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span class="author">{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small>{{meta(v)}}{% endif %}</div></a>
 {% endmacro %}
-{% macro select(id,name,options) %}<select id="{{id}}" {% if id in ['chapter','branch'] %}hidden disabled {% endif %}aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
+{% macro select(id,name,options) %}<select id="{{id}}" {% if id=='chapter' %}hidden disabled {% endif %}aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
 {% macro filters() %}
-{{select('category','Categoría del libro',[])}}{{select('book','Todos los libros',[])}}
-{{select('chapter','Capítulo',[])}}{{select('branch','Tema del mapa',[])}}
+{{select('category','Categoría',[])}}{{select('book','Todos los libros',[])}}{{select('chapter','Capítulo',[])}}
 {% endmacro %}
 {% macro byline(r) %}<small>{{'En lectura' if r.en_curso else 'Reseña'}} · <time datetime="{{r.fecha}}">{{r.fecha[8:]}}/{{r.fecha[5:7]}}/{{r.fecha[:4]}}</time></small>{% endmacro %}
 {% macro review(r) %}
@@ -50,7 +49,6 @@
 <small>{{icon('sprout')}} Cambio de hábito</small><h3>{{i.habito}}</h3><p>{{i.accion}}</p>{{example(i.ejemplo)}}
 {% endif %}
 {% if i.ubicacion and (global or kind!='ideas') %}<small class="reference">{{i.ubicacion}}</small>{% endif %}
-{% if i.tema_mapa %}<small class="map-topic">Tema del mapa · {% if global %}{{i.tema_mapa}}{% else %}<a href="{{root}}ensenanzas/?id={{v.id}}&amp;rama={{i.tema_mapa|urlencode}}&amp;tipo={{kind}}">{{i.tema_mapa}} →</a>{% endif %}</small>{% endif %}
 {% if i.detalle_ref %}<small>{{i.detalle_ref}}</small>{% endif %}
 {% if i.idea_num and not global %}<small><a class="source" href="#idea-{{i.idea_num}}">{{i.idea or i.relacionada}} →</a></small>{% elif i.idea %}<small>Enseñanza · {{i.idea}}</small>{% endif %}
 {% if global %}<a class="source" href="{{root}}libros/{{v.id}}/#{{anchor}}">{{v.titulo}} · {{v.autor}} →</a>{% endif %}

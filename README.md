@@ -86,9 +86,7 @@ La nota se guarda una sola vez en la ficha del libro. Escribe el número de estr
 
 En la reseña, `fecha` es el día de publicación. Para dar una primera impresión antes de terminar, usa `en_curso: true` y deja la nota del libro en blanco si prefieres decidirla más adelante.
 
-En Enseñanzas y Repaso puedes acotar los libros con «Categoría del libro» o elegir directamente uno. Solo al seleccionar un libro aparecen dos filtros combinables, «Capítulo» y «Tema del mapa». El primero muestra el número y un título breve. El segundo usa las ramas del mapa de ese libro. Cada filtro limita el otro a las opciones compatibles. Deja un selector en su primera opción para quitar ese criterio. Cambiar de libro limpia ambos.
-
-En *Hábitos atómicos*, el capítulo 13 incluye ideas de «Facilidad y motivación» y de «Decisiones y automatización». En cada ficha, el enlace de tema abre la pestaña correspondiente de Enseñanzas con esa rama seleccionada. Los temas proceden del JSON de cada mapa. Cada frase o aplicación vinculada hereda la rama de su enseñanza. La categoría bibliográfica y las etiquetas generales siguen disponibles para buscar entre libros.
+En Enseñanzas y Repaso puedes elegir directamente un libro o acotar la lista por categoría. Al elegir un libro se oculta la categoría y se muestran sus capítulos. El selector respeta las partes y los números de la edición. Cada capítulo reúne todas sus entradas. Al cambiar de pestaña se conserva la selección. Al cambiar de libro se limpia el capítulo. La primera opción del selector de libros permite volver a la categoría anterior. «Limpiar filtros» vuelve a mostrar la colección completa.
 
 Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente de Enseñanzas. La búsqueda global no distingue tildes o mayúsculas. Las tarjetas se forman a partir de las ideas y frases. El temporizador de cinco minutos es voluntario y no guarda resultados.
 
@@ -119,7 +117,7 @@ indice_lectura:
   Capítulo 2: Práctica diaria
 ```
 
-Usa en cada entrada la clave correspondiente, por ejemplo `capitulo: Capítulo 2`. Si añades el índice, incluye todas las referencias utilizadas en el orden de lectura, también la introducción si procede. La compilación avisa si falta alguna. Sin índice se ordenan las referencias por su número. Las etiquetas son descripciones propias. Cuando el libro reinicia la numeración, usa claves como `Parte II · Capítulo 4` tanto en el índice como en la entrada. La web utiliza numeración continua cuando el índice contiene partes. El desplegable «Equivalencias con la edición impresa» de la ficha conserva la localización original. En Carnegie, «Capítulo 7 · Escucha activa» corresponde a «Parte II · Capítulo 4». La sección de cartas ocupa una posición propia en la biblioteca y la introducción queda fuera de la numeración. Se conserva la posición original de cada elemento en las URL aunque cambie su orden de lectura.
+Usa en cada entrada la clave correspondiente, por ejemplo `capitulo: Capítulo 2`. Si añades el índice, incluye todas las referencias utilizadas en el orden de lectura, también la introducción si procede. La compilación avisa si falta alguna. Sin índice se ordenan las referencias por su número. Las etiquetas son descripciones propias. Cuando el libro reinicia la numeración, usa claves como `Parte II · Capítulo 4` tanto en el índice como en la entrada. La parte agrupa los capítulos en el índice y los filtros. En obras sin partes usa directamente el número de capítulo. Introducciones y cartas conservan su propio nombre. Se conserva la posición original de cada elemento en las URL aunque cambie su orden de lectura.
 
 Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
 

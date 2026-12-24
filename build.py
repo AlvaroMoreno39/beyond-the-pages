@@ -38,25 +38,15 @@ def chapter_index(book, path):
         def natural(ref):
             return [int(s) if s.isdigit() else s.casefold() for s in re.split(r'(\d+)', ref)]
         labels = dict.fromkeys(sorted(refs, key=natural), '')
-    # Navigation follows the reading index. The print reference is a separate
-    # lookup, since some editions start again at chapter 1 in every part.
     chapters = {}
-    multipart = any(key.startswith('Parte ') for key in labels)
-    position = 0
     for key, title in labels.items():
-        introductory = key.casefold() in ('introducción','prólogo','prefacio','epílogo')
-        if not introductory:
-            position += 1
         if key not in refs:
             continue
-        printed = re.fullmatch(r'Capítulo (\d+)', key, re.I)
-        number = int(printed[1]) if printed and not multipart else position
-        heading = key if introductory else f'Capítulo {number}'
-        subtitle = title or ('' if printed or introductory else key.rsplit(' · ',1)[-1])
-        label = f'{heading} · {subtitle}' if subtitle else heading
-        chapters[key] = dict(clave=key, etiqueta=label)
-    book['numeracion_continua'] = multipart
-    branches = {n:group['titulo'] for group in book['ramas'] for n in group['ideas']}
+        # Keep the original edition's part and local numbering, even when
+        # several parts restart at chapter 1. Never renumber from list order.
+        part, _, chapter = key.rpartition(' · ')
+        label = f'{chapter} · {title}' if title and title != chapter else chapter
+        chapters[key] = dict(clave=key, parte=part, etiqueta=label)
     rank = {key:n for n,key in enumerate(chapters)}
     book['indice'] = list(chapters.values())
     book['lectura'] = {}
@@ -70,11 +60,8 @@ def chapter_index(book, path):
             if chapter:
                 if kind == 'ideas':
                     chapter.setdefault('primera', n)
-                item['ubicacion'] = chapter['etiqueta']
+                item['ubicacion'] = ' · '.join(filter(None, (chapter['parte'], chapter['etiqueta'])))
                 fields.append(book.get('referencia'))
-            idea = n if kind == 'ideas' else item.get('idea_num')
-            if idea in branches:
-                item['tema_mapa'] = branches[idea]
             if item.get('pagina'):
                 fields.append(f"Pág. {item['pagina']}")
             if any(fields):

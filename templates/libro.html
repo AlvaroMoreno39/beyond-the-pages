@@ -5,18 +5,13 @@
 <div class="reader"><aside><button type="button" id="indexToggle" aria-expanded="false" aria-controls="sections">{{icon('list')}} Índice <strong id="activeSection"></strong></button><div id="sections" class="toc"  role="navigation" aria-label="Índice del libro">{% for k,t,show in [('resumen','Resumen',b.html or b.capitulos),('ideas','Enseñanzas',b.ideas),('frases','Frases',b.frases),('mapa','Mapa mental',b.ramas),('acciones','Aplicación práctica',b.acciones),('review','Mi reseña',b.review),('repaso','Repaso rápido',b.repaso)] %}{% if show %}<a href="#{{k}}">{{t}}</a>{% endif %}{% endfor %}</div></aside>
 <div class="prose">
 {% if b.html or b.capitulos %}<section id="resumen"><h2>Resumen</h2>{{b.html}}
-{% if b.numeracion_continua %}
-<details class="print-guide"><summary>Equivalencias con la edición impresa</summary><div>
-<p>La biblioteca numera los capítulos de principio a fin. Si tu ejemplar reinicia la numeración en cada parte, busca aquí la referencia original.</p>
-<dl>{% for ch in b.indice if ch.primera %}<div><dt><a href="#idea-{{ch.primera}}">{{ch.etiqueta}}</a></dt><dd>{{ch.clave}}</dd></div>{% endfor %}</dl>
-</div></details>
-{% endif %}
 {% for cap in b.capitulos %}<h3>{{cap.titulo}}</h3>{% for label,value in cap.items() if label!='titulo' and value %}<p><b>{{label|capitalize}}</b> · {{value}}</p>{% endfor %}{% endfor %}</section>{% endif %}
 {% if b.ideas %}<section id="ideas"><h2>Enseñanzas</h2>
 {% set chapters=b.indice|selectattr('primera','defined')|list %}
 {% if chapters|length>1 %}
 <details class="chapters"><summary>Índice de capítulos</summary><div>
 {% for ch in chapters %}
+{% if loop.changed(ch.parte) and ch.parte %}<strong>{{ch.parte}}</strong>{% endif %}
 <a href="#idea-{{ch.primera}}">{{ch.etiqueta}}</a>
 {% endfor %}
 </div></details>
