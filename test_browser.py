@@ -90,7 +90,7 @@ def test(browser,origin):
     assert p.locator('#book option').count()==1+sum('Comunicación' in b['categorias'] for b in catalog.values())
     assert p.is_disabled('#chapter')
     p.select_option('#book','carnegie')
-    p.select_option('#chapter',label='Escucha activa')
+    p.select_option('#chapter',label='Capítulo 7 · Escucha activa')
     assert p.input_value('#book')=='carnegie'
     assert p.is_visible('#carnegie-idea-7')
     assert p.locator('article:visible').count()==1
@@ -108,7 +108,9 @@ def test(browser,origin):
         labels=book.get('indice_lectura')
         if not labels:
             continue
-        expected={key:title or key for key,title in labels.items()}
+        expected={'Introducción':'Introducción'}
+        for i,k in enumerate((k for k in labels if k!='Introducción'),1):
+            expected[k]=f'Capítulo {i} · {labels[k]}'
         for route in ['ensenanzas/','repaso/']:
             visit(route+'?id='+slug)
             options=p.locator('#chapter option')
@@ -121,13 +123,23 @@ def test(browser,origin):
         assert p.is_hidden('#chapter') and p.is_disabled('#chapter')
         p.select_option('#category','Productividad y hábitos')
         assert p.locator('#book option').count()==2
-        assert p.input_value('#book')=='' and p.is_hidden('#chapter')
+        assert p.input_value('#book')=='' and p.is_hidden('#chapter') and p.is_hidden('#branch')
         p.select_option('#book','habitos-atomicos')
-        p.select_option('#chapter',label='Identidad')
+        p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
+        assert p.locator('#branch option').all_text_contents()[1:]==['Facilidad y motivación','Decisiones y automatización']
+        p.select_option('#branch',label='Decisiones y automatización')
+        if route=='repaso/':
+            assert '#idea-17' in p.locator('#flash a').get_attribute('href')
+        else:
+            assert p.locator('article:visible').count()==1
+            assert p.is_visible('#habitos-atomicos-idea-17')
+        p.select_option('#chapter','')
+        assert p.locator('#chapter option').count()==5
         p.select_option('#book','')
+        assert p.is_hidden('#branch') and not p.input_value('#branch')
         assert p.is_hidden('#chapter') and not p.input_value('#chapter')
         p.select_option('#book','habitos-atomicos')
-        p.select_option('#chapter',label='Identidad')
+        p.select_option('#chapter',label='Capítulo 2 · Identidad')
         p.select_option('#category','Comunicación')
         assert not p.input_value('#book') and p.is_hidden('#chapter')
         assert not p.input_value('#chapter')
@@ -146,6 +158,12 @@ def test(browser,origin):
     p.select_option('#book','habitos-atomicos')
     assert not p.input_value('#chapter')
     assert p.locator('article:visible').first.get_attribute('id')=='habitos-atomicos-idea-2'
+    visit('libros/carnegie/#idea-7')
+    assert p.locator('#idea-7 .reference').inner_text()=='Capítulo 7 · Escucha activa'
+    assert p.locator('.print-guide dt:has(a[href="#idea-7"]) + dd').text_content()=='Parte II · Capítulo 4'
+    p.click('#idea-7 .map-topic a')
+    assert p.input_value('#book')=='carnegie' and p.input_value('#branch')=='Cómo crear vínculos'
+    assert p.locator('article:visible').count()==6
     print('Filtros OK')
     visit('reviews/')
     for card in p.locator('a.review').all():
@@ -233,7 +251,7 @@ def test(browser,origin):
     assert p.is_visible('#reveal')
     p.click('#reset')
     p.select_option('#book','habitos-atomicos')
-    p.select_option('#chapter',label='Regla de los dos minutos')
+    p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
     p.select_option('#kind','Frases')
     assert 'Capítulo 13' in p.inner_text('#flash')
     assert 'habitos-atomicos/#frase-' in p.locator('#flash a').get_attribute('href')

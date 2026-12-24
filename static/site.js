@@ -5,7 +5,7 @@ const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url=b=>root+'libros/'+b.id+'/'
 const link=(href,text)=>`<a class="source" href="${href}">${esc(text)}</a>`
-const reference=item=>[item.ubicacion,item.detalle_ref].filter(Boolean).map(t=>'<small>'+esc(t)+'</small>').join('')
+const reference=item=>[item.ubicacion,item.tema_mapa&&'Tema del mapa · '+item.tema_mapa,item.detalle_ref].filter(Boolean).map(t=>'<small>'+esc(t)+'</small>').join('')
 const collect=k=>library.flatMap(b=>b[k].map((item,n)=>({b,item,n,k})))
 const ideas=collect('ideas'), quotes=collect('frases'), actions=collect('acciones')
 const random=(arr,last)=>{const a=arr.length>1?arr.filter(x=>x!==last):arr;return a[Math.floor(Math.random()*a.length)]}
@@ -72,7 +72,7 @@ function rememberFields(fields){
   remember(Object.fromEntries(fields.map(el=>[el.id,el.value])))
 }
 const behavior=()=>reduced.matches?'instant':'smooth'
-const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo,i.ubicacion,i.detalle_ref,i.caso].join(' ')
+const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.ubicacion,i.tema_mapa,i.detalle_ref,i.caso].join(' ')
 const groups=[['Libros y autores',library.map(b=>[b.titulo,b.autor,url(b),norm([b.titulo,b.autor,...b.categorias,b.isbn].join(' '))])]]
 for(const [title,entries] of [['Enseñanzas',ideas],['Frases',quotes],['Aplicaciones prácticas',actions]]){
   groups.push([title,entries.map(({b,item:i,n,k})=>[i.titulo||i.texto||i.habito,b.titulo,url(b)+(k==='ideas'?'#idea-'+(n+1):k==='frases'?'#frase-'+(n+1):'#accion-'+i.id),norm(terms(i)+' '+b.titulo+' '+b.autor)])])
@@ -147,7 +147,7 @@ function syncLabels(){
     const label=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
     const display=field.previousElementSibling
     display.textContent=label
-    if(field.selectedIndex>0&&field.closest('#filters,#study')){
+    if(field.selectedIndex>0&&field.closest('#filters,#study')&&!label.startsWith('Capítulo ')){
       const caption=document.createElement('small')
       caption.textContent=field.getAttribute('aria-label')
       display.prepend(caption)
@@ -189,17 +189,33 @@ function choices(field,options,preferred){
 function chapterKey({b,item}){
   return item.capitulo?b.id+'|'+item.capitulo:''
 }
-function chapterChoices(book,entries,selected){
-  const field=$('chapter'), options=[]
+// These are two views of the same entries. A chapter can touch several
+// branches, and a branch can contain ideas from more than one chapter.
+function bookFilters(book,entries,values){
+  const chapter=$('chapter'), branch=$('branch')
+  const chapters=[], topics=[]
   if(book){
-    const available=new Set(entries.filter(x=>x.b===book).map(chapterKey))
+    const activeTopic=book.ramas.some(group=>group.titulo===values.branch)?values.branch:''
+    const activeChapter=book.indice.some(ch=>book.id+'|'+ch.clave===values.chapter)?values.chapter:''
+    const availableChapters=new Set()
+    const availableTopics=new Set()
+    for(const entry of entries){
+      if(!activeTopic||entry.item.tema_mapa===activeTopic)availableChapters.add(chapterKey(entry))
+      if(!activeChapter||chapterKey(entry)===activeChapter)availableTopics.add(entry.item.tema_mapa)
+    }
     for(const ch of book.indice){
       const key=book.id+'|'+ch.clave
-      if(available.has(key)||key===selected)options.push(new Option(ch.etiqueta,key))
+      if(availableChapters.has(key)||key===values.chapter)chapters.push(new Option(ch.etiqueta,key))
+    }
+    for(const {titulo} of book.ramas){
+      if(availableTopics.has(titulo)||titulo===values.branch)topics.push(new Option(titulo,titulo))
     }
   }
-  field.hidden=!options.length
-  return choices(field,options,selected)
+  chapter.hidden=!chapters.length
+  branch.hidden=!topics.length
+  const key=choices(chapter,chapters,values.chapter)
+  const topic=choices(branch,topics,values.branch)
+  return entries.filter(x=>(!key||chapterKey(x)===key)&&(!topic||x.item.tema_mapa===topic))
 }
 function selectEntries(entries,values){
   const available=library.filter(b=>entries.some(x=>x.b===b))
@@ -208,8 +224,7 @@ function selectEntries(entries,values){
   const titles=available.filter(b=>!category||b.categorias.includes(category))
   const book=choices($('book'),titles.map(b=>new Option(b.titulo,b.id)),values.book)
   const scoped=book?[books[book]]:titles
-  const chapter=chapterChoices(books[book],entries,values.chapter)
-  let result=entries.filter(x=>scoped.includes(x.b)&&(!chapter||chapterKey(x)===chapter))
+  let result=bookFilters(books[book],entries.filter(x=>scoped.includes(x.b)),values)
   if($('tag')){
     const tags=[...new Set(result.flatMap(x=>x.tags))].sort(order.compare)
     const tag=choices($('tag'),tags.map(t=>new Option(t,t)),values.tag)
@@ -232,15 +247,18 @@ function readingFilters(source,render){
     if(sourceChanged)rememberFields(fields)
     render(results,!sourceChanged)
   }
-  refresh({book:params.get('id'),category:params.get('categoria'),tag:params.get('tema'),...saved})
+  refresh({book:params.get('id'),category:params.get('categoria'),branch:params.get('rama'),tag:params.get('tema'),...saved})
   for(const field of selects)field.onchange=()=>{
     const state=values()
     if(field.id==='category'&&state.book&&state.category&&!books[state.book].categorias.includes(state.category)){
       state.book=''
       state.chapter=''
     }
-    if(field.id==='book')state.chapter=''
-    if(['category','book','chapter'].includes(field.id))state.tag=''
+    if(field.id==='book'||!state.book){
+      state.chapter=''
+      state.branch=''
+    }
+    if(['category','book','chapter','branch'].includes(field.id))state.tag=''
     refresh(state,true)
   }
   if($('term'))$('term').oninput=()=>{
@@ -281,9 +299,9 @@ if($('filters')){
       if(!entry.el.hidden)n++
     }
     count(n)
-    if(!filtered.size&&$('chapter').value){
+    if(!filtered.size&&($('chapter').value||$('branch').value)){
       const label={ideas:'enseñanzas',frases:'frases',acciones:'aplicaciones prácticas'}[tab]
-      $('count').textContent='Este capítulo no tiene '+label+'.'
+      $('count').textContent='No hay '+label+' para esta selección.'
     }
   })
   for(const btn of tabs)btn.onclick=()=>{
