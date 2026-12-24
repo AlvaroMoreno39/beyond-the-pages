@@ -90,7 +90,7 @@ def test(browser,origin):
     assert p.locator('#book option').count()==1+sum('Comunicación' in b['categorias'] for b in catalog.values())
     assert p.is_disabled('#chapter')
     p.select_option('#book','carnegie')
-    p.select_option('#chapter',label='Capítulo 4 · Escucha activa')
+    p.select_option('#chapter',label='Escucha activa')
     assert p.input_value('#book')=='carnegie'
     assert p.is_visible('#carnegie-idea-7')
     assert p.locator('article:visible').count()==1
@@ -108,12 +108,29 @@ def test(browser,origin):
         labels=book.get('indice_lectura')
         if not labels:
             continue
-        expected=[' · '.join(filter(None,[key.split(' · ')[-1],title])) for key,title in labels.items()]
+        expected={key:title or key for key,title in labels.items()}
         for route in ['ensenanzas/','repaso/']:
             visit(route+'?id='+slug)
             options=p.locator('#chapter option')
-            assert options.all_text_contents()[1:]==expected,slug
-            assert options.evaluate_all('a=>a.slice(1).map(o=>o.value)')==[slug+'|'+key for key in labels]
+            keys=[key for key in labels if route=='repaso/' or any(i.get('capitulo')==key for i in book['ideas'])]
+            assert options.all_text_contents()[1:]==[expected[k] for k in keys],slug
+            assert options.evaluate_all('a=>a.slice(1).map(o=>o.value)')==[slug+'|'+key for key in keys]
+            assert not p.locator('#chapter optgroup').count()
+    for route in ['ensenanzas/','repaso/']:
+        visit(route)
+        assert p.is_hidden('#chapter') and p.is_disabled('#chapter')
+        p.select_option('#category','Productividad y hábitos')
+        assert p.locator('#book option').count()==2
+        assert p.input_value('#book')=='' and p.is_hidden('#chapter')
+        p.select_option('#book','habitos-atomicos')
+        p.select_option('#chapter',label='Identidad')
+        p.select_option('#book','')
+        assert p.is_hidden('#chapter') and not p.input_value('#chapter')
+        p.select_option('#book','habitos-atomicos')
+        p.select_option('#chapter',label='Identidad')
+        p.select_option('#category','Comunicación')
+        assert not p.input_value('#book') and p.is_hidden('#chapter')
+        assert not p.input_value('#chapter')
     visit('ensenanzas/?id=carnegie')
     for part,num in [('I',1),('II',4),('III',10),('IV',22),('VI',33)]:
         key='carnegie|Parte '+part+' · Capítulo 1'
@@ -170,14 +187,31 @@ def test(browser,origin):
             branch.evaluate('e=>e.click()')
         assert p.locator('.twig:visible').count()==expected
         assert p.evaluate('''() => {
-          const a=[...document.querySelectorAll('#tree button')].map(e=>e.getBoundingClientRect())
+          const a=[...document.querySelectorAll('#tree button,#tree .twig')].map(e=>e.getBoundingClientRect())
           return a.every((r,i)=>a.every((s,j)=>i===j||r.right<=s.left||r.left>=s.right||r.top>=s.bottom||r.bottom<=s.top))
         }'''),page
-        p.locator('.twig').first.evaluate('e=>e.click()')
-        assert p.locator('#info b').count()==1
+        for name in ['read-idea','read-quote']:
+            anchors=lambda scope:p.locator(scope+' .'+name).evaluate_all('els=>els.map(e=>e.hash)')
+            assert anchors('#tree')==anchors('#hierarchy')
+        leaf=p.locator('.twig .read-idea').first
+        leaf.focus()
+        assert p.locator('#info .source').get_attribute('href')==leaf.get_attribute('href')
+        leaf.press('Enter')
+        p.wait_for_url('**/'+leaf.get_attribute('href'))
+        p.go_back()
         for key in ('in','out','fit','center','full'):p.click('#'+key)
         p.wait_for_function('document.fullscreenElement || document.querySelector(".expanded")')
-        p.click('#full')
+        quote=p.locator('.twig .read-quote').first
+        if quote.count():
+            target=quote.get_attribute('href')
+            quote.focus()
+            quote.press('Enter')
+            p.wait_for_url('**/'+target)
+            assert not p.evaluate('document.fullscreenElement || document.querySelector(".expanded")')
+            assert not p.locator(target).evaluate('el=>!!el.closest("[inert]")')
+            p.go_back()
+        else:
+            p.click('#full')
         p.click('#outline')
         p.locator('#hierarchy summary').first.click()
         p.locator('#hierarchy a').first.click()
@@ -199,7 +233,7 @@ def test(browser,origin):
     assert p.is_visible('#reveal')
     p.click('#reset')
     p.select_option('#book','habitos-atomicos')
-    p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
+    p.select_option('#chapter',label='Regla de los dos minutos')
     p.select_option('#kind','Frases')
     assert 'Capítulo 13' in p.inner_text('#flash')
     assert 'habitos-atomicos/#frase-' in p.locator('#flash a').get_attribute('href')

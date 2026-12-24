@@ -21,7 +21,7 @@
 {% macro book(v,home=false) %}
 <a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span class="author">{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small>{{meta(v)}}{% endif %}</div></a>
 {% endmacro %}
-{% macro select(id,name,options) %}<select id="{{id}}" aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
+{% macro select(id,name,options) %}<select id="{{id}}" {% if id=='chapter' %}hidden disabled {% endif %}aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
 {% macro filters() %}
 {{select('category','Categoría',[])}}{{select('book','Todos los libros',[])}}{{select('chapter','Capítulo',[])}}
 {% endmacro %}
@@ -36,7 +36,7 @@
 {% macro example(t) %}{% if t %}<p class="example"><b>Ejemplo</b> {{t}}</p>{% endif %}{% endmacro %}
 {% macro entry(v,i,n,kind,global=false) %}
 {% set anchor=('idea-'~n if kind=='ideas' else 'frase-'~n if kind=='frases' else 'accion-'~i.id) %}
-<article class="entry {{kind}}" id="{{v.id~'-' if global else ''}}{{anchor}}" {% if global %}data-from="{{v.id}}" data-kind="{{kind}}" data-n="{{n-1}}"{% endif %}>
+<article {% if not global %}tabindex="-1" {% endif %}class="entry {{kind}}" id="{{v.id~'-' if global else ''}}{{anchor}}" {% if global %}data-from="{{v.id}}" data-kind="{{kind}}" data-n="{{n-1}}"{% endif %}>
 {% if kind=='ideas' %}
 {% if not global and i.ubicacion %}<small class="reference">{{i.ubicacion}}</small>{% endif %}
 <h3>{{i.titulo}}</h3><p>{{i.explicacion}}</p>

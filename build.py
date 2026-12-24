@@ -42,9 +42,13 @@ def chapter_index(book, path):
     for key, title in labels.items():
         if key not in refs:
             continue
-        part, _, chapter = key.rpartition(' · ')
-        label = f'{chapter} · {title}' if title else chapter
-        chapters[key] = dict(clave=key, parte=part, etiqueta=label)
+        # Parts and chapter numbers are print references, never navigation levels.
+        name = title or key
+        chapters[key] = dict(clave=key, etiqueta=name)
+    counts = Counter(ch['etiqueta'] for ch in chapters.values())
+    for key, ch in chapters.items():
+        if counts[ch['etiqueta']] > 1:
+            ch['etiqueta'] += f' ({key})'
     rank = {key:n for n,key in enumerate(chapters)}
     book['indice'] = list(chapters.values())
     book['lectura'] = {}
@@ -59,7 +63,9 @@ def chapter_index(book, path):
                 if kind == 'ideas':
                     chapter.setdefault('primera', n)
                 item['ubicacion'] = chapter['etiqueta']
-                fields.extend((chapter['parte'], book.get('referencia')))
+                if chapter['etiqueta'] != chapter['clave']:
+                    fields.append(chapter['clave'])
+                fields.append(book.get('referencia'))
             if item.get('pagina'):
                 fields.append(f"Pág. {item['pagina']}")
             if any(fields):

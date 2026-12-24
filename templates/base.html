@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-{% set desc = (b.review.intro if route.startswith('reviews/') else b.html|striptags|truncate(160) if b else 'Una biblioteca de conocimientos para toda la vida. Libros, enseñanzas, hábitos y reseñas.') %}
+{% set desc = (b.review.intro if route.startswith('reviews/') else about|striptags|truncate(160) if route=='sobre-mi' else b.html|striptags|truncate(160) if b else 'Una biblioteca de conocimientos para toda la vida. Libros, enseñanzas, hábitos y reseñas.') %}
 <title>{{title}} · Beyond the Pages</title>
 <meta name="description" content="{{desc}}"><meta property="og:title" content="{{title}} · Beyond the Pages"><meta property="og:description" content="{{desc}}"><meta property="og:type" content="{{'article' if b else 'website'}}">
 {% if site %}<link rel="canonical" href="{{url}}"><meta property="og:url" content="{{url}}"><meta property="og:image" content="{{site}}/static/libros.webp">{% endif %}

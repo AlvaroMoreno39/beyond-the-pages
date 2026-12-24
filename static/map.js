@@ -2,7 +2,7 @@
 {
   const b=books[id], mind=$('mind'), tree=$('tree'), view=$('viewport'), canvas=$('canvas')
   const opened=new Set()
-  let scale=1,width,height,selection=null,compact=false,mode="auto"
+  let scale=1,width,height,compact=false,mode="auto"
   const lines=document.createElementNS('http://www.w3.org/2000/svg','svg')
   lines.setAttribute('aria-hidden','true')
   tree.append(lines)
@@ -21,6 +21,32 @@
     layout(main)
   })
   main.title='Contraer todas las ramas'
+  const info=$('info')
+  function preview(n){
+    const idea=b.ideas[n-1]
+    info.innerHTML=link('#idea-'+n,idea.titulo+' →')+'<div>'+esc(idea.explicacion)+'</div>'+
+      (idea.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(idea.ejemplo)+'</p>':'')+reference(idea)
+    info.scrollTop=0
+  }
+  // Reuse the outline's real fragment links, including its quote associations.
+  function ideaNode(n,tone){
+    const leaf=document.querySelector('#hierarchy [data-idea="'+n+'"]').cloneNode(true)
+    leaf.className='twig'+tone
+    leaf.querySelector('.read-idea').textContent=b.ideas[n-1].titulo+' →'
+    const quotes=leaf.querySelectorAll('.read-quote')
+    quotes.forEach((a,i)=>a.textContent=(quotes.length>1?'Frase '+(i+1):'Ver frase')+' →')
+    function show(a){
+      if(a?.classList.contains('read-quote')){
+        const quote=b.frases[Number(a.hash.slice(7))-1]
+        info.innerHTML=link(a.hash,quote.tipo+' →')+'<div>'+esc(quote.texto)+'</div>'+reference(quote)
+        info.scrollTop=0
+      }else preview(n)
+    }
+    leaf.addEventListener('focusin',e=>show(e.target))
+    leaf.onpointerover=e=>{if(e.pointerType==='mouse')show(e.target)}
+    tree.append(leaf)
+    return leaf
+  }
   const branches=b.ramas.map((g,i)=>{
     const tone=' tone'+(i%4)
     const head=node(g.titulo,'branch'+tone,()=>{
@@ -31,22 +57,11 @@
       layout(head)
       if(!opened.has(i)&&!reduced.matches)tree.animate([{opacity:.55},{opacity:1}],{duration:180})
       if(opened.has(i)){
+        if(g.ideas.length)preview(g.ideas[0])
         leaves.forEach(appear)
       }
     })
-    const leaves=g.ideas.map(n=>{
-      const idea=b.ideas[n-1]
-      const leaf=node(idea.titulo,'twig'+tone,()=>{
-        if(selection)pressed(selection,false)
-        selection=leaf
-        pressed(leaf,true)
-        if(scale<.9){mode='manual';resize(1,leaf)}
-        $('info').innerHTML='<b>'+esc(idea.titulo)+'</b> · '+esc(idea.explicacion)+(idea.ejemplo?' '+esc(idea.ejemplo):'')+
-          reference(idea)
-      })
-      pressed(leaf,false)
-      return leaf
-    })
+    const leaves=g.ideas.map(n=>ideaNode(n,tone))
     return {head,leaves,side:i%2?1:-1}
   })
   function place(el,x,y){
@@ -125,7 +140,6 @@
     if(wasCompact!==compact)mode='auto'
     tree.classList.toggle('compact',compact)
     if(compact)tree.style.width=view.clientWidth+'px'
-    if(anchor&&selection){pressed(selection,false);selection=null}
     branches.forEach(({head,leaves},i)=>{
       head.setAttribute('aria-expanded',opened.has(i))
       leaves.forEach(el=>el.hidden=!opened.has(i))
@@ -135,8 +149,7 @@
     tree.style.width=width+'px'
     tree.style.height=height+'px'
     if(mode==='fit')fit()
-    else if(mode==='manual')resize(scale,selection||previous)
-    else if(selection)resize(1,selection)
+    else if(mode==='manual')resize(scale,previous)
     else if(compact){
       const top=anchor&&anchor!==main?Math.max(0,anchor.cy-Math.min(oldY||60,80)):0
       resize(1,{cx:width/2,cy:top+view.clientHeight/2})
@@ -198,16 +211,29 @@
     for(const sibling of all('header,footer,aside,.lead,.content>.more,.prose>section:not(#mapa)'))sibling.inert=full
   }
   document.addEventListener('fullscreenchange',syncFull)
-  function exit(){
-    if(document.fullscreenElement)document.exitFullscreen()
+  async function exit(){
+    if(document.fullscreenElement)await document.exitFullscreen()
     mind.classList.remove('expanded')
     syncFull()
   }
-  $('hierarchy').onclick=e=>{if(e.target.closest('a'))exit()}
+  mind.addEventListener('click',async e=>{
+    const a=e.target.closest('a[href^="#"]')
+    if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+    if(!document.fullscreenElement&&!mind.classList.contains('expanded'))return
+    e.preventDefault()
+    const hash=a.hash
+    await exit()
+    requestAnimationFrame(()=>{
+      if(location.hash!==hash)location.hash=hash
+      const target=$(hash.slice(1))
+      target.focus({preventScroll:true})
+      target.scrollIntoView({behavior:behavior()})
+    })
+  })
   addEventListener('keydown',e=>{if(e.key==='Escape')exit()})
   let drag
   view.onpointerdown=e=>{
-    if(e.pointerType==='mouse'&&!e.target.closest('button')){
+    if(e.pointerType==='mouse'&&!e.target.closest('button,a')){
       view.setPointerCapture(e.pointerId)
       drag=[view.scrollLeft+e.clientX,view.scrollTop+e.clientY]
     }

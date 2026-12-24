@@ -1,9 +1,21 @@
-Esta biblioteca reúne lecturas, ideas y pequeños experimentos cotidianos. Su propósito es conservar lo aprendido y observar qué ocurre cuando lo llevo a la práctica.
+Soy Álvaro y este es mi blog de lectura. Aquí reúno los libros que he leído, los que tengo entre manos y las ideas a las que quiero volver.
 
-## Cómo leer este cuaderno
+A veces recuerdo perfectamente lo que me hizo pensar un libro, pero me cuesta encontrar el capítulo donde lo leí. De ahí nació **Beyond the Pages**, una biblioteca personal donde puedo buscar una idea aunque se me haya olvidado de qué libro salió.
 
-El amarillo señala una enseñanza que merece volver a leerse. El rosa marca un comportamiento que se puede ensayar. Los mapas muestran conexiones y las tarjetas de repaso ayudan a recuperar una idea de memoria.
+## Lo que me llevo de cada libro
 
-Los textos identificados como paráfrasis condensan las ideas de una obra. Las citas textuales conservan las palabras de la edición indicada. Bajo **En el libro** encontrarás episodios o ejemplos que se cuentan en la obra, resumidos aquí. Bajo **Ejemplo** encontrarás situaciones propuestas para practicar.
+Una de las reglas que más me ha ayudado de *Hábitos atómicos* es la [regla de los dos minutos](../libros/habitos-atomicos/#idea-5). Yo la aplico a la lectura. Cuando me cuesta empezar, me propongo leer una página. Si me apetece seguir, sigo.
 
-Las enseñanzas, frases y aplicaciones siguen el orden de los capítulos. Los nombres breves que acompañan a los números resumen el contenido con palabras propias. En libros que reinician la numeración, la parte ayuda a localizar el capítulo en papel. Las paráfrasis y aplicaciones remiten al capítulo de la idea de partida. Si lees otra edición, comprueba el índice de tu ejemplar.
+Ese es el tipo de cosas que quiero guardar aquí. En las [reseñas](../reviews/) cuento qué me ha gustado, qué me ha costado y qué sigo usando meses después de cerrar el libro.
+
+## Dos colores para volver a lo importante
+
+Cuando leo en papel uso dos subrayadores. Con el **amarillo** marco ideas que quiero recordar. Con el **rosa**, frases y pequeños cambios que quiero probar en mi día a día.
+
+En la web sigo ese mismo criterio. Distingo las citas textuales de las ideas que resumo con mis palabras y separo los ejemplos del libro de las situaciones que propongo para practicar.
+
+## Un proyecto personal
+
+También quería dar forma a mi propia manera de leer. Por eso diseñé la biblioteca para poder pasar de una idea a su contexto, recorrer un libro en un mapa mental o dedicar cinco minutos a repasar lo que subrayé.
+
+Escribo las fichas y reseñas en Markdown. Un generador en Python organiza el contenido y GitHub Pages publica la web. El [código del proyecto](https://github.com/AlvaroMoreno39/beyond-the-pages) está disponible en GitHub.

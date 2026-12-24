@@ -76,7 +76,7 @@ Si existen enseñanzas y no hay JSON se agrupan automáticamente. Para elegir ra
 ]
 ```
 
-Cada número debe aparecer exactamente una vez. Al reordenar enseñanzas actualiza esas referencias. Cada rama se puede desplegar. El nodo central recoge todas las ramas. Selecciona una enseñanza para leer más, arrastra el fondo, usa los controles de escala o ajusta el mapa completo. En móviles se ofrece primero el esquema con enlaces a los textos. Ambas vistas están disponibles en todas las fichas con ideas.
+Cada número debe aparecer exactamente una vez. Al reordenar enseñanzas actualiza esas referencias. Cada rama se puede desplegar. El nodo central recoge todas las ramas. En el mapa y en el esquema, pulsa el título de una enseñanza o la frase asociada para abrir directamente el fragmento en la ficha. Al abrir una rama en el mapa aparece una vista previa con un ejemplo. Pasa el puntero o el foco de teclado por otro enlace para ver su contenido. El esquema se abre por defecto en móviles. Los enlaces funcionan también a pantalla completa.
 
 ### Reseñas y consulta
 
@@ -86,7 +86,7 @@ La nota se guarda una sola vez en la ficha del libro. Escribe el número de estr
 
 En la reseña, `fecha` es el día de publicación. Para dar una primera impresión antes de terminar, usa `en_curso: true` y deja la nota del libro en blanco si prefieres decidirla más adelante.
 
-En Enseñanzas y Repaso, elige primero el libro o una categoría que deje un único libro. Los dos filtros de capítulos usan el mismo índice. Los capítulos sin contenido en una pestaña se muestran desactivados. Si cambias de pestaña con un capítulo ya seleccionado, se conserva la selección. Los elementos sin capítulo se encuentran al dejar ese filtro vacío.
+En Enseñanzas y Repaso puedes filtrar por categoría o ir directamente al libro. El selector de capítulos aparece solo con un libro elegido, incluso cuando una categoría contiene un único título. Las opciones usan el nombre breve de cada capítulo en el orden de lectura, sin agruparlas por partes. Cada pestaña ofrece los capítulos que tienen contenido. Se conserva el capítulo si cambias de pestaña y se indica si no hay entradas para él. Al elegir otro libro se elimina la selección de capítulo.
 
 Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente de Enseñanzas. La búsqueda global no distingue tildes o mayúsculas. Las tarjetas se forman a partir de las ideas y frases. El temporizador de cinco minutos es voluntario y no guarda resultados.
 
@@ -117,7 +117,7 @@ indice_lectura:
   Capítulo 2: Práctica diaria
 ```
 
-Usa en cada entrada la clave correspondiente, por ejemplo `capitulo: Capítulo 2`. Si añades el índice, incluye todas las referencias utilizadas en el orden de lectura, también la introducción si procede. La compilación avisa si falta alguna. Sin índice se ordenan las referencias por su número. Las etiquetas son descripciones propias. Cuando el libro reinicia la numeración, usa claves como `Parte II · Capítulo 4` tanto en el índice como en la entrada. La parte agrupa las opciones y queda como información de origen. Se conserva la posición original de cada elemento en las URL aunque cambie su orden de lectura.
+Usa en cada entrada la clave correspondiente, por ejemplo `capitulo: Capítulo 2`. Si añades el índice, incluye todas las referencias utilizadas en el orden de lectura, también la introducción si procede. La compilación avisa si falta alguna. Sin índice se ordenan las referencias por su número. Las etiquetas son descripciones propias. Cuando el libro reinicia la numeración, usa claves como `Parte II · Capítulo 4` tanto en el índice como en la entrada. La parte y el número de capítulo se conservan como referencia para localizar el pasaje en la edición impresa. Si dos capítulos tienen el mismo nombre breve, se añade su referencia para distinguirlos. Se conserva la posición original de cada elemento en las URL aunque cambie su orden de lectura.
 
 Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
 

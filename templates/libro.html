@@ -11,7 +11,6 @@
 {% if chapters|length>1 %}
 <details class="chapters"><summary>Índice de capítulos</summary><div>
 {% for ch in chapters %}
-{% if loop.changed(ch.parte) and ch.parte %}<strong>{{ch.parte}}</strong>{% endif %}
 <a href="#idea-{{ch.primera}}">{{ch.etiqueta}}</a>
 {% endfor %}
 </div></details>

@@ -147,10 +147,10 @@ function syncLabels(){
     const label=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
     const display=field.previousElementSibling
     display.textContent=label
-    if(field.id==='chapter'&&field.disabled&&field.parentElement.title){
-      const hint=document.createElement('small')
-      hint.textContent='Elige un libro'
-      display.append(hint)
+    if(field.selectedIndex>0&&field.closest('#filters,#study')){
+      const caption=document.createElement('small')
+      caption.textContent=field.getAttribute('aria-label')
+      display.prepend(caption)
     }
     field.parentElement.hidden=field.hidden
     field.parentElement.classList.toggle('chosen',field.selectedIndex>0)
@@ -191,39 +191,24 @@ function chapterKey({b,item}){
 }
 function chapterChoices(book,entries,selected){
   const field=$('chapter'), options=[]
-  const hint=book?'':'Elige un libro para filtrar por capítulo'
-  field.parentElement.title=hint
-  field.setAttribute('aria-label',hint||'Capítulo')
   if(book){
     const available=new Set(entries.filter(x=>x.b===book).map(chapterKey))
-    let group
     for(const ch of book.indice){
       const key=book.id+'|'+ch.clave
-      const option=new Option(ch.etiqueta,key)
-      // Keep the same index on every tab, even if a chapter lacks quotes.
-      option.disabled=!available.has(key)&&key!==selected
-      if(ch.parte){
-        if(group?.label!==ch.parte){
-          group=document.createElement('optgroup')
-          group.label=ch.parte
-          options.push(group)
-        }
-        group.append(option)
-      }else options.push(option)
+      if(available.has(key)||key===selected)options.push(new Option(ch.etiqueta,key))
     }
   }
+  field.hidden=!options.length
   return choices(field,options,selected)
 }
 function selectEntries(entries,values){
   const available=library.filter(b=>entries.some(x=>x.b===b))
-  const owner=values.chapter?.split('|')[0]
-  const selected=available.find(b=>b.id===(values.book||owner))
-  const cats=[...new Set(selected?.categorias||available.flatMap(b=>b.categorias))].sort(order.compare)
+  const cats=[...new Set(available.flatMap(b=>b.categorias))].sort(order.compare)
   const category=choices($('category'),cats.map(t=>new Option(t,t)),values.category)
   const titles=available.filter(b=>!category||b.categorias.includes(category))
-  const book=choices($('book'),titles.map(b=>new Option(b.titulo,b.id)),values.book||owner)
-  const scoped=titles.filter(b=>!book||b.id===book)
-  const chapter=chapterChoices(scoped.length===1?scoped[0]:null,entries,values.chapter)
+  const book=choices($('book'),titles.map(b=>new Option(b.titulo,b.id)),values.book)
+  const scoped=book?[books[book]]:titles
+  const chapter=chapterChoices(books[book],entries,values.chapter)
   let result=entries.filter(x=>scoped.includes(x.b)&&(!chapter||chapterKey(x)===chapter))
   if($('tag')){
     const tags=[...new Set(result.flatMap(x=>x.tags))].sort(order.compare)
@@ -250,7 +235,12 @@ function readingFilters(source,render){
   refresh({book:params.get('id'),category:params.get('categoria'),tag:params.get('tema'),...saved})
   for(const field of selects)field.onchange=()=>{
     const state=values()
+    if(field.id==='category'&&state.book&&state.category&&!books[state.book].categorias.includes(state.category)){
+      state.book=''
+      state.chapter=''
+    }
     if(field.id==='book')state.chapter=''
+    if(['category','book','chapter'].includes(field.id))state.tag=''
     refresh(state,true)
   }
   if($('term'))$('term').oninput=()=>{

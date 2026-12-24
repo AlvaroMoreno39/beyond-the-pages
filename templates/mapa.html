@@ -2,7 +2,21 @@
 <div class="row"><div class="buttons"><button id="graph">Mapa</button><button id="outline">Esquema</button></div><div class="buttons" id="controls">
 {% for k,t,i in [('out','Reducir','minus'),('in','Ampliar','plus'),('fit','Ajustar al espacio','grid-2x2'),('center','Centrar mapa','rotate-ccw'),('full','Alternar pantalla completa','maximize')] %}<button id="{{k}}" title="{{t}}" aria-label="{{t}}">{{icon(i)}}</button>{% endfor %}</div></div>
 <div id="viewport" role="region" tabindex="0" aria-label="Mapa desplazable"><div id="canvas"><div id="tree"></div></div></div>
-<div id="info" tabindex="0" aria-live="polite">Elige una rama para explorar sus ideas. Arrastra para recorrer el mapa.</div>
-<div id="hierarchy">{% for branch in b.ramas %}<details><summary>{{branch.titulo}}</summary><div>{% if branch.detalle %}<p>{{branch.detalle}}</p>{% endif %}{% for n in branch.ideas %}<a href="#idea-{{n}}">{{b.ideas[n-1].titulo}} →{% if b.ideas[n-1].ubicacion %}<small>{{b.ideas[n-1].ubicacion}}</small>{% endif %}{% if b.ideas[n-1].detalle_ref %}<small>{{b.ideas[n-1].detalle_ref}}</small>{% endif %}</a>{% endfor %}</div></details>{% endfor %}</div>
-</div>
+<div id="info" tabindex="0" aria-live="polite">Abre una rama y pulsa una enseñanza o una frase para ir al texto.</div>
+<div id="hierarchy">
+{% for branch in b.ramas %}
+<details><summary>{{branch.titulo}}</summary><div>
+  {% if branch.detalle %}<p>{{branch.detalle}}</p>{% endif %}
+  {% for n in branch.ideas %}
+  {% set idea=b.ideas[n-1] %}
+  <div class="map-entry" data-idea="{{n}}">
+    <a class="read-idea" href="#idea-{{n}}">{{idea.titulo}} →{% if idea.ubicacion %}<small>{{idea.ubicacion}}</small>{% endif %}{% if idea.detalle_ref %}<small>{{idea.detalle_ref}}</small>{% endif %}</a>
+    {% for f in b.frases %}
+    {% if f.idea_num==n %}<a class="read-quote" href="#frase-{{loop.index}}" aria-label="{{f.tipo}} · {{f.texto}}"><span>{{f.tipo}}</span> {{f.texto}} →</a>{% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div></details>
+{% endfor %}
+</div></div>
 <script defer src="{{root}}static/map.js?v={{versions['map.js']}}"></script>
