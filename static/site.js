@@ -11,10 +11,13 @@ const ideas=collect('ideas'), quotes=collect('frases'), actions=collect('accione
 const random=(arr,last)=>{const a=arr.length>1?arr.filter(x=>x!==last):arr;return a[Math.floor(Math.random()*a.length)]}
 const pressed=(el,v)=>el.setAttribute('aria-pressed',v)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-// One short transition per element. A new gesture always takes priority.
-const curve=getComputedStyle(document.documentElement).getPropertyValue('--curve').trim()||'ease-out'
+// Share CSS timings (in ms). A new gesture always takes priority.
+const timing=getComputedStyle(document.documentElement)
+const pace=parseFloat(timing.getPropertyValue('--duration'))||380
+const revealTime=parseFloat(timing.getPropertyValue('--reveal'))||480
+const curve=timing.getPropertyValue('--curve').trim()||'ease-out'
 const playing=new Map()
-function motion(el,frames,duration=210,delay=0){
+function motion(el,frames,duration=pace,delay=0){
   if(!el||reduced.matches||!el.animate)return
   playing.get(el)?.cancel()
   const run=el.animate(frames,{duration,easing:curve,delay,fill:'backwards'})
@@ -25,7 +28,7 @@ reduced.addEventListener('change',()=>{
   if(reduced.matches)for(const run of playing.values())run.cancel()
 })
 function appear(el,delay=0,from='0 6px'){
-  motion(el,[{opacity:.42,translate:from},{opacity:1,translate:'none'}],210,delay)
+  motion(el,[{opacity:.42,translate:from},{opacity:1,translate:'none'}],pace,delay)
 }
 // Limit the cascade to the first row or two, even in a very large collection.
 function showResults(container){
@@ -34,7 +37,7 @@ function showResults(container){
   let n=0
   for(const item of container.children){
     if(item.hidden)continue
-    appear(item,n++*16)
+    appear(item,n++*24)
     if(n===limit)break
   }
 }
@@ -46,7 +49,7 @@ function resizeText(el,update){
   update()
   const end=el.getBoundingClientRect().height
   if(Math.abs(end-start)>1)
-    motion(el,[{height:start+'px',overflow:'clip'},{height:end+'px',overflow:'clip'}],230)
+    motion(el,[{height:start+'px',overflow:'clip'},{height:end+'px',overflow:'clip'}])
 }
 // Match only the chosen book, never the entire bookshelf.
 if(id&&!location.hash&&!reduced.matches){
@@ -72,7 +75,7 @@ $('theme').onclick=()=>{
   const value=document.documentElement.dataset.theme==='dark'?'light':'dark'
   theme(value)
   const icon=$('theme').querySelector(value==='dark'?'svg:last-child':'svg:first-child')
-  motion(icon,[{rotate:'-32deg',scale:.78,opacity:.65},{rotate:'0deg',scale:1,opacity:1}],240)
+  motion(icon,[{rotate:'-32deg',scale:.78,opacity:.65},{rotate:'0deg',scale:1,opacity:1}])
   try{localStorage.setItem('btp.theme',value)}catch{}
 }
 addEventListener('pageshow',event=>{

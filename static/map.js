@@ -59,7 +59,7 @@
       layout(head)
       if(expanding===i){
         if(g.ideas.length)preview(g.ideas[0])
-        leaves.forEach((leaf,j)=>appear(leaf,Math.min(j,5)*14,compact?'0 5px':(i%2?-6:6)+'px 0'))
+        leaves.forEach((leaf,j)=>appear(leaf,Math.min(j,5)*24,compact?'0 5px':(i%2?-6:6)+'px 0'))
         expanding=-1
       }
       appear(info)
@@ -83,7 +83,7 @@
     lines.append(path)
     if(i===expanding&&!reduced.matches){
       path.setAttribute('pathLength','1')
-      motion(path,[{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],240)
+      motion(path,[{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],revealTime)
     }
   }
   // A vertical spine keeps labels at reading size on narrow screens.
@@ -199,7 +199,7 @@
     if(!after.width)return
     const dx=before.left-after.left,dy=before.top-after.top
     const start=before.width/after.width*scale
-    motion(tree,[{transform:'translate('+dx+'px,'+dy+'px) scale('+start+')'},{transform:tree.style.transform}],220)
+    motion(tree,[{transform:'translate('+dx+'px,'+dy+'px) scale('+start+')'},{transform:tree.style.transform}])
   }
   for(const event of ['pointerdown','wheel'])view.addEventListener(event,()=>playing.get(tree)?.cancel(),{passive:true})
   $('fit').onclick=()=>moveMap(fit)

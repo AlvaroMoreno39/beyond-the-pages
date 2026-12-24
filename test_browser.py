@@ -1,12 +1,32 @@
 """Generate the site before running. Test static output under a project prefix."""
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from io import BytesIO
 from pathlib import Path
 import threading,shutil
 import yaml
+from PIL import Image,ImageStat
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
+
+def check_illustration(page):
+    """Compare the paper above the cup with the surrounding page during entry and at rest."""
+    art=page.locator('.hero img')
+    art.evaluate('img=>img.decode()')
+    page.evaluate('document.fonts.ready')
+    page.evaluate('document.getAnimations().forEach(a=>{a.pause();a.currentTime=20})')
+    box=art.bounding_box()
+    clip={**box,'width':box['width']+8}
+    for phase in ('start','end'):
+        if phase=='end':
+            page.evaluate('document.getAnimations().forEach(a=>a.finish())')
+        with Image.open(BytesIO(page.screenshot(clip=clip))) as frame:
+            w,h=frame.size
+            paper=frame.getpixel((w-22,h//10))
+            outside=frame.getpixel((w-4,h//10))
+            assert max(abs(a-b) for a,b in zip(paper,outside))<=2,(phase,paper,outside)
+            assert max(ImageStat.Stat(frame).stddev)>15,('Missing illustration',phase)
 
 def test(browser,origin):
     catalog={path.stem:yaml.safe_load(path.read_text().split('---',2)[1])
@@ -35,11 +55,13 @@ def test(browser,origin):
         assert p.is_hidden('#reset') and not p.locator('dialog[open]').count()
         assert p.locator('#count:focus').count()==1
     visit()
+    check_illustration(p)
     p.evaluate("localStorage.setItem('btp.journal.v1','prueba')")
     p.click('#shuffle')
     p.click('#theme')
     p.reload()
     assert p.locator('html').get_attribute('data-theme')=='dark'
+    check_illustration(p)
     # Exercise short and tall pages with classic scrollbars enabled.
     for mode in ('dark','light'):
         if mode=='light':

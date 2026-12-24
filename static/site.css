@@ -3,12 +3,14 @@
 @font-face{font-family:DM;src:url(dm-sans-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:DM;src:url(dm-sans-latin-600-normal.woff2);font-weight:600 900;font-display:swap}
 :root{
- --bg:#f8f6f0;--paper:#fffefa;--ink:#292d25;--muted:#63675d;--green:#50613f;--on:#fffefa;--line:#dedbd0;--rim:#878b7d;--tint:#e9eddf;--hero:#f4eedf;--shelf:#ebe6da;
+ --bg:#f8f6f0;--paper:#fffefa;--ink:#292d25;--muted:#63675d;--green:#50613f;--on:#fffefa;--line:#dedbd0;--rim:#878b7d;--tint:#e9eddf;--shelf:#ebe6da;
  --yellow:#fcf5dd;--gold:#ddbc5a;--pink:#fbf0f2;--rose:#d999a9;--focus:#916314;--sky:#677f97;--purple:#99758a;
- --shade:#30271224;--veil:#171b1655;--serif:News,Georgia,serif;--curve:cubic-bezier(.22,.68,.26,1);--ease:210ms var(--curve);--quick:150ms ease-out;--gutter:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+ --shade:#30271224;--veil:#171b1655;--serif:News,Georgia,serif;
+ --curve:cubic-bezier(.25,.55,.3,1);--duration:380ms;--reveal:480ms;--ease:var(--duration) var(--curve);--quick:230ms ease-out;
+ --gutter:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
 }
 [data-theme=dark]{
- color-scheme:dark;--bg:#181a19;--paper:#232624;--ink:#f2efe6;--muted:#b9bdb5;--green:#c0d29e;--on:#1b2314;--line:#393f3b;--rim:#747e72;--tint:#30362e;--hero:#262723;--shelf:#2d302e;
+ color-scheme:dark;--bg:#181a19;--paper:#232624;--ink:#f2efe6;--muted:#b9bdb5;--green:#c0d29e;--on:#1b2314;--line:#393f3b;--rim:#747e72;--tint:#30362e;--shelf:#2d302e;
  --yellow:#2d2e25;--gold:#ecd27e;--pink:#30272b;--rose:#ecafbf;--focus:#f8d079;--sky:#93b4d2;--purple:#c7a6da;--shade:#0005;--veil:#0009
 }
 @keyframes fill-bar{from{scale:0 1}}
@@ -19,12 +21,11 @@
 /* Cross-document transitions leave links, history and fragment navigation native. */
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
- ::view-transition-group(*){animation-duration:240ms;animation-timing-function:var(--curve)}
- ::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+ ::view-transition-group(*){animation-duration:var(--reveal);animation-timing-function:var(--curve)}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--duration);animation-timing-function:var(--curve)}
  .nav-line{view-transition-name:current-section}
- .hero .wrap>div{animation:enter 240ms var(--curve)}
- .hero img{animation:enter 280ms var(--curve)}
- .chart meter{transform-origin:left;animation:fill-bar 280ms var(--curve)}
+ .hero .wrap>div{animation:enter var(--reveal) var(--curve)}
+ .chart meter{transform-origin:left;animation:fill-bar var(--reveal) var(--curve)}
  @supports not (view-transition-name:root){
   main:not(:has(:target,.hero)){animation:enter var(--ease)}
  }
@@ -86,10 +87,12 @@ nav [aria-current]{color:var(--green);font-weight:600}
 #theme{transition:none}
 #theme:before{content:'';height:20px;border-left:1px solid var(--line);margin-right:8px}
 .tools svg{width:22px;height:22px}
-.hero{background-color:var(--hero);background-image:radial-gradient(ellipse at 38% 30%,var(--bg),transparent 90%);border-bottom:1px solid var(--line);isolation:isolate}
+.hero{border-bottom:1px solid var(--line)}
 .hero .wrap{display:flex;align-items:center;justify-content:space-between;min-height:clamp(310px,24vw,355px);padding:21px 0}
-.hero img{height:auto;width:38%;margin-right:2%;mix-blend-mode:multiply;filter:saturate(.8) contrast(1.13) brightness(1.08)}
-[data-theme=dark] .hero img{mix-blend-mode:screen;filter:contrast(1.15) brightness(1.09) invert(1) grayscale(1) sepia(.35)}
+.illustration{display:block;width:38%;margin-right:2%;filter:saturate(.85) contrast(1.09) brightness(1.03);transition:filter var(--ease)}
+[data-theme=dark] .illustration{filter:saturate(1) contrast(1.1) brightness(1.04) invert(1) grayscale(1) sepia(.35)}
+.illustration svg{position:absolute;width:0;height:0}
+.illustration img{display:block;width:100%;height:auto;filter:url(#paper-to-alpha)}
 h1,h2,h3,blockquote,.reading strong{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.035em;margin:0;text-wrap:pretty}
 h1{font-size:clamp(42px,4.7vw,64px);margin:4px 0 32px}
 .hero h1{font-size:clamp(52px,6.1vw,84px);margin:14px 0 0;letter-spacing:-.055em}
@@ -209,7 +212,7 @@ dialog{overscroll-behavior:contain;background:var(--bg);color:var(--ink);width:m
 details[open]>div{animation:enter var(--ease)}
 dialog[open]{animation:settle var(--ease)}
 @supports (transition-behavior:allow-discrete) and (overlay:auto){
- dialog,dialog::backdrop{transition:opacity var(--quick),translate var(--ease),display 210ms allow-discrete,overlay 210ms allow-discrete}
+ dialog,dialog::backdrop{transition:opacity var(--ease),translate var(--ease),display var(--duration) allow-discrete,overlay var(--duration) allow-discrete}
  dialog:not([open]),dialog:not([open])::backdrop{opacity:0;pointer-events:none}
  dialog:not([open]){translate:0 6px}
  dialog[open]{animation:none}
@@ -384,12 +387,12 @@ details[open] summary:after,#tree .branch[aria-expanded=true]:after{background-s
 }
 @media(max-width:1050px){
  .shelf{gap:30px 18px}
- .hero h1{font-size:6.5vw}.hero img{margin:0}
+ .hero h1{font-size:6.5vw}.illustration{margin:0}
  .reading{gap:14px}.reading span:first-child{padding-right:14px}
 }
 @media(max-width:900px){
  #menu{display:flex!important}
- nav{display:block;position:absolute;right:var(--gutter);top:94%;width:min(270px,90vw);max-height:calc(100dvh - var(--top) - var(--bottom) - 85px);height:auto;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:14px;border:1px solid var(--line);padding:10px;box-shadow:0 10px 38px var(--shade);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity var(--ease),transform var(--ease),visibility 0s 210ms}
+ nav{display:block;position:absolute;right:var(--gutter);top:94%;width:min(270px,90vw);max-height:calc(100dvh - var(--top) - var(--bottom) - 85px);height:auto;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:14px;border:1px solid var(--line);padding:10px;box-shadow:0 10px 38px var(--shade);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity var(--ease),transform var(--ease),visibility 0s var(--duration)}
  nav.open{visibility:visible;pointer-events:auto;opacity:1;transform:none;transition-delay:0s}
  nav a{height:auto;padding:12px}
  nav [aria-current]{background:var(--tint);border-radius:8px}
@@ -407,7 +410,7 @@ details[open] summary:after,#tree .branch[aria-expanded=true]:after{background-s
  #activeSection{margin-left:auto;font-weight:500;color:var(--green)}
  #indexToggle:after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;width:8px;height:8px;transform:rotate(45deg);margin:0 4px 4px;transition:transform var(--ease)}
  #indexToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-block:4px 0}
- .toc{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--top) - var(--bottom) - 74px);overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 38px var(--shade);padding:8px;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity var(--ease),transform var(--ease),visibility 0s 210ms}
+ .toc{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--top) - var(--bottom) - 74px);overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 38px var(--shade);padding:8px;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity var(--ease),transform var(--ease),visibility 0s var(--duration)}
  #indexToggle[aria-expanded=true]+.toc{visibility:visible;pointer-events:auto;opacity:1;transform:none;transition-delay:0s}
  .lead{margin-bottom:0;border:none;padding-bottom:22px}
  .reader :is(section,.entry,.legacy-anchor)[id]{scroll-margin-top:calc(68px + var(--top))}
@@ -441,7 +444,7 @@ details[open] summary:after,#tree .branch[aria-expanded=true]:after{background-s
  .hero .wrap{flex-direction:column;text-align:center;padding:28px 0 16px}
  .hero h1{font-size:11.2vw;margin-top:5px}
  .hero p{font-size:16px;max-width:300px;margin:6px auto 18px}
- .hero img{width:202px;margin-top:18px}
+ .illustration{width:202px;margin-top:18px}
  .buttons{gap:8px}
  .hero .buttons{justify-content:center;gap:8px}
  .btn{font-size:14px;padding:10px 12px;gap:6px}
