@@ -107,7 +107,15 @@ def test(browser,origin):
         href=card.get_attribute('href')
         slug=href.rstrip('/').split('/')[-1]
         book=catalog[slug]
-        assert card.locator('.stars').count()==int(book.get('valoracion') is not None)
+        stars=card.locator('.stars')
+        score=book.get('valoracion')
+        assert stars.count()==int(score is not None)
+        if score is not None:
+            assert stars.get_attribute('aria-label')==f'{score:g} de 5 estrellas'.replace('.',',')
+            assert stars.locator('svg').count()==5
+            assert stars.locator('.filled:not(.half)').count()==int(score)
+            assert stars.locator('.half').count()==int(score%1!=0)
+            assert not card.locator('.favorite').count()
     for review in Path('_site/reviews').glob('*/index.html'):
         visit('reviews/'+review.parent.name+'/')
         assert p.locator('h1').inner_text()==catalog[review.parent.name]['titulo']
@@ -153,7 +161,7 @@ def test(browser,origin):
     p.click('#next')
     p.select_option('#kind','Frases')
     assert p.locator('#flash h2').is_visible()
-    for slug in ['habitos-atomicos','el-cuerpo-habla','la-ley-numero-50','cosas-buenas']:
+    for slug in ['habitos-atomicos','el-cuerpo-habla','la-ley-numero-50','cosas-buenas','si-lo-crees-lo-creas']:
         p.select_option('#book',slug)
         assert p.is_visible('#reveal')
         assert slug+'/#frase-' in p.locator('#flash a').get_attribute('href')

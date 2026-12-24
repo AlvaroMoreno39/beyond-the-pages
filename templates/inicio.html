@@ -8,7 +8,7 @@
 {% block body %}
 {% for v in active %}<a class="reading" href="libros/{{v.id}}/"><span>{{icon('book-open')}} Leyendo ahora</span><strong>{{v.titulo}}</strong><span>{{v.autor}}</span>{{icon('arrow-right')}}</a>{% endfor %}
 {% if books %}<section class="home"><div class="row"><h2>Mi biblioteca</h2><a class="more" href="biblioteca/">Ver todos {{icon('arrow-right')}}</a></div>
-<div class="shelf">{% for v in books.values() %}{% if loop.index<=5 %}{{ui.book(v,true)}}{% endif %}{% endfor %}</div></section>{% endif %}
+<div class="shelf">{% for v in books.values() %}{% if loop.index<=6 %}{{ui.book(v,true)}}{% endif %}{% endfor %}</div></section>{% endif %}
 {% if totals.ideas %}<section class="feature"><div class="row"><span class="eyebrow">{{icon('lightbulb')}} Enseñanza destacada</span>{% if totals.ideas>1 %}<button id="shuffle" aria-label="Otra enseñanza" title="Otra enseñanza">{{icon('shuffle')}}</button>{% endif %}</div><div id="featured" aria-live="polite"></div></section>{% endif %}
 {% if reviews %}<section class="home"><h2>Últimas reseñas</h2>{% for r in reviews[:3] %}{{ui.review(r)}}{% endfor %}</section>{% endif %}
 {% if totals.ideas or totals.frases %}<div class="recap row"><div><h2>Cinco minutos de repaso</h2>Vuelve a una idea y piensa cómo la aplicarías hoy.</div><a class="btn primary" href="repaso/?minutos=5">Empezar {{icon('arrow-right')}}</a></div>{% endif %}

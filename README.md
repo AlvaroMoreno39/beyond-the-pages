@@ -58,8 +58,8 @@ En Windows activa el entorno con `.venv\Scripts\Activate.ps1`. Abre http://local
 
 Abre [la plantilla](plantillas/libro.md) en modo **Raw** y copia el contenido. Usa **Add file → Create new file** para crear por ejemplo `libros/mi-libro.md`. Elige un nombre estable con minúsculas sin acentos, números y guiones. Ese nombre identifica la URL y vincula la ficha con el mapa y la reseña.
 
-1. Completa `titulo`, `autor` y `categorias`. Las categorías se generan desde las fichas. Para ordenar los libros puedes dar a `orden` un número. Los cinco primeros aparecen en Inicio. Escribe el resumen en Markdown debajo del segundo delimitador de tres guiones.
-2. Deja en blanco lo que desconozcas. Los estados opcionales son Pendiente, Leyendo, Pausado, Terminado y Releyendo. Usa AAAA-MM-DD para las fechas de lectura y una cifra entre 0 y 10 para `valoracion`. Las estadísticas por año requieren Terminado y `fin`. Cada categoría cuenta las fichas que la incluyen.
+1. Completa `titulo`, `autor` y `categorias`. Las categorías se generan desde las fichas. Para ordenar los libros puedes dar a `orden` un número. Los seis primeros aparecen en Inicio. Escribe el resumen en Markdown debajo del segundo delimitador de tres guiones.
+2. Deja en blanco lo que desconozcas. Los estados opcionales son Pendiente, Leyendo, Pausado, Terminado y Releyendo. Usa AAAA-MM-DD para las fechas de lectura y una cifra entre 0 y 5 en pasos de media estrella para `valoracion`. Las estadísticas por año requieren Terminado y `fin`. Cada categoría cuenta las fichas que la incluyen.
 3. Para añadir ideas cambia `ideas: []` por `ideas:` y elimina el primer carácter # de las líneas de ejemplo de ese bloque. Conserva los espacios y duplica la parte que empieza con un guion para cada elemento. Sigue el mismo procedimiento para capítulos, frases y acciones. En YAML usa espacios y entrecomilla textos con dos puntos seguidos de espacio, almohadillas o números que se deban interpretar como texto.
 4. Utiliza etiquetas comunes como empatía o atención para relacionar enseñanzas. En frases elige Cita textual, Paráfrasis o Reflexión. Registra página y capítulo solo si los conoces. El campo opcional `relacionada` puede indicar el título exacto de una idea del libro para mostrar su ejemplo durante el repaso. Cada aplicación necesita un identificador breve y único dentro del libro, como `escuchar`. El campo `repaso` contiene una síntesis breve.
 5. Sube una imagen autorizada a `static/portadas/` y escribe su nombre con extensión en `portada`. Se recomienda una miniatura WebP vertical de unos 300 píxeles de ancho. Si no hay imagen se crea una cubierta tipográfica. Para enlazar la referencia bibliográfica completa `editorial`, `isbn` y `fuente` con la URL de la edición.
@@ -82,7 +82,7 @@ Cada número debe aparecer exactamente una vez. Al reordenar enseñanzas actuali
 
 Copia `plantillas/review.md` a `reviews/mi-libro.md` o edita una plantilla existente. Escribe la introducción en `intro` y sustituye las preguntas por tu opinión, aprendizajes y recomendación. Completa `fecha`, actualiza la valoración en el libro y cambia `publicada` a true para generar `reviews/mi-libro/`. Con false el borrador sigue visible en el repositorio público, aunque se excluye del sitio.
 
-La ficha Markdown del libro contiene la nota en `valoracion`. Se divide entre dos para dibujar las cinco estrellas, incluidas las fracciones. El texto opcional `calificacion` permite conservar el matiz de la opinión. En estas reseñas, suficiente equivale a 5, bien alto a 6.5, notable a 7.5 y notable alto a 8.5 sobre diez. Usa punto decimal en YAML. Si no escribes calificación, se muestra la cifra sobre cinco. Puedes marcar `favorito: true` incluso si todavía no has puntuado el libro.
+La nota se guarda una sola vez en la ficha del libro. Escribe el número de estrellas en `valoracion` con punto decimal, por ejemplo `valoracion: 2.5`. Deja el campo vacío para omitir la valoración. La compilación comprueba que las estrellas sean enteras o medias y genera una descripción para lectores de pantalla. Si reutilizas fichas antiguas con notas sobre diez, divide la nota entre dos y elige una media estrella válida antes de publicar.
 
 En la reseña, `fecha` es el día de publicación. Para dar una primera impresión antes de terminar, usa `en_curso: true` y deja la nota del libro en blanco si prefieres decidirla más adelante.
 
@@ -122,5 +122,6 @@ Las notas temáticas y los ejemplos son síntesis y propuestas originales. Las a
 - [Robert Greene y 50 Cent · Espasa](https://www.todostuslibros.com/libros/la-ley-numero-50_978-84-670-3299-4)
 - [Joe Navarro y Marvin Karlins · Sirio](https://www.todostuslibros.com/libros/el-cuerpo-habla_978-84-7808-718-1)
 - [Marian Rojas Estapé · Espasa](https://www.planetadelibros.com/libro-como-hacer-que-te-pasen-cosas-buenas/273631)
+- [Brian Tracy con Christina Stein · Penguin Bolsillo](https://www.penguinrandomhouse.com/books/616767/si-lo-crees-lo-creas-elimina-tus-dudas-cambia-tus-creencias-y-suelta-el-pasado-para-alcanzar-todo-tu-potencial-believe-it-to-achieve-it-by-brian-tracy/) · [Índice de la muestra de Aguilar](https://www.kobo.com/es/es/ebook/si-lo-crees-lo-creas)
 
 Las fuentes DM Sans y Newsreader y los iconos Lucide se distribuyen con sus licencias en `static/LICENSE-*`. La ilustración de inicio se generó para este proyecto.

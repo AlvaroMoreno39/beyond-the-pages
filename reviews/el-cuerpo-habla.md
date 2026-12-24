@@ -13,4 +13,4 @@ Pienso, por ejemplo, en alguien que sigue hablando contigo mientras recoge sus c
 
 Me quedo con la idea de fijarme en [qué cambia y cuándo](../../libros/el-cuerpo-habla/#idea-3). Para entender un gesto importa conocer cómo suele moverse esa persona y qué acaba de pasar. Apartar la mirada, por sí solo, no demuestra que alguien esté mintiendo.
 
-Le doy un notable alto. Me ha gustado especialmente que algo tan cotidiano como sentarte a hablar con alguien pueda resultar tan curioso cuando empiezas a fijarte en esos detalles.
+Me ha gustado especialmente que algo tan cotidiano como sentarte a hablar con alguien pueda resultar tan curioso cuando empiezas a fijarte en esos detalles.

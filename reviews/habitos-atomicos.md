@@ -13,4 +13,4 @@ Es mi manera de aplicar la [regla de los dos minutos](../../libros/habitos-atomi
 
 El libro explica cómo influyen el entorno y las recompensas en lo que hacemos a diario. Tiene ideas útiles y algunas van más allá de lo básico. Aun así, de todas las reglas que presenta, pocas me han resultado tan aprovechables como esa primera página.
 
-Por eso me quedo en un suficiente. Si alguien me preguntara por dónde empezar a leerlo, le diría que vaya a ese capítulo y lo pruebe con algo que lleve tiempo aplazando.
+Si alguien me preguntara por dónde empezar a leerlo, le diría que vaya a ese capítulo y lo pruebe con algo que lleve tiempo aplazando.

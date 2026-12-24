@@ -13,4 +13,4 @@ Un buen ejemplo es lo que cuenta sobre la pérdida del apoyo de su discográfica
 
 Lo interesante para mí es llevar esa pregunta a una situación más cercana. Si un proyecto depende de que una persona me dé el visto bueno, ¿qué parte podría probar por mi cuenta mientras espero? Esa forma de [buscar otra salida cuando se cierra una vía](../../libros/la-ley-numero-50/#idea-13) me parece de lo más aprovechable del libro.
 
-Le doy un notable. Se lo recomendaría especialmente a quien disfrute conociendo la vida de alguien y sacando sus propias conclusiones sobre las decisiones que tomó.
+Se lo recomendaría especialmente a quien disfrute conociendo la vida de alguien y sacando sus propias conclusiones sobre las decisiones que tomó.

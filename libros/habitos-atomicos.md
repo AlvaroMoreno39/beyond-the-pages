@@ -1,8 +1,7 @@
 ---
 orden: 2
 estado: Terminado
-valoracion: 5
-calificacion: Suficiente
+valoracion: 2.5
 titulo: Hábitos atómicos
 autor: James Clear
 editorial: Diana

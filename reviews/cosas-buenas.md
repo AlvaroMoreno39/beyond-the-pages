@@ -11,4 +11,4 @@ Marian Rojas Estapé alterna historias de consulta con explicaciones sobre el es
 
 Una idea que explica bien lo que me interesa del libro es [cómo interpretamos lo que nos ocurre](../../libros/cosas-buenas/#idea-1). Imagina que mandas un mensaje y pasan horas sin respuesta. Si ya estabas preocupado por esa relación, es fácil empezar a pensar que has hecho algo mal. Lo único que sabes en ese momento es que todavía no te han contestado.
 
-Esa parte de la psicología humana me parece muy interesante. Me quedo con un bien alto porque, aunque la lectura me exigió más de lo que esperaba, me dio otra manera de pensar en esas situaciones. Para alguien que se acerque por primera vez al tema, creo que merece la pena leerlo con calma.
+Esa parte de la psicología humana me parece muy interesante. Aunque la lectura me exigió más de lo que esperaba, me dio otra manera de pensar en esas situaciones. Para alguien que se acerque por primera vez al tema, creo que merece la pena leerlo con calma.

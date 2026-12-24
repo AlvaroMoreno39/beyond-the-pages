@@ -88,6 +88,12 @@ small svg{margin-right:5px}
 .home{margin-top:42px}
 .home>.row{margin-bottom:20px}
 .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 26px}
+@media(min-width:1051px){
+ .shelf:has(>.volume:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px}
+}
+@media(min-width:901px) and (max-width:1050px){
+ .shelf:has(>.volume:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .volume{display:flex;flex-direction:column;min-width:0;border-radius:10px}
 .volume .more{margin-top:auto}
 .list .volume{flex-direction:row}
@@ -105,13 +111,12 @@ small svg{margin-right:5px}
 .caption h3{color:var(--ink)}
 .caption small{margin-top:9px;font-size:13px}
 .state{display:inline-flex;align-items:center;background:var(--tint);color:var(--green);padding:4px 10px;font-size:13px;border-radius:30px;gap:7px;font-weight:600}
-.book-meta,.rating{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+.book-meta{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
 .book-meta{margin-top:10px}
-.rating,.favorite{font-size:14px;color:var(--green);font-weight:600;line-height:1.4}
-.rating{gap:4px 8px}
-.stars{display:inline-flex;gap:1px;color:var(--focus)}
+.stars{display:flex;width:fit-content;gap:1px;color:var(--focus)}
 .stars svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
 .stars .filled{fill:currentColor}
+.stars .half{clip-path:inset(0 50% 0 0)}
 .review{display:grid;grid-template-columns:clamp(115px,15%,155px) minmax(0,1fr);column-gap:34px;align-items:start;max-width:920px;border-bottom:1px solid var(--line);padding:30px 0;line-height:1.65}
 .review .cover{grid-row:1/4;max-height:215px;justify-self:center;align-self:start}
 .review h2,.home .review h2{margin:9px 0 2px;font-size:clamp(26px,3vw,34px)}
@@ -310,7 +315,6 @@ details[open] summary:after{content:'−'}
  .review p,.review .more{grid-column:1/-1}
  .review-page .lead{margin-bottom:18px}
  .book-meta{gap:6px}
- .rating,.favorite{font-size:13px}
  .stars svg{width:16px;height:16px}
  #study #timer{font-size:14px}
  #study #clock:empty{display:none}

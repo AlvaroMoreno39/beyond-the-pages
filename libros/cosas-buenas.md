@@ -1,8 +1,7 @@
 ---
 orden: 5
 estado: Terminado
-valoracion: 6.5
-calificacion: Bien alto
+valoracion: 3
 titulo: Cómo hacer que te pasen cosas buenas
 autor: Marian Rojas Estapé
 editorial: Espasa

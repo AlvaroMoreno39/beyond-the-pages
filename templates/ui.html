@@ -3,22 +3,20 @@
 {% endmacro %}
 {% macro rating(v) %}
 {% if v.valoracion is defined and v.valoracion is not none %}
-{% set stars=v.valoracion/2 %}{% set score=('%g'|format(stars))|replace('.',',') %}
+{% set stars=v.valoracion %}{% set score=('%g'|format(stars))|replace('.',',') %}
 {% set star='M12 2 15 8.6 22 9.5 16.8 14.5 18.1 22 12 18.3 5.9 22 7.2 14.5 2 9.5 9 8.6Z' %}
-<span class="rating" title="{{score}} de 5 estrellas">
-  <span class="stars" role="img" aria-label="{{score}} de 5 estrellas">
+<span class="stars" role="img" aria-label="{{score}} de 5 estrellas">
     {% for n in range(5) %}
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="{{star}}"/>
-      {% if stars>n %}<path class="filled" style="clip-path:inset(0 {{[0,100-(stars-n)*100]|max}}% 0 0)" d="{{star}}"/>{% endif %}
+      {% if stars>n %}<path class="filled{% if stars<n+1 %} half{% endif %}" d="{{star}}"/>{% endif %}
     </svg>
     {% endfor %}
-  </span>{{v.calificacion or score~'/5'}}
 </span>
 {% endif %}
 {% endmacro %}
 {% macro meta(v) %}
-<div class="book-meta">{% if v.estado %}<span class="state">{{v.estado}}</span>{% endif %}{% if v.favorito %}<span class="favorite">♥ Favorito</span>{% endif %}{{rating(v)}}</div>
+<div class="book-meta">{% if v.estado %}<span class="state">{{v.estado}}</span>{% endif %}{{rating(v)}}</div>
 {% endmacro %}
 {% macro book(v,home=false) %}
 <a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span class="author">{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small>{{meta(v)}}{% endif %}</div></a>
@@ -32,7 +30,7 @@
 {% set v=books[r.id] %}
 <a class="review" href="{{root}}reviews/{{r.id}}/">
 {{cover(v)}}<div>{{byline(r)}}<h2>{{v.titulo}}</h2><span class="author">{{v.autor}}</span>
-{% if v.favorito %}<span class="favorite">♥ Favorito</span>{% endif %}{{rating(v)}}</div>
+{{rating(v)}}</div>
 <p>{{r.intro}}</p><span class="more">Leer reseña {{icon('arrow-right')}}</span></a>
 {% endmacro %}
 {% macro example(t) %}{% if t %}<p class="example"><b>Ejemplo</b> {{t}}</p>{% endif %}{% endmacro %}

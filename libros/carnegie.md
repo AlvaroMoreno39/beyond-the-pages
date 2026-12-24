@@ -13,7 +13,7 @@ idioma: null
 inicio: null
 fin: null
 progreso: null
-valoracion: null
+valoracion: 5
 favorito: true
 ideas:
 - titulo: Antes de criticar, intenta comprender

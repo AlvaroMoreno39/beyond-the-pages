@@ -35,9 +35,12 @@ for p in sorted(Path('libros').glob('*.md')):
     assert b['titulo'] and b['autor'] and b.get('estado') in [None,*states] and b['categorias'], p
     for field in ('ideas','frases','acciones','capitulos'):
         b[field] = b.get(field) or []
-    for field,lo,hi in [('valoracion',0,10),('progreso',0,100)]:
-        if b.get(field) is not None:
-            assert lo <= b[field] <= hi, p
+    stars = b.get('valoracion')
+    if stars is not None:
+        assert type(stars) in (float, int) and 0 <= stars <= 5 and stars*2 == int(stars*2), (
+            f'{p}: usa de 0 a 5 estrellas en pasos de 0.5')
+    if b.get('progreso') is not None:
+        assert 0 <= b['progreso'] <= 100, p
     for field in ['inicio','fin']:
         if b.get(field):
             b[field] = date.fromisoformat(str(b[field])).isoformat()
@@ -80,7 +83,7 @@ for p in Path('reviews').glob('*.md'):
         r['fecha']=date.fromisoformat(str(r['fecha'])).isoformat()
         books[r['id']]['review']=r
         reviews.append(r)
-reviews.sort(key=lambda r:(r['fecha'], -(books[r['id']].get('orden') or 999)),reverse=True)
+reviews.sort(key=lambda r:(r['fecha'], books[r['id']].get('orden') or 0),reverse=True)
 active=[b for b in books.values() if b.get('estado') in ('Leyendo','Releyendo')]
 done=sorted([b for b in books.values() if b.get('estado')=='Terminado'],key=lambda b:b.get('fin') or '',reverse=True)
 index = {k:{x:y for x,y in b.items() if x not in ('html','review')} for k,b in books.items()}
