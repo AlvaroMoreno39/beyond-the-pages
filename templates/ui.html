@@ -21,9 +21,22 @@
 {% macro book(v,home=false) %}
 <a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span class="author">{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small>{{meta(v)}}{% endif %}</div></a>
 {% endmacro %}
-{% macro select(id,name,options) %}<select id="{{id}}" {% if id=='chapter' %}hidden disabled {% endif %}aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
+{% macro select(id,name,options) %}<select id="{{id}}" aria-label="{{'Libro' if id=='book' else name}}"><option value="">{{name}}</option>{% for o in options %}<option>{{o}}</option>{% endfor %}</select>{% endmacro %}
 {% macro filters() %}
-{{select('book','Todos los libros',[])}}{{select('category','Categoría',[])}}{{select('chapter','Capítulo',[])}}
+{{select('book','Todos los libros',[])}}{{select('category','Categoría',[])}}<button type="button" id="chapter" class="picker" aria-haspopup="dialog" aria-controls="chapterDialog" hidden disabled><span>Capítulos</span></button>
+{% endmacro %}
+{% macro chapter_dialog() %}
+<dialog id="chapterDialog" aria-labelledby="chapterTitle" aria-describedby="chapterBook">
+  <div class="chapter-head">
+    <div><h2 id="chapterTitle">Elegir capítulos</h2><small id="chapterBook"></small></div>
+    <button id="cancelChapters" aria-label="Cerrar sin aplicar" autofocus>{{icon('x')}}</button>
+  </div>
+  <div id="chapterOptions"></div>
+  <div class="chapter-footer">
+    <button id="clearChapters">Quitar selección</button>
+    <button class="btn primary" id="applyChapters">Ver todos</button>
+  </div>
+</dialog>
 {% endmacro %}
 {% macro byline(r) %}<small>{{'En lectura' if r.en_curso else 'Reseña'}} · <time datetime="{{r.fecha}}">{{r.fecha[8:]}}/{{r.fecha[5:7]}}/{{r.fecha[:4]}}</time></small>{% endmacro %}
 {% macro review(r) %}

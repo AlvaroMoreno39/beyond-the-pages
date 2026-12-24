@@ -86,7 +86,7 @@ La nota se guarda una sola vez en la ficha del libro. Escribe el número de estr
 
 En la reseña, `fecha` es el día de publicación. Para dar una primera impresión antes de terminar, usa `en_curso: true` y deja la nota del libro en blanco si prefieres decidirla más adelante.
 
-En Enseñanzas y Repaso puedes elegir directamente un libro o acotar la lista por categoría. Al elegir un libro se oculta la categoría y se muestran sus capítulos. El selector respeta las partes y los números de la edición. Cada capítulo reúne todas sus entradas. Al cambiar de pestaña se conserva la selección. Al cambiar de libro se limpia el capítulo. La primera opción del selector de libros permite volver a la categoría anterior. «Limpiar filtros» vuelve a mostrar la colección completa.
+En Enseñanzas y Repaso puedes elegir directamente un libro o acotar la lista por categoría. Al elegir un libro se oculta la categoría y se muestran sus capítulos. En «Capítulos», marca uno o varios y pulsa «Aplicar». Se muestran las entradas de cualquiera de los capítulos elegidos, agrupados en el selector por las partes de la edición. La selección se mantiene al cambiar de pestaña y se borra al cambiar de libro. Para ver de nuevo todos los capítulos del libro, pulsa «Quitar selección» y luego «Ver todos». Cerrar el selector o pulsar Escape descarta los cambios pendientes. La primera opción del selector de libros permite volver a la categoría anterior. «Limpiar filtros» vuelve a mostrar la colección completa.
 
 Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente de Enseñanzas. La búsqueda global no distingue tildes o mayúsculas. Las tarjetas se forman a partir de las ideas y frases. El temporizador de cinco minutos es voluntario y no guarda resultados.
 

@@ -21,6 +21,19 @@ def test(browser,origin):
     def visit(path=''):
         p.goto(origin+path)
         assert not errors,errors
+    def checked_chapters():
+        return p.locator('#chapterOptions input:checked').evaluate_all('a=>a.map(el=>el.value)')
+    def choose_chapters(*keys):
+        p.click('#chapter')
+        if p.is_enabled('#clearChapters'):
+            p.click('#clearChapters')
+        for key in keys:
+            p.check(f'#chapterOptions input[value="{key}"]')
+        p.click('#applyChapters')
+        assert sorted(checked_chapters())==sorted(keys)
+    def assert_reset():
+        assert p.is_hidden('#reset') and not p.locator('dialog[open]').count()
+        assert p.locator('#count:focus').count()==1
     visit()
     p.evaluate("localStorage.setItem('btp.journal.v1','prueba')")
     p.click('#shuffle')
@@ -58,7 +71,8 @@ def test(browser,origin):
     for key,v in [('category','Bienestar emocional'),('state','Leyendo')]:
         p.select_option('#'+key,v)
         assert p.locator('#shelf a:visible').count()==1,key
-        p.click('#reset')
+        p.tap('#reset')
+        assert_reset()
     p.fill('#term','habitos')
     p.click('#list')
     p.click('#shelf a:visible')
@@ -91,17 +105,17 @@ def test(browser,origin):
     assert p.locator('#book option').count()==1+sum('Comunicación' in b['categorias'] for b in catalog.values())
     assert p.is_disabled('#chapter')
     p.select_option('#book','carnegie')
-    p.select_option('#chapter',label='Capítulo 4 · Escucha activa')
+    choose_chapters('carnegie|Parte II · Capítulo 4')
     assert p.input_value('#book')=='carnegie'
     assert p.is_hidden('#category')
-    assert p.locator('#chapter option:checked').evaluate("el=>el.parentElement.label")=='Parte II'
+    assert p.inner_text('#chapter small')=='Parte II'
     assert p.is_visible('#carnegie-idea-7')
     assert p.locator('article:visible').count()==1
     p.click('[data-tab=frases]')
     p.click('#carnegie-frase-1 .source')
     p.wait_for_url('**/#frase-1')
     p.go_back()
-    assert p.input_value('#chapter')=='carnegie|Parte II · Capítulo 4'
+    assert checked_chapters()==['carnegie|Parte II · Capítulo 4']
     assert p.is_hidden('#category') and p.input_value('#category')=='Comunicación'
     p.click('[data-tab=acciones]')
     assert p.is_visible('#carnegie-accion-escuchar')
@@ -115,17 +129,17 @@ def test(browser,origin):
         expected={key:' · '.join(filter(None,[key.split(' · ')[-1],title])) for key,title in labels.items()}
         for route in ['ensenanzas/','repaso/']:
             visit(route+'?id='+slug)
-            options=p.locator('#chapter option')
+            options=p.locator('#chapterOptions label')
             keys=[key for key in labels if route=='repaso/' or any(i.get('capitulo')==key for i in book['ideas'])]
-            assert options.all_text_contents()[1:]==[expected[k] for k in keys],slug
-            assert options.evaluate_all('a=>a.slice(1).map(o=>o.value)')==[slug+'|'+key for key in keys]
+            assert options.all_text_contents()==[expected[k] for k in keys],slug
+            assert p.locator('#chapterOptions input').evaluate_all('a=>a.map(o=>o.value)')==[slug+'|'+key for key in keys]
             groups=list(dict.fromkeys(k.split(' · ')[0] for k in keys if ' · ' in k))
-            assert p.locator('#chapter optgroup').evaluate_all('a=>a.map(g=>g.label)')==groups
+            assert p.locator('#chapterOptions legend').all_text_contents()==groups
             assert p.is_hidden('#category') and not p.locator('#branch').count()
     def filter_positions():
-        return p.locator('.filters select:visible').evaluate_all('''fields=>fields.map(field=>{
+        return p.locator('.filters .picker:visible').evaluate_all('''fields=>fields.map(field=>{
             const {x,y,width}=field.getBoundingClientRect()
-            return [field.id==='chapter'?'category':field.id,x,y+scrollY,width]
+            return [field.id==='chapter'?'category':field.querySelector('select').id,x,y+scrollY,width]
         })''')
     for route in ['ensenanzas/','repaso/']:
         visit(route)
@@ -137,26 +151,26 @@ def test(browser,origin):
         assert p.input_value('#book')=='' and p.is_hidden('#chapter')
         p.select_option('#book','habitos-atomicos')
         assert filter_positions()==positions
-        p.select_option('#chapter',label='Capítulo 2 · Identidad')
+        choose_chapters('habitos-atomicos|Capítulo 2')
         p.select_option('#book','')
         assert filter_positions()==positions
-        assert p.is_hidden('#chapter') and not p.input_value('#chapter')
+        assert p.is_hidden('#chapter') and not checked_chapters()
         p.select_option('#book','habitos-atomicos')
-        p.select_option('#chapter',label='Capítulo 2 · Identidad')
+        choose_chapters('habitos-atomicos|Capítulo 2')
         assert p.is_hidden('#category') and p.is_visible('#chapter')
         p.select_option('#book','')
         assert p.is_visible('#category') and p.input_value('#category')=='Productividad y hábitos'
         assert p.is_hidden('#chapter')
         p.select_option('#category','Comunicación')
         p.select_option('#book','carnegie')
-        p.select_option('#chapter',label='Capítulo 4 · Escucha activa')
+        choose_chapters('carnegie|Parte II · Capítulo 4')
         assert filter_positions()==positions
         p.select_option('#book','el-cuerpo-habla')
-        assert not p.input_value('#chapter') and p.is_hidden('#category')
+        assert not checked_chapters() and p.is_hidden('#category')
         p.click('#reset')
         assert p.is_visible('#category') and not p.input_value('#category')
         assert not p.input_value('#book') and p.is_hidden('#chapter')
-        assert p.locator('#book:focus').count()==1
+        assert_reset()
         desktop=p.viewport_size
         p.set_viewport_size(dict(width=375,height=812))
         mobile=filter_positions()
@@ -166,25 +180,60 @@ def test(browser,origin):
         assert filter_positions()==mobile
         p.set_viewport_size(desktop)
     visit('ensenanzas/?id=habitos-atomicos')
-    p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
+    choose_chapters('habitos-atomicos|Capítulo 13')
     assert p.locator('article:visible').count()==2
     for n in (5,17):
         assert p.is_visible('#habitos-atomicos-idea-'+str(n))
     visit('ensenanzas/?id=carnegie')
     for part,num in [('I',1),('II',4),('III',10),('IV',22),('VI',33)]:
         key='carnegie|Parte '+part+' · Capítulo 1'
-        p.select_option('#chapter',key)
+        choose_chapters(key)
         assert p.locator('article:visible').count()==1
         assert p.is_visible('#carnegie-idea-'+str(num))
-    p.select_option('#chapter','carnegie|Parte III · Capítulo 12')
+    choose_chapters('carnegie|Parte III · Capítulo 12')
     p.click('[data-tab=frases]')
-    assert p.input_value('#chapter')=='carnegie|Parte III · Capítulo 12'
+    assert checked_chapters()==['carnegie|Parte III · Capítulo 12']
     assert p.locator('article:visible').count()==0
     p.click('[data-tab=ideas]')
     assert p.is_visible('#carnegie-idea-21')
     p.select_option('#book','habitos-atomicos')
-    assert not p.input_value('#chapter')
+    assert not checked_chapters()
     assert p.locator('article:visible').first.get_attribute('id')=='habitos-atomicos-idea-2'
+    # Two distinct chapters with the same number. Cancel leaves the applied set intact.
+    pair=['carnegie|Parte I · Capítulo 1','carnegie|Parte II · Capítulo 1']
+    visit('ensenanzas/?id=carnegie')
+    choose_chapters(*pair)
+    assert p.inner_text('#chapter')=='2 capítulos'
+    assert p.locator('article:visible').evaluate_all('a=>a.map(e=>e.id)')==['carnegie-idea-1','carnegie-idea-4']
+    p.click('#chapter')
+    p.click('#clearChapters')
+    p.keyboard.press('Escape')
+    assert p.is_hidden('#chapterDialog') and p.locator('article:visible').count()==2
+    p.click('#chapter')
+    assert checked_chapters()==pair
+    p.click('#cancelChapters')
+    p.click('#carnegie-idea-4 a.source')
+    p.wait_for_url('**/#idea-4')
+    p.go_back()
+    assert checked_chapters()==pair and p.locator('article:visible').count()==2
+    p.click('[data-tab=frases]')
+    assert checked_chapters()==pair and p.is_visible('#carnegie-frase-5')
+    p.click('[data-tab=ideas]')
+    choose_chapters()
+    assert p.locator('article:visible').count()==len(catalog['carnegie']['ideas'])
+    for route in ['ensenanzas/','repaso/']:
+        visit(route+'?id=habitos-atomicos')
+        if route=='repaso/':
+            p.select_option('#kind','Enseñanzas')
+        choose_chapters('habitos-atomicos|Capítulo 2','habitos-atomicos|Capítulo 13')
+        assert p.inner_text('#count').split()[0]=='3'
+        p.select_option('#book','carnegie')
+        assert not checked_chapters()
+        assert 'Introducción' not in p.locator('#chapterOptions label').all_text_contents()
+        choose_chapters(*pair)
+        p.tap('#reset')
+        assert_reset()
+        assert not checked_chapters() and p.is_hidden('#chapter') and not p.input_value('#book')
     print('Filtros OK')
     visit('reviews/')
     for card in p.locator('a.review').all():
@@ -272,7 +321,7 @@ def test(browser,origin):
     assert p.is_visible('#reveal')
     p.click('#reset')
     p.select_option('#book','habitos-atomicos')
-    p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
+    choose_chapters('habitos-atomicos|Capítulo 13')
     p.select_option('#kind','Frases')
     assert 'Capítulo 13' in p.inner_text('#flash')
     assert 'habitos-atomicos/#frase-' in p.locator('#flash a').get_attribute('href')
@@ -286,7 +335,7 @@ def test(browser,origin):
             for theme in ['light','dark']:
                 p.evaluate('(t)=>document.documentElement.dataset.theme=t',theme)
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(page,w)
-            assert not p.locator('textarea,input:not([type=search]),[data-save]').count()
+            assert not p.locator('textarea,input:not([type=search]):not(#chapterOptions input[type=checkbox]),[data-save]').count()
         print(w,'OK',flush=True)
     visit()
     p.tap('#menu')

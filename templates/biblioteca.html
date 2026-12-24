@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
 <div class="filters" id="library"><input type="search" id="term" autocomplete="off" placeholder="Buscar título o autor…" aria-label="Buscar título o autor">{{ui.select('category','Categoría',categories)}}{{ui.select('state','Estado',books.values()|selectattr('estado')|map(attribute='estado')|unique)}}
 <select id="sort" aria-label="Ordenar por"><option>Orden original</option><option>Título</option><option>Autor</option><option>Fecha</option><option>Valoración</option></select></div>
-<div class="row tools"><span id="count" aria-live="polite"></span><button id="reset" hidden>Limpiar filtros</button><button id="grid" title="Cuadrícula" aria-label="Cuadrícula">{{icon('grid-2x2')}}</button><button id="list" aria-label="Lista" title="Lista">{{icon('list')}}</button></div>
+<div class="row tools"><span id="count" tabindex="-1" aria-live="polite"></span><button id="reset" hidden>Limpiar filtros</button><button id="grid" title="Cuadrícula" aria-label="Cuadrícula">{{icon('grid-2x2')}}</button><button id="list" aria-label="Lista" title="Lista">{{icon('list')}}</button></div>
 <div class="shelf" id="shelf">{% for v in books.values() %}{{ui.book(v)}}{% endfor %}</div>
 {% endblock %}

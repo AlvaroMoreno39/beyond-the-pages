@@ -126,7 +126,7 @@ function bind(name,fn){
   $('reset').onclick=()=>{
     fields.forEach(el=>el.value='')
     change()
-    $('term').focus({preventScroll:true})
+    $('count').focus({preventScroll:true})
   }
   addEventListener('pageshow',()=>{restore(controls);run()})
   run()
@@ -147,7 +147,7 @@ function syncLabels(){
     const label=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
     const display=field.previousElementSibling
     display.textContent=label
-    const context=field.id==='chapter'?field.selectedOptions[0]?.closest('optgroup')?.label:field.getAttribute('aria-label')
+    const context=field.getAttribute('aria-label')
     if(context&&field.selectedIndex>0&&field.closest('#filters,#study')){
       const caption=document.createElement('small')
       caption.textContent=context
@@ -190,32 +190,76 @@ function choices(field,options,preferred){
 function chapterKey({b,item}){
   return item.capitulo?b.id+'|'+item.capitulo:''
 }
-function chapterChoices(book,entries,selected){
-  const field=$('chapter'), options=[]
-  if(book){
-    const available=new Set(entries.filter(x=>x.b===book).map(chapterKey))
-    let group
-    for(const ch of book.indice){
-      const key=book.id+'|'+ch.clave
-      if(!available.has(key)&&key!==selected)continue
-      const option=new Option(ch.etiqueta,key)
-      if(!ch.parte){
-        group=null
-        options.push(option)
-      }else{
-        if(group?.label!==ch.parte){
-          group=document.createElement('optgroup')
-          group.label=ch.parte
-          options.push(group)
-        }
-        group.append(option)
-      }
-    }
+// Keep draft checkboxes separate from the applied filter until confirmation.
+function chapterPicker(apply){
+  const button=$('chapter'),dialog=$('chapterDialog'),list=$('chapterOptions')
+  let selected=[]
+  const checked=()=>all('#chapterOptions input:checked').map(el=>el.value)
+  function summary(){
+    const n=checked().length
+    $('clearChapters').disabled=!n
+    $('applyChapters').textContent=n?'Aplicar ('+n+')':'Ver todos'
   }
-  field.hidden=!options.length
-  return choices(field,options,selected)
+  button.onclick=()=>{
+    for(const input of list.querySelectorAll('input'))input.checked=selected.includes(input.value)
+    summary()
+    dialog.showModal()
+    list.scrollTop=0
+    list.querySelector(':checked')?.scrollIntoView({block:'nearest'})
+  }
+  list.onchange=summary
+  $('clearChapters').onclick=()=>{
+    for(const input of list.querySelectorAll(':checked'))input.checked=false
+    summary()
+    $('applyChapters').focus({preventScroll:true})
+  }
+  $('applyChapters').onclick=()=>{
+    const draft=checked()
+    dialog.close()
+    apply(draft)
+  }
+  $('cancelChapters').onclick=()=>dialog.close()
+  dialog.onclick=e=>{
+    if(e.target!==dialog)return
+    const r=dialog.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+  }
+  function update(book,entries,requested,kind){
+    // Accept a single chapter from an older history entry as well as a list.
+    const wanted=new Set([requested].flat())
+    const inBook=entries.filter(x=>x.b===book)
+    const byType=kind?inBook.filter(x=>x.type===kind):[]
+    const available=new Set((byType.length?byType:inBook).map(chapterKey))
+    const groups=[],titles=[]
+    selected=[]
+    for(const ch of book?.indice||[]){
+      const key=book.id+'|'+ch.clave
+      const active=wanted.has(key)
+      // Preserve checked chapters across tabs, even if a tab has no matches.
+      if(!active&&!available.has(key))continue
+      if(active){
+        selected.push(key)
+        titles.push(ch)
+      }
+      if(groups.at(-1)?.part!==ch.parte)groups.push({part:ch.parte,rows:[]})
+      const note=available.has(key)?'':'<small>Sin coincidencias en esta vista</small>'
+      groups.at(-1).rows.push(
+        '<label><input type="checkbox" value="'+esc(key)+'"'+(active?' checked':'')+'><span>'+esc(ch.etiqueta)+note+'</span></label>')
+    }
+    $('chapterBook').textContent=book?.titulo||''
+    list.innerHTML=groups.map(({part,rows})=>part?
+      '<fieldset><legend>'+esc(part)+'</legend>'+rows.join('')+'</fieldset>':rows.join('')).join('')
+    button.hidden=button.disabled=!groups.length
+    button.classList.toggle('chosen',!!selected.length)
+    const single=titles.length===1?titles[0]:null
+    const label=single?single.etiqueta:selected.length?selected.length+' capítulos':'Capítulos'
+    const caption=single?.parte?'<small>'+esc(single.parte)+'</small>':''
+    button.firstElementChild.innerHTML=caption+esc(label)
+    return selected
+  }
+  return {update,get selected(){return selected}}
 }
-function selectEntries(entries,values){
+function selectEntries(entries,values,chapters){
   const available=library.filter(b=>entries.some(x=>x.b===b))
   const cats=[...new Set(available.flatMap(b=>b.categorias))].sort(order.compare)
   const category=choices($('category'),cats.map(t=>new Option(t,t)),values.category)
@@ -225,8 +269,8 @@ function selectEntries(entries,values){
   $('category').hidden=Boolean(book)
   $('book').options[0].textContent=book&&category?'Volver a '+category:'Todos los libros'
   const scoped=book?[books[book]]:titles
-  const chapter=chapterChoices(books[book],entries,values.chapter)
-  let result=entries.filter(x=>scoped.includes(x.b)&&(!chapter||chapterKey(x)===chapter))
+  const selected=new Set(chapters.update(books[book],entries,values.chapter,values.kind))
+  let result=entries.filter(x=>scoped.includes(x.b)&&(!selected.size||selected.has(chapterKey(x))))
   if($('tag')){
     const tags=[...new Set(result.flatMap(x=>x.tags))].sort(order.compare)
     const tag=choices($('tag'),tags.map(t=>new Option(t,t)),values.tag)
@@ -241,29 +285,30 @@ function selectEntries(entries,values){
 }
 function readingFilters(source,render){
   const fields=$('term')?[...selects,$('term')]:selects
-  const values=()=>Object.fromEntries(fields.map(f=>[f.id,f.value]))
+  const chapters=chapterPicker(chapter=>refresh({...values(),chapter},true))
+  const values=()=>({...Object.fromEntries(fields.map(f=>[f.id,f.value])),chapter:chapters.selected})
   function refresh(initial,sourceChanged=false){
     if($('term'))$('term').value=initial.term||''
-    const results=selectEntries(source(),initial)
+    const results=selectEntries(source(),initial,chapters)
     $('reset').hidden=!fields.some(f=>f.value)
-    if(sourceChanged)rememberFields(fields)
-    render(results,!sourceChanged)
+    if(sourceChanged)remember(values())
+    render(results,!sourceChanged,chapters.selected.length)
   }
   refresh({book:params.get('id'),category:params.get('categoria'),tag:params.get('tema'),...saved})
   for(const field of selects)field.onchange=()=>{
     const state=values()
-    if(field.id==='book')state.chapter=''
-    if(['category','book','chapter'].includes(field.id))state.tag=''
+    if(field.id==='book')state.chapter=[]
+    if(['category','book'].includes(field.id))state.tag=''
     refresh(state,true)
   }
   if($('term'))$('term').oninput=()=>{
     $('reset').hidden=!fields.some(f=>f.value)
-    rememberFields(fields)
-    render(null,false)
+    remember(values())
+    render(null,false,chapters.selected.length)
   }
   $('reset').onclick=()=>{
     refresh({},true)
-    $('book').focus({preventScroll:true})
+    $('count').focus({preventScroll:true})
   }
   addEventListener('pageshow',e=>{if(e.persisted)refresh(saved)})
   return ()=>refresh({...values(),tag:''},true)
@@ -285,7 +330,7 @@ if($('filters')){
   }
   const route=location.pathname.split('/').filter(Boolean).pop()
   select(tabs.find(btn=>btn.dataset.tab===params.get('tipo'))?.dataset.tab||({frases:'frases',practica:'acciones'})[route]||'ideas')
-  const run=readingFilters(()=>entries.filter(x=>x.kind===tab),result=>{
+  const run=readingFilters(()=>entries.filter(x=>x.kind===tab),(result,resume,chapterCount)=>{
     if(result)filtered=new Set(result)
     const q=norm($('term').value)
     let n=0
@@ -294,9 +339,9 @@ if($('filters')){
       if(!entry.el.hidden)n++
     }
     count(n)
-    if(!filtered.size&&$('chapter').value){
+    if(!filtered.size&&chapterCount){
       const label={ideas:'enseñanzas',frases:'frases',acciones:'aplicaciones prácticas'}[tab]
-      $('count').textContent='Este capítulo no tiene '+label+'.'
+      $('count').textContent=(chapterCount===1?'Este capítulo no tiene ':'Estos capítulos no tienen ')+label+'.'
     }
   })
   for(const btn of tabs)btn.onclick=()=>{
