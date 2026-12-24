@@ -73,8 +73,9 @@ def test(browser,origin):
     assert p.locator('article:visible').count()==total('ideas')
     p.select_option('#tag','empatía')
     assert p.locator('article:visible').count()>1
-    p.fill('#term','precipitada')
-    assert p.locator('article:visible').count()>0
+    p.fill('#term','culpa')
+    assert p.is_visible('#carnegie-idea-1')
+    assert p.locator('#carnegie-idea-1 .source').get_attribute('href').endswith('libros/carnegie/#idea-1')
     p.click('#reset')
     p.click('[data-tab=frases]')
     assert p.locator('article:visible').count()==total('frases')

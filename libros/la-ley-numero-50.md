@@ -23,301 +23,301 @@ indice_lectura:
   Capítulo 9: Confianza y ambición
   Capítulo 10: Tiempo y prioridades
 ideas:
-- titulo: Separar la evidencia de la anticipación
-  explicacion: Los autores invitan a distinguir el riesgo observado de las consecuencias que la imaginación añade por adelantado.
-  ejemplo: Antes de descartar una candidatura, comprueba los requisitos obligatorios y distingue los deseables. Si cumples los obligatorios y te falta una herramienta opcional, presenta una muestra de cómo aprendiste otra parecida.
+- titulo: Distingue el riesgo real del miedo
+  explicacion: El miedo puede hacer que des por perdido algo que ni siquiera has intentado. Antes de renunciar, comprueba qué sabes y qué estás imaginando.
+  ejemplo: Ves una oferta y piensas que te descartarán por no conocer un programa. Al releerla descubres que es opcional. Cumples los requisitos y puedes presentar tu candidatura.
   etiquetas:
   - miedo
   - mentalidad
   capitulo: Capítulo 1
-- titulo: Practicar la valentía a pequeña escala
-  explicacion: Acercarse de manera gradual a una situación incómoda permite conocer mejor su dificultad real.
-  ejemplo: Ensaya una presentación ante dos colegas antes de hablar ante todo el grupo. Pídeles que interrumpan con una pregunta difícil. Así practicas justo el momento que te preocupa, con margen para repetirlo.
+- titulo: Practica el valor en algo pequeño
+  explicacion: Para averiguar si algo es tan difícil como temes, prueba primero una parte que puedas repetir.
+  ejemplo: Te asusta quedarte en blanco al hablar en público. Ensaya ante dos compañeros y pídeles que te hagan una pregunta difícil. Así practicas justo el momento que te preocupa.
   etiquetas:
   - valentía
   - miedo
   capitulo: Capítulo 9
-- titulo: Conocer el proceso completo
-  explicacion: Entender las partes de un trabajo permite detectar puntos de dependencia y tomar decisiones con criterio propio.
-  ejemplo: Si delegas la edición de un boletín, aprende también cómo se prepara y distribuye. Haz un envío de prueba contigo como único destinatario. Descubrirás qué accesos necesitas si la persona que lo lleva está de vacaciones.
+- titulo: Conoce el trabajo de principio a fin
+  explicacion: Puedes delegar una tarea y seguir entendiendo cómo se hace. Así sabrás en qué pasos dependes de alguien y qué harías si faltara.
+  ejemplo: Otra persona envía vuestro boletín. Prepara uno de prueba y mándatelo solo a ti. Descubrirás qué permisos necesitas antes de que se vaya de vacaciones.
   etiquetas:
   - independencia
   - sistemas
   capitulo: Capítulo 2
-- titulo: Construir alternativas
-  explicacion: Disponer de otra vía de acción reduce la presión de aceptar cualquier condición.
-  ejemplo: Antes de renovar un contrato, compara otros proveedores y calcula el coste de cambiar. Incluye el tiempo para trasladar el trabajo. Una oferta más barata puede salir cara si exige parar dos semanas.
+- titulo: Ten otra opción
+  explicacion: Si solo tienes una salida, es más fácil que aceptes condiciones que te perjudican. Averigua qué alternativas tienes y qué te costaría usarlas.
+  ejemplo: Antes de renovar un contrato, compara dos proveedores. Cuenta también las dos semanas que tendrías que parar para cambiarte al más barato.
   etiquetas:
   - independencia
   - estrategia
   capitulo: Capítulo 2
-- titulo: Escuchar a quienes reciben el resultado
-  explicacion: El contacto directo con el público revela necesidades que se pierden en informes generales.
-  ejemplo: Observa cómo utiliza un cliente el prototipo antes de decidir qué función ampliar. Si pide un buscador pero se pierde al abrir el menú, prueba primero con nombres de sección más claros.
+- titulo: Habla con quien usa tu trabajo
+  explicacion: Cuando ves a alguien usando lo que has creado, descubres problemas que rara vez aparecen en un informe.
+  ejemplo: Un cliente pide un buscador. Al verlo navegar, descubres que no entiende los nombres del menú. Prueba a cambiarlos y pregúntale si ahora encuentra lo que busca.
   etiquetas:
   - escucha
   - estrategia
   capitulo: Capítulo 7
-- titulo: Cambiar de táctica a tiempo
-  explicacion: Sostener el objetivo y revisar la manera de perseguirlo permite adaptarse cuando una vía se agota.
-  ejemplo: Si una clase en directo tiene poca asistencia por el horario, prueba una edición grabada. Pide al grupo que resuelva la misma tarea tras verla. El número de reproducciones por sí solo dice poco sobre lo que se ha entendido.
+- titulo: Cambia de táctica a tiempo
+  explicacion: Si una manera de hacer las cosas deja de funcionar, vuelve a preguntarte qué querías conseguir. Quizá haya otra forma de llegar.
+  ejemplo: Tus alumnos no pueden asistir a la clase en directo por el horario. Grábala y comprueba si después de verla saben resolver el ejercicio.
   etiquetas:
   - adaptabilidad
   - estrategia
   capitulo: Capítulo 4
-- titulo: Tolerar la repetición
-  explicacion: Conocer bien los fundamentos exige permanecer en tareas que pueden resultar monótonas.
-  ejemplo: Un músico practica por separado el pasaje difícil antes de volver a la canción completa. Lo toca despacio y añade un compás a cada lado. Así comprueba si también le sale al entrar y salir del fragmento.
+- titulo: Ten paciencia con la repetición
+  explicacion: Para dominar un oficio hay que seguir practicando lo básico incluso cuando deja de ser entretenido.
+  ejemplo: Un músico repite despacio los dos compases que siempre le fallan. Después toca también el anterior y el siguiente para aprender a entrar y salir del pasaje.
   etiquetas:
   - disciplina
   - mentalidad
   capitulo: Capítulo 8
-- titulo: Elegir una dificultad útil
-  explicacion: Un reto concreto puede mostrar qué capacidad merece la siguiente sesión de práctica.
-  ejemplo: Graba una explicación de un minuto para localizar dónde pierdes claridad. Al escucharla, marca la primera palabra técnica que tu público desconoce y prueba otra vez con un ejemplo en su lugar.
+- titulo: Practica justo lo que te cuesta
+  explicacion: Un intento difícil te ayuda a localizar qué parte de una habilidad necesitas trabajar. Aísla ese punto y vuelve a probar.
+  ejemplo: Graba un minuto de tu explicación. Detecta el primer término que tu público desconoce y vuelve a grabar ese trozo usando un ejemplo.
   etiquetas:
   - valentía
   - aprendizaje
   capitulo: Capítulo 8
-- titulo: Buscar el dato que incomoda
-  explicacion: El deseo de que un proyecto salga bien puede volver invisibles sus puntos débiles. Buscar una objeción sólida ayuda a corregirlos pronto.
-  ejemplo: Pregunta a quien dejó de usar tu servicio qué le hizo abandonarlo. Si se fue al recibir la primera factura, revisa qué precio entendió al contratar y qué parte de la oferta pudo inducirle a error.
+- titulo: Busca el dato que preferirías no oír
+  explicacion: Cuando quieres que una idea salga bien, puedes pasar por alto lo que falla. Escuchar a quien quedó descontento te ayuda a verlo a tiempo.
+  ejemplo: Pregunta a un cliente por qué se dio de baja. Si fue al recibir la primera factura, averigua qué precio había entendido al contratar.
   etiquetas:
   - realismo
   - estrategia
   capitulo: Capítulo 1
-- titulo: Mirar más allá de la urgencia
-  explicacion: La presión del momento estrecha la perspectiva. Examinar las consecuencias a medio plazo permite comparar mejor las opciones.
-  ejemplo: Antes de aceptar un encargo urgente, calcula qué compromisos de la próxima semana pondría en riesgo. Pon los dos plazos sobre la mesa y pregunta a quien los fijó qué entrega puede moverse.
+- titulo: Piensa en lo que pasará después
+  explicacion: La prisa puede hacer que resuelvas el problema de hoy creando otro para la semana que viene. Mira ambos plazos antes de aceptar.
+  ejemplo: Te ofrecen un encargo urgente. Si lo aceptas, ¿qué trabajo ya prometido se retrasará? Aclara qué fecha se puede mover antes de decir que sí.
   etiquetas:
   - decisiones
   - realismo
   capitulo: Capítulo 1
-- titulo: Proteger la capacidad de decidir
-  explicacion: Una colaboración puede aportar recursos y, al mismo tiempo, limitar el control del trabajo. Aclara quién decide sobre las cuestiones esenciales.
-  ejemplo: Antes de compartir un proyecto creativo, acuerda quién aprueba la versión final. Acordad también cuántas revisiones incluye el encargo. Así una opinión de última hora no cambia por sí sola el alcance.
+- titulo: Aclara quién toma las decisiones
+  explicacion: Una colaboración puede darte recursos y quitarte libertad para decidir. Asegúrate de entender qué parte del trabajo seguirá en tus manos.
+  ejemplo: Antes de grabar un vídeo para un cliente, acordad quién aprueba el montaje final y cuántas revisiones incluye el precio.
   etiquetas:
   - independencia
   - negociación
   capitulo: Capítulo 2
-- titulo: Convertir una etapa de dependencia en aprendizaje
-  explicacion: Trabajar bajo la dirección de otra persona ofrece la ocasión de observar cómo organiza recursos y responde ante dificultades.
-  ejemplo: Cuando acompañes a una responsable a una reunión, observa cómo prepara las alternativas y pregunta después por sus criterios. En la reunión siguiente prepara tú las opciones y comparad qué riesgo ha visto cada uno.
+- titulo: Aprende a decidir por tu cuenta
+  explicacion: Mientras trabajas con alguien más experimentado, fíjate en cómo elige entre varias opciones. Esa es una habilidad que podrás llevarte contigo.
+  ejemplo: Después de una reunión, pregunta a tu responsable por qué descartó la opción más barata. En la siguiente, prepara tú las alternativas y comparad qué riesgo vio cada uno.
   etiquetas:
   - aprendizaje
   - autonomía
   capitulo: Capítulo 2
-- titulo: Aprovechar una limitación concreta
-  explicacion: La escasez de recursos obliga a examinar qué parte de la propuesta proporciona realmente valor.
-  ejemplo: Con presupuesto para una sola sesión, prueba el taller con un grupo pequeño y recoge dudas antes de ampliar el programa. Si se atascan en el primer ejercicio, habrás encontrado dónde invertir el poco tiempo de preparación disponible.
+- titulo: Busca otra salida cuando te falten medios
+  explicacion: Una limitación puede obligarte a probar una idea que habrías pasado por alto si todo hubiera ido según el plan.
+  ejemplo: Solo tienes presupuesto para un taller. Prueba el primer ejercicio con un grupo pequeño. Si todos se atascan en el mismo sitio, ya sabes qué mejorar antes de ofrecer el curso completo.
   etiquetas:
   - adaptabilidad
   - creatividad
   capitulo: Capítulo 3
-  caso: Según la síntesis de SoBrief, cuando perdió el apoyo de la discográfica, 50 Cent difundió su música mediante mixtapes que circulaban de mano en mano. La falta de un canal de distribución le llevó a probar otro que lo acercaba a sus oyentes.
-- titulo: Reutilizar lo aprendido en otro entorno
-  explicacion: Una habilidad adquirida bajo unas reglas puede ser útil bajo otras si se comprende qué problema resolvía.
-  ejemplo: La experiencia de organizar conciertos puede ayudar a coordinar proveedores y tiempos en una feria profesional. Recupera la lista de comprobaciones del último concierto y sustituye las pruebas de sonido por las de iluminación de los puestos.
+  caso: Según el resumen de SoBrief, al perder el apoyo de la discográfica, 50 Cent hizo circular su música en recopilaciones llamadas mixtapes. Así pudo llegar directamente a los oyentes.
+- titulo: Llévate lo aprendido a otra situación
+  explicacion: Cuando cambias de trabajo, pregúntate qué problemas ya sabes resolver aunque ahora se presenten de otra manera.
+  ejemplo: Antes organizabas conciertos y ahora preparas una feria. La lista de proveedores y horarios sigue siendo útil. Sustituye la prueba de sonido por la revisión de las luces de cada puesto.
   etiquetas:
   - adaptabilidad
   - aprendizaje
   capitulo: Capítulo 4
-- titulo: Aprender el trabajo menos visible
-  explicacion: Quien conoce los detalles que sostienen un resultado detecta mejor qué falla cuando aumenta la exigencia.
-  ejemplo: Antes de dirigir un evento, participa en el montaje y en la atención a los asistentes. Si ves a los visitantes hacer dos veces la misma cola, podrás proponer un cambio de recorrido con fundamento.
+- titulo: Conoce el trabajo que casi nadie ve
+  explicacion: Conocer los preparativos te ayuda a entender por qué falla el resultado y qué cambio sería útil para quienes hacen el trabajo.
+  ejemplo: Antes de dirigir un evento, participa en el montaje y en la recepción. Si ves que la gente hace dos colas para dar los mismos datos, puedes proponer una sola.
   etiquetas:
   - dominio
   - liderazgo
   capitulo: Capítulo 8
-- titulo: Acortar el camino entre el intento y la corrección
-  explicacion: Recibir señales tempranas del resultado evita invertir demasiado tiempo en una técnica que necesita revisión.
-  ejemplo: Prueba el primer minuto de una charla ante un colega y ajusta el inicio antes de memorizarla entera. Pídele que te diga qué cree que vas a contar. Si su respuesta te sorprende, tu primera frase todavía promete otra cosa.
+- titulo: Pide una opinión cuando aún puedes cambiar algo
+  explicacion: Enseña una primera versión a quien va dirigida. Cuanto antes descubras qué entiende, menos trabajo tendrás que repetir.
+  ejemplo: Prueba el primer minuto de tu charla con un compañero. Pregúntale de qué cree que vas a hablar. Si esperaba otro tema, revisa el comienzo antes de memorizar el resto.
   etiquetas:
   - aprendizaje
   - estrategia
   capitulo: Capítulo 7
-- titulo: Hacer explícita una tensión
-  explicacion: Evitar una conversación incómoda puede dejar que el problema crezca. Identificar el desacuerdo permite decidir si merece una negociación.
-  ejemplo: Si dos equipos creen que el otro hará las pruebas, reúne a ambos para repartir el trabajo antes de la entrega. Dejad por escrito quién prueba cada cambio y a quién se avisa si algo falla.
+- titulo: Habla del desacuerdo a tiempo
+  explicacion: Callarte para evitar una conversación incómoda puede dejar que el problema crezca. Di qué espera cada parte y qué queda por decidir.
+  ejemplo: Dos equipos creen que el otro probará los cambios. Reunidlos antes de la entrega y dejad por escrito quién comprueba cada cosa.
   etiquetas:
   - conflictos
   - valentía
   capitulo: Capítulo 5
-- titulo: Elegir qué merece una confrontación
-  explicacion: Los autores dan importancia a elegir los conflictos y a reconocer cuándo la pasividad permite que un problema crezca. En el trabajo conviene valorar el perjuicio, el poder de cada parte y las vías seguras para plantearlo.
-  ejemplo: Deja pasar una pulla menor y reserva la conversación para aclarar una decisión que afecta al equipo. Si el comentario se repite y empieza a afectar a alguien, aborda también ese patrón. Elegir el momento no obliga a tolerarlo.
+- titulo: Elige cuándo plantarte
+  explicacion: Hay conflictos que puedes dejar pasar y otros que empeoran si callas. Valora el daño, si se repite y cómo puedes plantearlo con seguridad.
+  ejemplo: Puedes dejar pasar una pulla aislada. Si se repite en cada reunión y un compañero ha dejado de participar, habla con él y buscad una vía segura para pedir que pare.
   etiquetas:
   - conflictos
   - estrategia
   capitulo: Capítulo 5
-- titulo: Dar el primer paso como líder
-  explicacion: Asumir una parte del riesgo que se pide a los demás vuelve más creíble una propuesta.
-  ejemplo: Si pides al equipo que exponga errores para aprender, comparte primero una decisión propia que corregirías. Explica qué información pasaste por alto y qué comprobarás en la próxima ocasión. El grupo verá qué nivel de detalle esperas.
+- titulo: Da ejemplo antes de pedir un esfuerzo
+  explicacion: Si pides al equipo que haga algo incómodo, empieza tú. Así los demás ven que también estás dispuesto a asumir el riesgo.
+  ejemplo: Quieres que todos hablen de sus errores. Cuenta primero qué decisión tuya salió mal, qué dato pasaste por alto y qué comprobarás la próxima vez.
   etiquetas:
   - liderazgo
   - responsabilidad
   capitulo: Capítulo 6
-- titulo: Sostener un límite con claridad
-  explicacion: El temor a perder una oportunidad puede llevar a aceptar condiciones que hacen inviable el trabajo.
-  ejemplo: Ante una petición de última hora, indica qué tarea habría que aplazar para poder asumirla. Pide a la persona que decide las prioridades que elija entre ambas fechas antes de comprometerte.
+- titulo: Di hasta dónde puedes llegar
+  explicacion: El miedo a perder una oportunidad puede llevarte a prometer algo imposible. Explica qué puedes hacer y a qué tendrías que renunciar para aceptar más.
+  ejemplo: «Puedo preparar la propuesta para hoy si movemos el informe al lunes. ¿Cuál de los dos tiene prioridad?».
   etiquetas:
   - límites
   - independencia
   capitulo: Capítulo 5
-- titulo: Revisar las etiquetas ajenas
-  explicacion: Una reputación adquirida en una etapa puede reducir las opciones que uno se atreve a explorar después.
-  ejemplo: Aunque te conozcan por tu trabajo técnico, prepara una propuesta para facilitar una reunión de diseño. Ofrece conducir los primeros quince minutos. Quienes solo te han visto programar tendrán ocasión de verte organizar ideas.
+- titulo: Cuestiona las etiquetas que te ponen
+  explicacion: Que te conozcan por una habilidad no significa que sea lo único que puedes hacer. Busca una ocasión para probar otra.
+  ejemplo: Tus compañeros solo te han visto programar. Si quieres dirigir reuniones, ofrece organizar los primeros quince minutos de la próxima sesión de diseño.
   etiquetas:
   - identidad
   - mentalidad
   capitulo: Capítulo 9
-- titulo: Separar la crítica del permiso
-  explicacion: La opinión de otros puede aportar información sin decidir por ti qué vale la pena intentar.
-  ejemplo: Pide comentarios sobre el coste de un proyecto y decide con tus propios criterios si merece una prueba. Si la duda es el precio del local, pide dos presupuestos y fija un máximo antes de decidir.
+- titulo: Escucha las críticas y decide tú
+  explicacion: Una crítica puede señalar un riesgo que no habías visto. Comprueba si es real y decide tú cuánto estás dispuesto a asumir.
+  ejemplo: Te dicen que alquilar un local saldrá demasiado caro. Fija cuánto puedes pagar y pide dos presupuestos antes de descartar la idea.
   etiquetas:
   - autonomía
   - valentía
   capitulo: Capítulo 9
-- titulo: Considerar el coste de esperar
-  explicacion: Posponer una decisión también tiene consecuencias. Comparar el riesgo de actuar con el de permanecer inmóvil cambia la evaluación.
-  ejemplo: Calcula qué perderías si dejaras pasar otro curso antes de solicitar una beca. Comprueba si seguirías cumpliendo los requisitos de edad y qué formación tendrías que aplazar.
+- titulo: Calcula también lo que pierdes al esperar
+  explicacion: Al decidir, solemos pensar en lo que podría salir mal si actuamos. Pregúntate también qué oportunidades se cerrarán si esperas.
+  ejemplo: Quieres dejar la beca para el curso que viene. Antes de hacerlo, mira si el año próximo seguirás cumpliendo el requisito de edad.
   etiquetas:
   - decisiones
   - miedo
   capitulo: Capítulo 10
-- titulo: Mirar las prioridades desde el final
-  explicacion: Recordar que el tiempo es limitado puede dar otra medida a una incomodidad pasajera.
-  ejemplo: Imagina qué lamentarías más dentro de unos años, un rechazo puntual o haber renunciado a presentar tu trabajo. Si te preocupa enseñar una obra inacabada, empieza por enviarla a una persona de confianza y pide una crítica concreta.
+- titulo: ¿Qué lamentarás dentro de unos años?
+  explicacion: Greene y 50 Cent proponen recordar que el tiempo es limitado. Esa perspectiva puede ayudarte a decidir cuánto peso darle al miedo de hoy.
+  ejemplo: Te da vergüenza enseñar un relato. ¿Qué te pesaría más dentro de cinco años, recibir una crítica o haberlo guardado siempre en un cajón?
   etiquetas:
   - perspectiva
   - valentía
   capitulo: Capítulo 10
-- titulo: Contrastar la opinión con el uso real
-  explicacion: A veces la gente elogia un producto que luego apenas utiliza. El contacto directo con el público permite investigar esa diferencia sin asumir que todos quieren lo mismo.
-  ejemplo: Tu alumnado dice que le gusta la guía de estudio, pero nadie la trae a clase. Pide a dos personas que te enseñen cómo prepararon el último ejercicio. Quizá descubras que imprimen solo la hoja de ejemplos.
+- titulo: Compara los elogios con el uso real
+  explicacion: Algo puede gustar y resultar poco útil a la vez. Observa qué partes usa la gente cuando necesita resolver un problema.
+  ejemplo: Tus alumnos elogian la guía, pero nadie la trae a clase. Pídeles que te enseñen cómo estudiaron. Quizá solo imprimen la hoja de ejemplos.
   etiquetas:
   - estrategia
   - escucha
   capitulo: Capítulo 7
-- titulo: Decidir qué hacer con una crítica
-  explicacion: Escuchar al público y conservar la iniciativa son dos tareas distintas. Un comentario revela una experiencia. La solución propuesta por quien lo hace es una posibilidad entre varias.
-  ejemplo: Varios oyentes piden que acortes un pódcast. Al preguntar cuándo lo abandonan, descubres que les cuesta encontrar la entrevista. Prueba a añadir un índice antes de recortar una conversación que valoran.
+- titulo: Averigua qué hay detrás de una petición
+  explicacion: La persona que pide un cambio conoce su dificultad. Su propuesta es una manera de resolverla, y puede haber otras.
+  ejemplo: Varios oyentes piden un pódcast más corto. Al preguntarles, descubres que quieren llegar antes a la entrevista. Prueba a indicar el minuto en que empieza.
   etiquetas:
   - criterio
   - estrategia
   capitulo: Capítulo 7
-- titulo: Dar una dirección en mitad de la incertidumbre
-  explicacion: En el enfoque de Greene y 50 Cent, quien dirige debe dar al grupo una pauta para actuar incluso si faltan datos. En un equipo de trabajo eso implica explicar qué se ha decidido y qué podría hacer cambiar de rumbo.
-  ejemplo: Se cancela el tren de parte del equipo antes de un evento. Confirma quién puede abrir la sala, asigna la bienvenida y fija una hora para decidir si la primera ponencia se hará a distancia.
+- titulo: Da una dirección cuando faltan datos
+  explicacion: Si el equipo tiene que actuar antes de saberlo todo, aclara qué se hará ahora y cuándo revisaréis la decisión.
+  ejemplo: Se cancela el tren de los ponentes. Confirma quién abrirá la sala y recibirá al público. A las nueve decidiréis si la primera charla se da por videollamada.
   etiquetas:
   - liderazgo
   - estrategia
   capitulo: Capítulo 6
 frases:
 - tipo: Paráfrasis
-  texto: Antes de renunciar por miedo, distingue lo que sabes de lo que imaginas que puede salir mal.
+  texto: Antes de renunciar por miedo, separa lo que sabes de lo que temes que ocurra.
   tema: Miedo
-  relacionada: Separar la evidencia de la anticipación
+  relacionada: Distingue el riesgo real del miedo
 - tipo: Paráfrasis
-  texto: Tener otra opción cambia lo que estás dispuesto a aceptar.
+  texto: Tener otra opción cambia las condiciones que estás dispuesto a aceptar.
   tema: Independencia
-  relacionada: Construir alternativas
+  relacionada: Ten otra opción
 - tipo: Paráfrasis
-  texto: Puedes cambiar de estrategia sin renunciar a lo que quieres conseguir.
+  texto: Puedes cambiar de plan y seguir buscando el mismo resultado.
   tema: Adaptabilidad
-  relacionada: Cambiar de táctica a tiempo
+  relacionada: Cambia de táctica a tiempo
 - tipo: Paráfrasis
-  texto: Cuando más deseas que una idea funcione, más útil resulta escuchar a quien ve su punto débil.
+  texto: Cuanto más te ilusiona una idea, más te conviene escuchar a quien ve sus fallos.
   tema: Realismo
-  relacionada: Buscar el dato que incomoda
+  relacionada: Busca el dato que preferirías no oír
 - tipo: Paráfrasis
-  texto: También pagas un precio por esperar. Inclúyelo al calcular el riesgo de actuar.
+  texto: Esperar también tiene un coste. Cuéntalo antes de decidir.
   tema: Decisiones
-  relacionada: Considerar el coste de esperar
+  relacionada: Calcula también lo que pierdes al esperar
 - tipo: Paráfrasis
-  texto: Una etapa de aprendizaje vale más cuando te deja tomar la siguiente decisión por tu cuenta.
+  texto: Aprovecha el tiempo junto a quien decide para aprender a decidir tú.
   tema: Independencia
-  relacionada: Convertir una etapa de dependencia en aprendizaje
+  relacionada: Aprende a decidir por tu cuenta
 - tipo: Paráfrasis
-  texto: Una limitación aclara qué parte de la idea merece la primera prueba.
+  texto: Cuando los recursos escasean, tienes que elegir qué merece la pena probar primero.
   tema: Estrategia
-  relacionada: Aprovechar una limitación concreta
+  relacionada: Busca otra salida cuando te falten medios
 - tipo: Paráfrasis
-  texto: El público te muestra la distancia entre lo que pretendías ofrecer y lo que de verdad recibió.
+  texto: Quien usa tu trabajo puede enseñarte qué recibió en realidad.
   tema: Escucha
-  relacionada: Escuchar a quienes reciben el resultado
+  relacionada: Habla con quien usa tu trabajo
 - tipo: Paráfrasis
-  texto: Dominar un oficio exige atravesar la etapa en que repetir lo básico ya resulta aburrido.
+  texto: Dominar un oficio exige seguir con lo básico cuando ya te aburre repetirlo.
   tema: Disciplina
-  relacionada: Tolerar la repetición
+  relacionada: Ten paciencia con la repetición
 - tipo: Paráfrasis
-  texto: El primer ejemplo de lo que pides al equipo puede salir de tu propio trabajo.
+  texto: Si pides al equipo que se arriesgue, da tú el primer paso.
   tema: Liderazgo
-  relacionada: Dar el primer paso como líder
+  relacionada: Da ejemplo antes de pedir un esfuerzo
 - tipo: Paráfrasis
-  texto: Se puede tomar en serio una crítica sin entregar a quien la hace la decisión final.
+  texto: Puedes tomarte una crítica en serio y seguir decidiendo por ti mismo.
   tema: Criterio
-  relacionada: Separar la crítica del permiso
+  relacionada: Escucha las críticas y decide tú
 - tipo: Paráfrasis
-  texto: Pensar en el tiempo que queda cambia el peso de algunas urgencias.
+  texto: Recordar que tu tiempo es limitado cambia lo que hoy te parece urgente.
   tema: Prioridades
-  relacionada: Mirar las prioridades desde el final
+  relacionada: ¿Qué lamentarás dentro de unos años?
 acciones:
 - id: paso-1
-  habito: Examinar una preocupación
-  idea: Separar la evidencia de la anticipación
-  accion: Escribe mentalmente qué hecho conoces y qué desenlace estás suponiendo.
-  ejemplo: Tu responsable escribe «Hablamos mañana». Antes de imaginar una mala evaluación, pregunta si debes preparar algún dato. Si te pide el cierre mensual, ya sabes dónde concentrarte.
+  habito: Comprobar lo que temes
+  idea: Distingue el riesgo real del miedo
+  accion: Di qué sabes, qué estás imaginando y qué pregunta podría aclararlo.
+  ejemplo: Tu responsable escribe «Hablamos mañana». Antes de imaginar una bronca, pregunta si tienes que preparar algo. Quizá solo necesite las cifras del mes.
 - id: paso-6
-  habito: Probar otra vía
-  idea: Cambiar de táctica a tiempo
-  accion: Ensaya un cambio pequeño que puedas revertir.
-  ejemplo: En la reunión semanal todos leen informes que ya se enviaron. Probad a dedicar los primeros diez minutos a un bloqueo concreto y comprobad si alguien sale con una decisión tomada.
+  habito: Probar otra forma de hacerlo
+  idea: Cambia de táctica a tiempo
+  accion: Cambia una sola cosa que puedas deshacer si no funciona.
+  ejemplo: En la próxima reunión, usad los primeros diez minutos para resolver una duda en vez de leer el informe que todos recibieron. ¿Salís con una decisión tomada?
 - id: paso-23
-  habito: Comparar el coste de actuar y esperar
-  idea: Considerar el coste de esperar
-  accion: Valora qué puede ocurrir si pruebas algo pequeño y qué perderías al posponerlo.
-  ejemplo: Queda un día para enviar un proyecto. Confirma si admiten una muestra provisional. Si la aceptan, envíala hoy con una fecha para completar el trabajo.
+  habito: Comparar actuar y esperar
+  idea: Calcula también lo que pierdes al esperar
+  accion: Piensa qué arriesgas con una prueba pequeña y qué pierdes si dejas pasar la fecha.
+  ejemplo: Mañana cierra el plazo. Pregunta si admiten una muestra provisional. Si la aceptan, envíala hoy con una fecha para completar el trabajo.
 - id: escuchar-usuarios
-  habito: Observar un primer intento
-  idea: Escuchar a quienes reciben el resultado
-  accion: Entrega una versión sencilla de tu trabajo a alguien que no lo conozca. Pídele que intente usarla sin que tú expliques los pasos.
-  ejemplo: Has preparado instrucciones para llegar a una casa rural. Si tu invitado confunde dos cruces, añade una foto del desvío y comprueba la ruta con otra persona.
+  habito: Observar el primer intento
+  idea: Habla con quien usa tu trabajo
+  accion: Dale tus instrucciones a alguien que nunca las haya usado. Deja que las pruebe antes de ayudarle.
+  ejemplo: Un invitado confunde dos cruces de camino a la casa rural. Añade una foto del desvío y comprueba si el siguiente llega sin llamar.
 - id: criterios
-  habito: Acordar qué puedes decidir
-  idea: Proteger la capacidad de decidir
-  accion: Antes de aceptar una colaboración, identifica qué decisiones requieren aprobación y cuáles puedes tomar por tu cuenta.
-  ejemplo: Vas a diseñar un cartel. Acordad que el cliente valida texto y presupuesto, tú propones la composición y ambos revisáis una prueba antes de imprimir.
+  habito: Acordar quién decide qué
+  idea: Aclara quién toma las decisiones
+  accion: Antes de colaborar, aclara qué puedes decidir a solas y qué necesita aprobación.
+  ejemplo: Al diseñar un cartel, el cliente confirma el texto y el presupuesto, tú propones el diseño y ambos revisáis la prueba antes de imprimir.
 - id: recursos
-  habito: Ensayar con lo que hay
-  idea: Aprovechar una limitación concreta
-  accion: Identifica la pregunta más importante que puedes responder con los recursos de esta semana.
-  ejemplo: Antes de alquilar un local para un club de lectura, organiza una conversación en la biblioteca con permiso del centro. Averigua cuántas personas querrían volver y en qué horario.
+  habito: Probar la idea con lo que tienes
+  idea: Busca otra salida cuando te falten medios
+  accion: Elige una pregunta importante que puedas resolver esta semana con tus propios medios.
+  ejemplo: Antes de alquilar un local, pide permiso para reunir al club de lectura en la biblioteca. Al terminar, pregunta quién volvería y en qué horario.
 - id: desacuerdo
   habito: Aclarar un desacuerdo pendiente
-  idea: Hacer explícita una tensión
-  accion: Expón las dos expectativas incompatibles y busca una persona responsable de cerrar la decisión.
-  ejemplo: Ventas ha prometido entrega el viernes y el taller cuenta con el lunes. Revisad juntos el pedido y acordad quién llama hoy al cliente para confirmar una fecha viable.
+  idea: Habla del desacuerdo a tiempo
+  accion: Pon juntas las dos versiones y acordad quién va a resolver la diferencia.
+  ejemplo: Ventas prometió entregar el viernes y el taller cuenta con el lunes. Revisad el pedido y decidid quién llamará hoy al cliente para confirmar una fecha posible.
 - id: liderar
-  habito: Asumir el primer turno difícil
-  idea: Dar el primer paso como líder
-  accion: Cuando propongas un cambio incómodo, haz una vez el trabajo que vas a pedir y escucha a quien suele hacerlo.
-  ejemplo: Antes de exigir un inventario diario, cuenta tú una estantería al cierre. Si tarda veinte minutos, reserva ese tiempo en el turno o simplifica el registro.
+  habito: Hacer primero lo que vas a pedir
+  idea: Da ejemplo antes de pedir un esfuerzo
+  accion: Prueba la tarea en las mismas condiciones que los demás y escucha a quien suele hacerla.
+  ejemplo: Antes de exigir un inventario diario, cuenta tú una estantería al cierre. Si tardas veinte minutos, reserva ese tiempo en el turno o simplifica el recuento.
 - id: practica
-  habito: Practicar el punto débil
-  idea: Elegir una dificultad útil
-  accion: Separa una dificultad concreta y repítela en condiciones en las que puedas corregirla enseguida.
-  ejemplo: Si al presentar un presupuesto te cuesta explicar un sobrecoste, ensaya solo ese minuto con una compañera. Pregúntale qué importe ha entendido y qué duda le queda.
+  habito: Ensayar la parte difícil
+  idea: Practica justo lo que te cuesta
+  accion: Elige el minuto que peor te sale y repítelo con alguien que pueda decirte qué ha entendido.
+  ejemplo: Te cuesta explicar por qué ha subido un presupuesto. Ensaya solo esa parte y pregunta qué importe ha entendido tu compañera y qué duda le queda.
 - id: critica
-  habito: Separar el problema de la solución sugerida
-  idea: Decidir qué hacer con una crítica
-  accion: Elige una petición de cambio y averigua qué intentaba hacer la persona cuando apareció la dificultad. Diseña dos respuestas posibles antes de comprometerte con una.
-  ejemplo: Te piden más reuniones para conocer el estado de un proyecto. Si la duda habitual es quién tiene la siguiente decisión, probad a cerrar cada correo con un responsable y una fecha. Pregunta después qué sigue sin quedar claro.
+  habito: Entender la petición antes de aceptar un cambio
+  idea: Averigua qué hay detrás de una petición
+  accion: Pregunta qué problema quiere resolver la otra persona y buscad dos maneras de hacerlo.
+  ejemplo: Te piden más reuniones porque nadie sabe quién decide el siguiente paso. Probad a cerrar cada correo con un nombre y una fecha. Revisad si sigue haciendo falta reuniros.
 - id: perspectiva
-  habito: Revisar una decisión que aplazas
-  idea: Mirar las prioridades desde el final
-  accion: Los autores usan la conciencia de la muerte para revisar prioridades. Piensa en algo valioso que aplazas sin fecha y busca un primer paso que puedas asumir sin poner en riesgo tus obligaciones.
-  ejemplo: Quieres conservar las historias de tu abuelo y llevas meses buscando equipo de grabación. Pregúntale si le apetece conversar y qué preferiría dejar en privado. Una tarde juntos puede ser suficiente para empezar.
+  habito: Retomar algo que llevas tiempo aplazando
+  idea: ¿Qué lamentarás dentro de unos años?
+  accion: Piensa qué te dolería quedarte sin hacer y busca un primer paso que puedas dar esta semana.
+  ejemplo: Llevas meses buscando una grabadora para recoger las historias de tu abuelo. Pregúntale si le apetece conversar y qué prefiere dejar en privado. Podéis empezar por pasar una tarde juntos.
 repaso: Separa lo que sabes del miedo que estás anticipando. Identifica de quién dependes, qué podrías aprender y qué alternativa tienes. Contrasta tu propuesta con el público, mantén tu criterio y decide cuándo revisar el rumbo. Si sigues esperando, pregúntate qué parte de tu tiempo estás dispuesto a dedicar a esa espera.
 portada: la-ley-numero-50.webp
 ---

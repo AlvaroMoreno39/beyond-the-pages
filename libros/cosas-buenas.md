@@ -21,332 +21,333 @@ indice_lectura:
   Capítulo 8: Distracciones
   Capítulo 9: Proyecto de vida
 ideas:
-- titulo: Revisar el relato de un hecho
-  explicacion: Separar lo ocurrido de la lectura que hacemos de ello abre la posibilidad de otras interpretaciones.
-  ejemplo: Si una amiga cancela una cita, espera a conocer el motivo antes de interpretar que se distancia. Proponle otra fecha y deja que responda. Saber que hoy no puede quedar te dice muy poco sobre lo que siente por ti.
+- titulo: Distingue lo que pasó de lo que supones
+  explicacion: A veces te duele más lo que crees que significa un hecho que el hecho en sí. Pregúntate qué sabes con seguridad.
+  ejemplo: Una amiga cancela la cena. Sabes que hoy no va a ir. ¿De dónde has sacado que ya no quiere verte? Pregúntale si le viene bien otro día.
   etiquetas:
   - emociones
   - empatía
   capitulo: Capítulo 5
-- titulo: Ampliar el foco
-  explicacion: Rojas Estapé invita a reparar también en experiencias favorables que una preocupación puede desplazar.
-  ejemplo: Después de una reunión difícil, recuerda una aportación útil además de la discrepancia. Si se cuestionó el plazo pero se aceptó tu propuesta técnica, puedes revisar las fechas sin rehacer todo el proyecto.
+- titulo: Fíjate también en lo que salió bien
+  explicacion: Cuando algo te preocupa, es fácil que acapare toda tu atención. Recordar los aciertos te ayuda a decidir qué hace falta cambiar.
+  ejemplo: Has salido de la reunión pensando que tu propuesta fue un desastre. Al repasar lo que dijeron, recuerdas que les gustó la idea. Solo tienes que revisar el plazo.
   etiquetas:
   - atención
   - bienestar
   capitulo: Capítulo 5
-- titulo: Proteger una conversación
-  explicacion: Dedicar un intervalo breve a una sola persona puede facilitar que se perciban los matices de lo que cuenta.
-  ejemplo: Silencia los avisos durante la comida y escucha el relato completo. Al terminar, vuelve a un detalle que mencionó al principio. Quizá ahí estaba lo que más le preocupaba.
+- titulo: Presta atención a quien tienes delante
+  explicacion: Cada aviso del móvil te invita a dejar la conversación a medias. Si escuchas de principio a fin, puedes captar lo que la otra persona apenas se atreve a decir.
+  ejemplo: Tu hijo cuenta cómo fue el recreo y menciona de pasada que comió solo. Deja el móvil y pregúntale cómo se sintió.
   etiquetas:
   - atención
   - escucha
   capitulo: Capítulo 7
-- titulo: Volver a lo que se puede hacer hoy
-  explicacion: Anticipar escenarios tiene utilidad cuando ayuda a preparar una decisión concreta. Conviene advertir cuándo la anticipación se repite sin aportar información.
-  ejemplo: Ante una mudanza, confirma una fecha de visita en vez de repasar una y otra vez todos los imprevistos. Una vez reservada, deja las preguntas sobre los muebles para cuando puedas medir la casa.
+- titulo: Vuelve a lo que puedes hacer hoy
+  explicacion: Pensar en el futuro ayuda cuando te permite tomar una decisión. Si llevas un rato imaginando problemas, busca el siguiente paso que esté en tu mano.
+  ejemplo: Te preocupa que los muebles no quepan en la casa nueva. Hoy puedes pedir cita para medir las habitaciones. La decisión sobre el sofá puede esperar.
   etiquetas:
   - estrés
   - atención
   capitulo: Capítulo 4
-- titulo: Nombrar la emoción
-  explicacion: La autora sugiere distinguir entre cansancio, frustración y temor para explorar qué puede estar influyendo en la reacción.
-  ejemplo: Antes de responder a una crítica, considera si además te preocupa no llegar al plazo. Decir que te agobia el tiempo disponible permite hablar del calendario además de revisar el trabajo.
+- titulo: Pon nombre a lo que sientes
+  explicacion: Detrás del enfado puede haber miedo, cansancio o decepción. Saber qué sientes te ayuda a explicar qué necesitas.
+  ejemplo: Te enfada que te pidan cambios. Al pensarlo, lo que te asusta es no llegar al viernes. Ahora puedes preguntar qué cambio tiene prioridad.
   etiquetas:
   - gestión de emociones
   - estrés
   capitulo: Capítulo 6
-- titulo: Crear una pausa
-  explicacion: Un intervalo antes de actuar ofrece la oportunidad de ajustar el tono y la intención.
-  ejemplo: Guarda el correo difícil como borrador y vuelve a leerlo después de caminar. Al volver, subraya la petición que quieres hacer. Si no encuentras ninguna, quizá convenga llamar para aclarar el malentendido.
+- titulo: Date tiempo antes de contestar
+  explicacion: La primera respuesta que te sale cuando estás enfadado puede alejarte de lo que querías conseguir. Espera un poco y vuelve a leerla.
+  ejemplo: Guarda el correo en borradores y sal a dar una vuelta. Al volver, comprueba si se entiende qué quieres pedir o si solo se nota tu enfado.
   etiquetas:
   - emociones
   - comunicación
   capitulo: Capítulo 4
-- titulo: Cuidar la red de apoyo
-  explicacion: La autora destaca el valor de dedicar tiempo a relaciones en las que se puede pedir ayuda y ofrecerla.
-  ejemplo: Llama a una amiga para conversar sin esperar a que surja un problema. Si te habló de una entrevista, pregúntale cómo le fue. Interesarse por los días corrientes también sostiene el vínculo.
+- titulo: Cómo cuidar la red de apoyo día a día
+  explicacion: Las relaciones que te sostienen en un mal momento también se cuidan en los días normales. Interésate por cómo están los demás cuando todo va bien.
+  ejemplo: Te acuerdas de que una amiga tenía una entrevista. Llámala para preguntarle cómo le fue y deja tiempo para que te cuente el resto de su semana.
   etiquetas:
   - relaciones
   - bienestar
   capitulo: Capítulo 2
-- titulo: Reservar tiempo para lo valioso
-  explicacion: Relacionar una actividad cotidiana con una prioridad personal puede orientar la elección entre varias demandas.
-  ejemplo: Si aprender es importante, protege una tarde breve para visitar la biblioteca. Decide qué otro compromiso puede esperar. Reservar un hueco implica a veces renunciar a llenar ese rato con recados.
+- titulo: Haz sitio a lo que te importa
+  explicacion: Si dejas lo que más valoras para cuando sobre tiempo, puede que nunca llegue ese momento. Piensa qué puedes aplazar para hacerle sitio.
+  ejemplo: Quieres volver a leer. Reserva el jueves por la tarde para ir a la biblioteca y deja los recados que pueden esperar para el sábado.
   etiquetas:
   - crecimiento personal
   - hábitos
   capitulo: Capítulo 9
-- titulo: Reconocer el filtro de las expectativas
-  explicacion: La autora invita a observar cómo una expectativa previa orienta los detalles que seleccionamos y los que dejamos pasar.
-  ejemplo: Si das por hecho que alguien se opone a tu propuesta, busca también los puntos en los que sí ha mostrado acuerdo. Quizá defienda el objetivo y discrepe del presupuesto. Pregúntale qué cifra considera viable para distinguir ambas cuestiones.
+- titulo: Mira cómo influyen tus expectativas
+  explicacion: Cuando esperas una respuesta concreta, sueles fijarte más en lo que la confirma. Comprueba qué detalles te estás saltando.
+  ejemplo: Creías que tu compañera rechazaría tu idea y solo recuerdas su queja por el precio. También dijo que la probaría si costara menos. Pregúntale qué presupuesto tiene.
   etiquetas:
   - atención
   - emociones
   capitulo: Capítulo 5
-- titulo: Distinguir un mal momento de un juicio global
-  explicacion: Una experiencia intensa puede teñir la valoración de un día entero. Examinar los momentos por separado permite describirlo con más precisión.
-  ejemplo: Después de una discusión por la noche, recuerda cómo transcurrieron la mañana y la tarde antes de calificar todo el día. Puedes reconocer que la discusión te dolió y conservar también el recuerdo de una buena conversación durante la comida.
+- titulo: Un mal rato puede cambiar cómo recuerdas el día
+  explicacion: Lo último que te pasó puede pesar tanto que acabes juzgando todo el día por ese momento. Repásalo por partes.
+  ejemplo: Tras una discusión por la noche, recuerdas que al mediodía disfrutaste mucho con un amigo. La pelea sigue doliendo y aquella comida también cuenta.
   etiquetas:
   - perspectiva
   - bienestar
   capitulo: Capítulo 5
-- titulo: Notar cuándo la mente vuelve al pasado
-  explicacion: Revisar una experiencia puede ayudar a aprender. Cuando se repite la misma escena, la autora propone rescatar una lección y regresar a la actividad presente.
-  ejemplo: Si sigues pensando en una respuesta poco afortunada, decide si quieres disculparte y vuelve a lo que estabas haciendo. Una disculpa concreta podría ser «Ayer te interrumpí cuando explicabas tu idea. ¿Podemos retomarla?».
+- titulo: Aprende del pasado sin repetir la escena
+  explicacion: Recordar un error sirve si te ayuda a aprender algo o a repararlo. Cuando ya sabes qué hacer, puedes volver a lo que tenías entre manos.
+  ejemplo: Sigues pensando en cómo interrumpiste a un compañero. Escríbele «Ayer te corté cuando explicabas tu idea. ¿Podemos retomarla?».
   etiquetas:
   - atención
   - emociones
   capitulo: Capítulo 4
-- titulo: Elegir un foco antes de empezar
-  explicacion: Tener claro a qué se quiere prestar atención ayuda a reconocer qué estímulos están compitiendo con esa intención.
-  ejemplo: Antes de abrir el correo, identifica la respuesta que necesitas enviar y empieza por ella. Cuando aparezca otro asunto, anota dónde lo atenderás y termina primero el mensaje que motivó la consulta.
+- titulo: Decide a qué vas a prestar atención
+  explicacion: Antes de abrir una aplicación, recuerda para qué has entrado. Así te será más fácil notar cuándo te has desviado.
+  ejemplo: Entras al correo para confirmar una cita y ves tres ofertas. Confirma la cita antes de abrirlas.
   etiquetas:
   - atención
   - prioridades
   capitulo: Capítulo 5
-- titulo: Descubrir situaciones que se repiten
-  explicacion: La autora propone identificar qué circunstancias suelen preceder a una reacción intensa para poder anticiparse con mayor cuidado.
-  ejemplo: Si las conversaciones sobre gastos se tensan siempre al final del día, prueba a elegir un momento de más calma. Acordad revisar una sola factura el sábado por la mañana. Después comentad si el cambio de hora facilitó escucharos.
+- titulo: Fíjate en cuándo se repite el problema
+  explicacion: Si siempre reaccionas mal en la misma situación, mira qué ocurre justo antes. A veces cambiar el momento ayuda a cambiar la conversación.
+  ejemplo: Siempre acabáis discutiendo cuando revisáis las cuentas al final de un día agotador. Probad a revisar una sola factura el sábado después de desayunar.
   etiquetas:
   - estrés
   - autoconocimiento
   capitulo: Capítulo 7
-- titulo: Escuchar las sensaciones con prudencia
-  explicacion: La tensión física puede invitar a hacer una pausa. Atribuir una molestia al estrés exige descartar otras explicaciones cuando corresponda.
-  ejemplo: Si un dolor persiste o te preocupa, consulta a un profesional en vez de dar por hecho que se debe al trabajo. Lleva una descripción de cuándo aparece y cuánto dura. Es información útil incluso si ignoras la causa.
+- titulo: Escucha a tu cuerpo sin adivinar la causa
+  explicacion: La tensión física puede avisarte de que necesitas parar. Un dolor puede tener distintas causas, incluso cuando coincide con una temporada difícil.
+  ejemplo: Si una molestia se repite o te preocupa, consulta a un profesional. Cuéntale cuándo aparece y cuánto dura en vez de dar por hecho que se debe al estrés.
   etiquetas:
   - bienestar
   - estrés
   capitulo: Capítulo 6
-- titulo: Pedir apoyo de forma concreta
-  explicacion: Explicar qué clase de ayuda se necesita permite que la otra persona responda con más claridad.
-  ejemplo: Antes de contar una preocupación, aclara si buscas consejo o simplemente unos minutos de escucha. También puedes preguntar si es buen momento. Si tu amiga no puede hoy, buscad una hora que os venga bien a las dos.
+- titulo: Di qué ayuda necesitas
+  explicacion: La persona que quiere ayudarte quizá no sepa si buscas consejo, compañía o simplemente que te escuche. Díselo con tus palabras.
+  ejemplo: «¿Tienes diez minutos? Me ha pasado algo en el trabajo y me vendría bien contártelo. Las soluciones las quiero pensar mañana».
   etiquetas:
   - relaciones
   - comunicación
   capitulo: Capítulo 6
-- titulo: Cuidar el efecto de las palabras
-  explicacion: La forma de describir un error puede hacer que una conversación se centre en la reparación o en defender la propia valía.
-  ejemplo: En vez de etiquetar a una persona como descuidada, menciona qué dato falta y cómo puede corregirlo. Si falta el número de pedido, indica dónde encontrarlo y por qué hace falta para tramitar la devolución.
+- titulo: Cuida cómo señalas un error
+  explicacion: Las palabras que eliges pueden ayudar a arreglar un fallo o hacer que la otra persona se sienta atacada. Habla de lo que falta y de cómo completarlo.
+  ejemplo: En lugar de «eres un desastre», prueba con «falta el número del pedido para tramitar la devolución. Lo tienes arriba en la factura».
   etiquetas:
   - empatía
   - comunicación
   capitulo: Capítulo 6
-- titulo: Distinguir exigencia y perfeccionismo
-  explicacion: Un criterio de calidad ayuda a decidir cuándo terminar. La búsqueda de un resultado impecable puede hacer que incluso una tarea sencilla se prolongue sin límite.
-  ejemplo: Antes de redactar un aviso breve, decide qué tres datos necesita el destinatario. Si ya constan la hora, el lugar y el material necesario, puedes enviarlo aunque todavía se te ocurran formas más elegantes de redactarlo.
+- titulo: Aprende a dar una tarea por terminada
+  explicacion: Querer hacerlo bien te ayuda a revisar el trabajo. El perfeccionismo aparece cuando sigues retocándolo incluso después de que ya cumpla su función.
+  ejemplo: El aviso ya incluye hora, lugar y material. Comprueba los datos y envíalo. Llevas diez minutos cambiando el saludo.
   etiquetas:
   - autoconocimiento
   - prioridades
   capitulo: Capítulo 7
-- titulo: Revisar la conversación interior
-  explicacion: El tono con el que interpretamos un tropiezo influye en la disposición a volver a intentarlo. Una descripción concreta facilita elegir qué corregir.
-  ejemplo: Después de un examen difícil, identifica qué tipo de ejercicio debes practicar en lugar de poner en duda toda tu capacidad. Si fallaste al interpretar los enunciados, prueba a resumir cada pregunta antes de empezar a calcular.
+- titulo: Fíjate en cómo te hablas cuando fallas
+  explicacion: Hay una diferencia entre pensar que se te ha dado mal un ejercicio y pensar que eres incapaz. Lo primero te permite buscar qué practicar.
+  ejemplo: Suspendiste porque entendiste mal varias preguntas. En el siguiente ensayo, explica con tus palabras qué te piden antes de hacer los cálculos.
   etiquetas:
   - emociones
   - aprendizaje
   capitulo: Capítulo 1
-- titulo: Reconocer necesidades propias
-  explicacion: Comparar ritmos personales sin tener en cuenta las circunstancias puede llevar a asumir compromisos difíciles de sostener.
-  ejemplo: Antes de aceptar otro proyecto, revisa el descanso y las obligaciones familiares que necesitas proteger. Ofrece una fecha realista o una participación más pequeña si el encargo no cabe en tu semana.
+- titulo: Respeta tu propio ritmo
+  explicacion: Que otra persona pueda asumir más trabajo dice poco sobre lo que cabe en tu semana. Cuenta también el descanso y las obligaciones que ya tienes.
+  ejemplo: Antes de aceptar otro proyecto, mira qué tardes necesitarías. Si te deja sin tiempo para dormir, ofrece una fecha más realista o una colaboración menor.
   etiquetas:
   - límites
   - bienestar
   capitulo: Capítulo 9
-- titulo: Saber cuándo buscar ayuda
-  explicacion: Como límite de estas propuestas de reflexión, un malestar persistente que interfiere con la vida cotidiana merece atención profesional.
-  ejemplo: Si la preocupación impide descansar o trabajar de forma continuada, pide una cita para valorar qué ocurre. Si te cuesta empezar, cuenta desde cuándo ocurre y qué actividades te resulta difícil mantener.
+- titulo: Pide ayuda cuando el malestar te supera
+  explicacion: Puedes necesitar ayuda aunque desde fuera parezca que todo te va bien. Si el malestar dura y te impide descansar, trabajar o hacer tu vida habitual, consulta a un profesional.
+  ejemplo: Si te cuesta empezar, cuenta lo que te pasa en un día normal. «Llevo varias semanas sin dormir bien y ya me cuesta concentrarme en el trabajo».
   etiquetas:
   - apoyo
   - bienestar
   capitulo: Capítulo 1
-  caso: Rojas Estapé relata que Mamen sentía vergüenza de acudir a consulta porque, a su juicio, tenía motivos para estar bien. La autora cuenta cómo le dio tiempo para expresar ese malestar sin juzgarla. El relato ilustra una barrera para pedir ayuda (capítulo 1, pp. 23–24).
-- titulo: Traducir un valor en una elección
-  explicacion: Una prioridad abstracta se vuelve más clara al elegir entre dos usos concretos del tiempo.
-  ejemplo: Si quieres estar más presente en casa, termina una tarea prescindible mañana y comparte hoy la cena. Poner una hora para retomar esa tarea puede ayudarte a dejar de repasarla mentalmente durante la comida.
+  caso: Mamen sentía vergüenza de ir a consulta porque pensaba que tenía motivos para estar bien. Rojas Estapé cuenta cómo le dio tiempo para explicar qué le pasaba sin juzgarla (capítulo 1, pp. 23–24).
+- titulo: Elige según lo que más valoras
+  explicacion: Cuando dos cosas compiten por tu tiempo, pregúntate qué decisión encaja mejor con la vida que quieres llevar.
+  ejemplo: Quieres cenar más a menudo en familia. La tarea que te queda puede esperar. Apunta a qué hora la retomarás mañana y siéntate a la mesa.
   etiquetas:
   - prioridades
   - crecimiento personal
   capitulo: Capítulo 9
-- titulo: Reconocer el apoyo que recibes
-  explicacion: Reparar en un gesto concreto de otra persona permite expresar gratitud de una forma que esa persona pueda reconocer.
-  ejemplo: Agradece a quien te acompañó a una cita el tiempo que reservó para ti. Cuéntale si su compañía te ayudó a recordar una pregunta importante. Ese detalle explica lo que valoraste.
+- titulo: Reconoce la ayuda que recibes
+  explicacion: Piensa qué cambió para ti gracias a un gesto de otra persona. Contárselo le permite saber cuánto te ayudó.
+  ejemplo: «Gracias por venir conmigo a la consulta. Con los nervios se me había olvidado preguntar por la revisión y tú me lo recordaste».
   etiquetas:
   - gratitud
   - relaciones
   capitulo: Capítulo 2
-- titulo: Poner límites a conversaciones que desgastan
-  explicacion: Cuidar una relación también puede implicar decidir cuándo conviene interrumpir una conversación y en qué condiciones retomarla.
-  ejemplo: Si una llamada deriva en reproches, acuerda hablar al día siguiente sobre un asunto concreto. Si el tono vuelve a subir, recuerda el acuerdo y termina la llamada con calma si puedes hacerlo con seguridad.
+- titulo: Pon límites a una conversación que te desgasta
+  explicacion: Si la conversación se convierte en una cadena de reproches, puedes pedir una pausa y proponer cuándo retomar el asunto.
+  ejemplo: «Nos estamos haciendo daño. Voy a colgar. ¿Hablamos mañana con calma de cómo repartir los gastos?».
   etiquetas:
   - límites
   - relaciones
   capitulo: Capítulo 8
-- titulo: Dar continuidad a un proyecto con sentido
-  explicacion: Una actividad importante puede quedar desplazada por las urgencias aunque siga siendo valiosa. Revisarla periódicamente ayuda a mantenerla presente.
-  ejemplo: Si quieres recuperar el contacto con un familiar, acuerda la próxima visita antes de terminar la actual. Si vivís lejos, una llamada breve en un horario cómodo para ambos puede ser más sostenible que un viaje frecuente.
+- titulo: Dale continuidad a lo que te ilusiona
+  explicacion: Las urgencias de cada semana pueden ir aplazando algo que te importa. Antes de dejarlo para otro día, decide cuándo darás el siguiente paso.
+  ejemplo: Quieres ver más a tu abuelo. Antes de despedirte, pregúntale si le apetece comer contigo el domingo que viene.
   etiquetas:
   - prioridades
   - relaciones
   capitulo: Capítulo 9
-- titulo: Entender la respuesta de alerta
-  explicacion: Rojas Estapé utiliza el cortisol para explicar cómo el organismo se prepara ante situaciones exigentes. Es una hormona que cumple funciones normales y varía a lo largo del día. Sentirse en tensión no permite deducir su concentración.
-  ejemplo: Antes de una entrevista notas el pulso rápido. Al salir, la tensión cede. Si el malestar se mantiene durante semanas, describe su duración y su efecto en tu vida al consultar con un profesional. No hace falta atribuirlo a una hormona concreta.
+- titulo: Qué pasa cuando te pones en alerta
+  explicacion: La autora habla del cortisol, una hormona que participa en la respuesta al estrés y varía durante el día. Sentirte nervioso no te dice cuánto cortisol tienes.
+  ejemplo: Te late rápido el corazón antes de una entrevista y te tranquilizas al salir. Puedes describir ese cambio sin atribuirlo a una hormona concreta.
   etiquetas:
   - estrés
   - bienestar
   capitulo: Capítulo 3
-- titulo: Distinguir preparación y preocupación repetida
-  explicacion: El libro explora cómo anticipar una amenaza puede prolongar la sensación de alarma. Una forma de distinguir la preparación de la preocupación repetitiva es mirar si cada vuelta al problema aporta información útil.
-  ejemplo: Esperas el resultado de una prueba. Preparar las preguntas para la consulta te deja una lista útil. Releer diez veces el mismo mensaje puede aumentar tu inquietud sin cambiar el siguiente paso.
+- titulo: ¿Te estás preparando o dándole vueltas?
+  explicacion: Imaginar una dificultad puede ponerte en alerta antes de que ocurra. Para saber si te está ayudando, pregúntate si ahora sabes algo útil que antes ignorabas.
+  ejemplo: Esperas el resultado de una prueba. Preparar tres preguntas te ayuda para la consulta. Releer diez veces el mismo aviso te deja con las mismas dudas.
   etiquetas:
   - estrés
   - atención
   capitulo: Capítulo 3
-- titulo: Advertir la prisa incluso en el tiempo libre
-  explicacion: La autora llama cronopatía a la obsesión por aprovechar cada minuto. El término describe aquí una forma de relacionarse con el tiempo. Convertir todo descanso en una tarea puede quitarle su función de descanso.
-  ejemplo: Esperas a un amigo y abres una lección de idiomas para aprovechar tres minutos. Al llegar, te irrita tener que interrumpirla. Pregúntate qué habrías preferido hacer con ese breve rato de espera.
+- titulo: ¿También tienes prisa al descansar?
+  explicacion: Rojas Estapé llama «cronopatía» a la obsesión por aprovechar cada minuto. Si todo rato libre tiene que servir para algo, hasta descansar se vuelve una obligación.
+  ejemplo: Empiezas una clase de idiomas mientras esperas a un amigo. Cuando llega, te molesta tener que dejarla a medias. ¿Qué querías hacer realmente en esos tres minutos?
   etiquetas:
   - tiempo
   - atención
   capitulo: Capítulo 7
-- titulo: Volver a lo que estás haciendo
-  explicacion: En su apartado sobre atención plena, la autora propone ejercitar la vuelta al presente. Puedes practicarla al notar que te has distraído y elegir una sensación de la actividad que tienes entre manos.
-  ejemplo: Mientras cocinas vuelves mentalmente a una discusión. Identifica que estás repasándola y lleva un momento la atención al sonido del hervor. Decide después si queda algo que quieras conversar con calma.
+- titulo: Vuelve a lo que estabas haciendo
+  explicacion: Al practicar la atención plena, es normal distraerte. La práctica consiste en darte cuenta y volver a prestar atención al momento presente.
+  ejemplo: Estás cocinando y vuelves a una discusión de ayer. Fíjate unos segundos en el sonido del agua al hervir y sigue preparando la cena.
   etiquetas:
   - atención
   - bienestar
   capitulo: Capítulo 8
-- titulo: Separar placer inmediato y sentido
-  explicacion: La autora distingue la satisfacción de una experiencia agradable de la dirección que dan los vínculos y proyectos. Una misma actividad puede reunir ambas cosas.
-  ejemplo: Te encanta preparar postres. Hacer una receta de tu abuela con tus sobrinos añade al disfrute de cocinar la posibilidad de transmitir una historia familiar.
+- titulo: Qué disfrutas y qué da sentido a tu vida
+  explicacion: La autora distingue entre pasarlo bien en el momento y hacer algo que te importa a largo plazo. A veces coinciden.
+  ejemplo: Disfrutas preparando postres. Cuando enseñas a tus sobrinos la receta de tu abuela, además estás compartiendo con ellos una historia familiar.
   etiquetas:
   - propósito
   - bienestar
   capitulo: Capítulo 1
-- titulo: Distinguir la culpa de la reparación
-  explicacion: En su reflexión sobre el pasado, la autora trata la culpa y el perdón. Es útil diferenciar aquello de lo que puedes hacerte cargo de la reacción que corresponde a la otra persona.
-  ejemplo: Olvidaste una fecha importante. Puedes reconocer el daño y preguntar si hay algo que puedas reparar. Tu disculpa no obliga a nadie a perdonarte ni a retomar el contacto.
+- titulo: Pasa de la culpa a la reparación
+  explicacion: Si hiciste daño, puedes reconocerlo y tratar de repararlo. La otra persona decide si quiere perdonarte y cuándo.
+  ejemplo: Olvidaste una fecha importante. Reconoce que le dolió y pregunta qué podrías hacer ahora. Dale tiempo para responder, aunque tú quieras arreglarlo enseguida.
   etiquetas:
   - emociones
   - relaciones
   capitulo: Capítulo 4
 frases:
 - tipo: Paráfrasis
-  texto: Entre lo que ocurre y lo que sientes también está la historia que te cuentas sobre lo ocurrido.
+  texto: Lo que sientes depende también de cómo entiendes lo que te ha pasado.
   tema: Emociones
-  relacionada: Revisar el relato de un hecho
+  relacionada: Distingue lo que pasó de lo que supones
 - tipo: Paráfrasis
-  texto: Cuando una preocupación vuelve una y otra vez, pregúntate qué parte puedes atender hoy.
+  texto: Si vuelves a la misma preocupación, pregúntate qué puedes hacer hoy.
   tema: Atención
-  relacionada: Volver a lo que se puede hacer hoy
+  relacionada: Vuelve a lo que puedes hacer hoy
 - tipo: Paráfrasis
-  texto: Una forma de reconocer lo que valoras es mirar a qué le reservas tiempo.
+  texto: Mira a qué le guardas tiempo y sabrás qué lugar ocupa en tu vida.
   tema: Prioridades
-  relacionada: Reservar tiempo para lo valioso
+  relacionada: Haz sitio a lo que te importa
 - tipo: Paráfrasis
-  texto: Un momento difícil puede ocupar toda tu atención sin representar todo tu día.
+  texto: Un mal rato puede ocupar toda tu atención y ser solo una parte del día.
   tema: Perspectiva
-  relacionada: Distinguir un mal momento de un juicio global
+  relacionada: Un mal rato puede cambiar cómo recuerdas el día
 - tipo: Paráfrasis
-  texto: Pedir a alguien que te escuche un rato también es una forma concreta de pedir ayuda.
+  texto: «¿Puedes escucharme un rato?» también es una manera de pedir ayuda.
   tema: Apoyo
-  relacionada: Pedir apoyo de forma concreta
+  relacionada: Di qué ayuda necesitas
 - tipo: Cita textual
   texto: La autoestima y la felicidad están íntimamente relacionadas.
   tema: Autoestima
-  relacionada: Revisar la conversación interior
+  relacionada: Fíjate en cómo te hablas cuando fallas
   capitulo: Capítulo 1
   pagina: 24
+  interpretacion: Una forma de pensarlo es fijarte en qué te dices cuando fallas. ¿Le hablarías así a alguien que quieres?
 - tipo: Paráfrasis
-  texto: Un enfado se entiende mejor cuando también puedes nombrar la decepción que lo acompaña.
+  texto: A veces, debajo del enfado hay una decepción que cuesta reconocer.
   tema: Emociones
-  relacionada: Nombrar la emoción
+  relacionada: Pon nombre a lo que sientes
 - tipo: Paráfrasis
-  texto: Lo que esperas encontrar influye en los detalles que recoges de una conversación.
+  texto: Lo que esperas oír influye en lo que recuerdas de una conversación.
   tema: Perspectiva
-  relacionada: Reconocer el filtro de las expectativas
+  relacionada: Mira cómo influyen tus expectativas
 - tipo: Paráfrasis
-  texto: Decidir cuándo una tarea está suficientemente bien hecha también forma parte de hacerla.
+  texto: Hacer bien un trabajo también es saber cuándo terminarlo.
   tema: Perfeccionismo
-  relacionada: Distinguir exigencia y perfeccionismo
+  relacionada: Aprende a dar una tarea por terminada
 - tipo: Paráfrasis
-  texto: Una amistad también se cuida en los días en que nadie necesita un favor.
+  texto: Una amistad también se cuida los días en que nadie necesita un favor.
   tema: Vínculos
-  relacionada: Cuidar la red de apoyo
+  relacionada: Cómo cuidar la red de apoyo día a día
 - tipo: Paráfrasis
-  texto: Es posible cuidar una relación y pedir que una conversación continúe en otro momento.
+  texto: Puedes querer a alguien y pedirle que sigáis hablando mañana.
   tema: Límites
-  relacionada: Poner límites a conversaciones que desgastan
+  relacionada: Pon límites a una conversación que te desgasta
 - tipo: Paráfrasis
-  texto: Un proyecto empieza a ocupar un lugar en tu vida cuando sabes qué pequeño paso viene después.
+  texto: Un proyecto avanza cuando decides qué harás la próxima vez que le dediques tiempo.
   tema: Propósito
-  relacionada: Dar continuidad a un proyecto con sentido
+  relacionada: Dale continuidad a lo que te ilusiona
 - tipo: Paráfrasis
-  texto: Hasta el descanso puede convertirse en una obligación cuando necesitas aprovechar cada minuto.
+  texto: Si tienes que aprovechar cada minuto, hasta descansar se convierte en una tarea.
   tema: Tiempo
-  relacionada: Advertir la prisa incluso en el tiempo libre
+  relacionada: ¿También tienes prisa al descansar?
 - tipo: Paráfrasis
-  texto: Una experiencia agradable y una vida con sentido responden a preguntas distintas.
+  texto: ¿Qué me apetece hacer hoy? ¿Qué quiero que siga formando parte de mi vida dentro de unos años?
   tema: Propósito
-  relacionada: Separar placer inmediato y sentido
+  relacionada: Qué disfrutas y qué da sentido a tu vida
 acciones:
 - id: paso-4
-  habito: Acotar una preocupación
-  idea: Volver a lo que se puede hacer hoy
-  accion: Identifica la siguiente decisión que depende de ti.
-  ejemplo: El martes te dijeron que responderían el viernes. Anota una consulta para el lunes si no hay noticias. Cuando te entren ganas de revisar el correo por quinta vez, recuerda qué día podrás hacer algo útil.
+  habito: Poner fecha al siguiente paso
+  idea: Vuelve a lo que puedes hacer hoy
+  accion: Decide cuándo podrás hacer algo útil sobre lo que te preocupa.
+  ejemplo: Te prometieron una respuesta para el viernes. Si no llega, preguntarás el lunes. Mientras tanto, puedes cerrar el correo.
 - id: paso-6
-  habito: Responder con perspectiva
-  idea: Crear una pausa
-  accion: Date tiempo para revisar el tono de un mensaje delicado.
-  ejemplo: En tu borrador has escrito «Nunca leéis mis correos». Al releerlo ves que solo falta una confirmación. Sustitúyelo por «¿Podéis confirmar antes de las cuatro quién viene a la reunión?».
+  habito: Releer antes de responder
+  idea: Date tiempo antes de contestar
+  accion: Deja reposar un mensaje escrito con enfado. Al volver, cambia el reproche por una petición clara.
+  ejemplo: Cambia «Nunca leéis mis correos» por «¿Podéis confirmar antes de las cuatro quién viene a la reunión?».
 - id: paso-13
-  habito: Reconocer un patrón de tensión
-  idea: Descubrir situaciones que se repiten
-  accion: Identifica una circunstancia que se repite y ensaya un cambio en el momento o el lugar.
-  ejemplo: Durante tres noches habéis discutido al hacer la compra en línea con sueño. Preparad la lista después de desayunar y observad si lográis decidir con menos prisas.
+  habito: Probar otro momento para hablar
+  idea: Fíjate en cuándo se repite el problema
+  accion: Busca qué tenían en común las últimas discusiones y cambia una sola cosa.
+  ejemplo: Lleváis tres noches peleándoos al hacer la compra en línea con sueño. Preparad la lista después de desayunar y comparad cómo os va.
 - id: contrastar
-  habito: Distinguir el hecho de la historia
-  idea: Revisar el relato de un hecho
-  accion: Di qué podría observar otra persona y después qué conclusión has sacado tú. Busca una pregunta que pueda aclararlo.
-  ejemplo: Una amiga ha leído tu mensaje sin responder. Eso es observable. Que esté molesta es una posibilidad. Si el asunto es importante, pregunta cuándo le vendría bien hablar.
+  habito: Comprobar una suposición
+  idea: Distingue lo que pasó de lo que supones
+  accion: Di primero qué pasó y luego qué crees que significa. Piensa cómo podrías averiguarlo.
+  ejemplo: Tu amiga leyó tu mensaje y sigue sin contestar. Que esté enfadada es una posibilidad. Si te preocupa, pregúntale cuándo podéis hablar.
 - id: presencia
   habito: Escuchar hasta el final
-  idea: Proteger una conversación
-  accion: Elige un momento sin pantallas y pregunta por algo que la otra persona dejó a medias.
-  ejemplo: En la cena, vuelve al primer día de clase de tu hijo. Si empieza a hablar de un compañero, sigue ese hilo antes de preguntarle por los deberes.
+  idea: Presta atención a quien tienes delante
+  accion: Guarda las pantallas y vuelve a algo que la otra persona dejó a medias.
+  ejemplo: «Antes me hablabas de un chico nuevo en clase. ¿Cómo os conocisteis?». Deja los deberes para después.
 - id: suficiente
-  habito: Definir cuándo terminar
-  idea: Distinguir exigencia y perfeccionismo
-  accion: Antes de empezar una tarea pequeña, escribe qué necesita realmente quien la recibirá y fija un momento para revisarla.
-  ejemplo: Para una nota interna basta con la decisión, el responsable y la fecha. Comprueba los tres datos una vez y envíala. Reserva una revisión más larga para documentos que sí la requieran.
+  habito: Decidir cuándo es suficiente
+  idea: Aprende a dar una tarea por terminada
+  accion: Antes de empezar, elige qué tiene que incluir la tarea para darla por terminada.
+  ejemplo: Para el aviso del equipo hacen falta la decisión, el responsable y la fecha. Revisa esos tres datos y envíalo.
 - id: apoyo
-  habito: Pedir la ayuda que necesitas
-  idea: Pedir apoyo de forma concreta
-  accion: Formula una petición acotada y deja a la otra persona margen para elegir cuándo puede ayudarte.
-  ejemplo: Te preocupa una entrevista. Pregunta a un amigo si puede dedicarte diez minutos a ensayar la primera pregunta y decirte qué parte de la respuesta se entiende peor.
+  habito: Pedir una ayuda concreta
+  idea: Di qué ayuda necesitas
+  accion: Explica qué necesitas y pregunta cuándo le vendría bien a la otra persona.
+  ejemplo: «¿Tienes diez minutos esta tarde para ensayar conmigo la entrevista? Quiero saber si se entiende mi primera respuesta».
 - id: lenguaje
-  habito: Revisar cómo te hablas al fallar
-  idea: Revisar la conversación interior
-  accion: Cambia una etiqueta sobre tu persona por una descripción del error y un paso de reparación.
-  ejemplo: Has olvidado una cita. En vez de repetirte que eres un desastre, llama para disculparte, busca otro hueco y activa el recordatorio al confirmar la nueva fecha.
+  habito: Cambiar la forma de hablarte
+  idea: Fíjate en cómo te hablas cuando fallas
+  accion: Cuando te descubras poniéndote una etiqueta, di qué salió mal y qué puedes hacer ahora.
+  ejemplo: En lugar de «soy un desastre», prueba «se me olvidó la cita. Voy a disculparme, pedir otra y poner un aviso».
 - id: prioridad
   habito: Hacer sitio a una prioridad
-  idea: Traducir un valor en una elección
-  accion: Elige algo que dices valorar y decide a qué actividad le quitarás tiempo para poder cuidarlo.
-  ejemplo: Si quieres volver a dibujar, deja libre la primera media hora del domingo antes de abrir las noticias. Prepara el cuaderno y elige un objeto sencillo de casa para empezar.
+  idea: Elige según lo que más valoras
+  accion: Elige algo que te importa y decide a qué vas a quitarle un poco de tiempo.
+  ejemplo: El domingo, antes de leer las noticias, dedica media hora a dibujar. Deja el cuaderno junto a la taza del desayuno.
 - id: sin-prisa
-  habito: Dejar una espera libre
-  idea: Advertir la prisa incluso en el tiempo libre
-  accion: Elige una espera breve que suelas llenar por inercia. Deja el móvil guardado y observa qué te impulsa a ocupar ese rato.
-  ejemplo: Mientras llega el autobús, fíjate en si necesitas consultar la hora o si te incomoda estar un minuto sin tarea. Puedes decidir escuchar música por gusto y no por obligación.
+  habito: Dejar un rato libre de verdad
+  idea: ¿También tienes prisa al descansar?
+  accion: En una espera breve, guarda el móvil y fíjate en las ganas de ocupar ese tiempo.
+  ejemplo: En la parada del autobús, pregúntate si necesitas mirar la hora o si te incomoda estar un minuto sin hacer nada.
 - id: reparar
-  habito: Ofrecer una reparación concreta
-  idea: Distinguir la culpa de la reparación
-  accion: Si has causado un perjuicio, reconoce la parte que te corresponde y ofrece una opción realista. Deja a la persona afectada decidir si la acepta.
-  ejemplo: Cancelaste un plan después de que un amigo pagara una reserva. Pregunta cuánto se perdió y ofrece cubrir tu parte sin pedirle que te tranquilice por lo ocurrido.
+  habito: Ofrecer una forma de reparar el daño
+  idea: Pasa de la culpa a la reparación
+  accion: Hazte cargo de tu parte y deja que la otra persona decida si acepta tu propuesta.
+  ejemplo: Cancelaste un viaje cuando tu amigo ya había pagado la reserva. Pregunta cuánto se perdió y ofrece pagar tu parte.
 repaso: Distingue lo que ocurrió de lo que esperabas que ocurriera. Nombra la emoción y pregúntate si seguir pensando aporta algo que puedas hacer. Deja espacio para descansar, cuidar un vínculo o reparar un daño. La tensión que sientes merece atención, pero por sí sola no identifica una causa médica.
 portada: cosas-buenas.webp
 ---

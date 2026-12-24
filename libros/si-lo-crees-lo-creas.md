@@ -20,310 +20,310 @@ indice_lectura:
   Capítulo 6: Relaciones
   Capítulo 7: Valores y acción
 ideas:
-- titulo: Detectar la decisión invisible
-  explicacion: Una creencia influye en la conducta antes de que tengamos ocasión de comprobarla. Si anticipamos una negativa y evitamos preguntar, esa expectativa se queda sin contrastar.
-  ejemplo: Ves una oferta que pide experiencia en un programa parecido al que usas. Antes de cerrar la pestaña, escribe al equipo y pregunta si aceptan experiencia equivalente.
+- titulo: ¿Te descartas antes de preguntar?
+  explicacion: Si das por hecho que te van a rechazar, quizá ni lo intentes. Te quedas con la duda y sigues creyendo que no tenías ninguna posibilidad.
+  ejemplo: Una oferta pide experiencia con un programa parecido al tuyo. Antes de cerrar la página, pregunta si aceptan a quien sabe usar uno equivalente.
   etiquetas:
   - creencias
   - iniciativa
   capitulo: Capítulo 1
-- titulo: Examinar la imagen propia
-  explicacion: La idea que tenemos de nuestras capacidades puede haberse quedado anticuada. Conviene compararla con lo que hacemos hoy.
-  ejemplo: Sigues diciendo que se te da fatal organizarte. Piensa en cómo coordinaste el último viaje con amigos. ¿Qué hiciste con las fechas y el presupuesto que podrías repetir en el trabajo?
+- titulo: Actualiza la idea que tienes de ti
+  explicacion: A veces sigues describiéndote como eras hace años. Mira lo que eres capaz de hacer hoy antes de repetirte que algo se te da mal.
+  ejemplo: Dices que organizarte es imposible, pero coordinaste fechas y gastos del último viaje con amigos. ¿Qué hiciste entonces que podrías repetir en el trabajo?
   etiquetas:
   - autoestima
   - creencias
   capitulo: Capítulo 1
-- titulo: Buscar la conducta detrás del resultado
-  explicacion: Tracy propone estudiar cómo consigue alguien aquello que nos gustaría conseguir. Los pasos que podemos observar sirven para decidir qué ensayar.
-  ejemplo: Una compañera convence con sus presentaciones. Pídele que te enseñe un borrador y fíjate en qué elimina. Prueba a recortar tu próxima exposición de la misma manera.
+- titulo: Averigua cómo lo consiguió
+  explicacion: Cuando alguien consigue algo que te gustaría lograr, fíjate en los pasos que siguió. Así tendrás algo concreto que probar.
+  ejemplo: Una compañera explica muy bien sus ideas. Pídele que te enseñe el primer borrador de una presentación y fíjate en qué quitó para que se entendiera mejor.
   etiquetas:
   - aprendizaje
   - observación
   capitulo: Capítulo 1
-- titulo: Ponerle nombre al miedo
-  explicacion: Temer un fallo técnico requiere una preparación distinta de la que exige exponerse a la opinión de otros.
-  ejemplo: Te da reparo dirigir una reunión. Si temes quedarte en blanco, prepara un guion breve. Si te inquieta que alguien discrepe, ensaya una pregunta para entender su objeción.
+- titulo: ¿A qué le tienes miedo exactamente?
+  explicacion: Equivocarte y que alguien te vea equivocarte son dos miedos distintos. Saber cuál te frena te ayuda a decidir qué preparar.
+  ejemplo: Si temes quedarte en blanco en una reunión, lleva un guion. Si temes que te lleven la contraria, ensaya cómo preguntar qué parte de tu idea les preocupa.
   etiquetas:
   - miedo
   - comunicación
   capitulo: Capítulo 2
-- titulo: Revisar las etiquetas aprendidas
-  explicacion: Una crítica repetida durante años puede acabar sonando como una descripción objetiva. Recuperar las circunstancias en que surgió ayuda a limitar su alcance.
-  ejemplo: De pequeño te llamaban torpe porque rompías cosas. Al enfrentarte a un mueble por montar, separa ese recuerdo de lo que hace falta hoy. Lee las instrucciones y comprueba qué herramientas tienes.
+- titulo: Cuestiona las etiquetas que aprendiste de niño
+  explicacion: Cuando te repiten algo durante años, puedes acabar creyendo que te define. Recuerda de dónde viene esa idea y comprueba si sigue siendo cierta.
+  ejemplo: Te llamaban torpe porque rompías cosas de pequeño. Hoy tienes que montar una mesa. Mira las instrucciones y las herramientas antes de decidir que no sabrás hacerlo.
   etiquetas:
   - autoestima
   - creencias
   capitulo: Capítulo 2
-- titulo: Averiguar qué elegirías sin público
-  explicacion: Imaginar que nadie va a juzgar la decisión puede revelar una preferencia que habíamos descartado por buscar aprobación. Después toca considerar sus costes reales.
-  ejemplo: Te atrae más aprender un oficio que cursar un máster. Antes de pensar cómo lo contarás en casa, visita un taller y pregunta cómo es una jornada normal.
+- titulo: ¿Qué elegirías si nadie opinara?
+  explicacion: A veces descartas lo que te gusta por miedo a decepcionar a alguien. Intenta distinguir tu preferencia de lo que esperan los demás. Después mira si puedes llevarla a cabo.
+  ejemplo: Te interesa más aprender un oficio que hacer un máster. Antes de pensar cómo explicarlo en casa, visita un taller y pregunta cómo es un día de trabajo.
   etiquetas:
   - valores
   - autonomía
   capitulo: Capítulo 2
-- titulo: Aprender de la envidia
-  explicacion: Lo que nos molesta del éxito ajeno a veces señala una aspiración propia. Identificar qué admiramos convierte la comparación en una pregunta útil.
-  ejemplo: Un amigo cambia de empleo y sientes envidia. Al pensarlo, descubres que lo que deseas es salir a tiempo. Averigua si puedes negociar el horario en tu puesto actual.
+- titulo: ¿Qué te está diciendo la envidia?
+  explicacion: La envidia puede darte una pista sobre algo que echas de menos. Pregúntate qué parte de la vida de esa persona querrías para ti.
+  ejemplo: Un amigo cambia de empleo y sientes envidia. Descubres que lo que deseas es salir a tu hora. Quizá puedas negociar el horario sin cambiar de trabajo.
   etiquetas:
   - emociones
   - prioridades
   capitulo: Capítulo 2
-- titulo: Reconocer un viejo enfado
-  explicacion: Una reacción intensa puede mezclar lo que sucede hoy con lo que quedó pendiente en otra relación. Distinguir las dos historias evita cobrarle una deuda antigua a otra persona.
-  ejemplo: Un compañero tarda en entregar su parte y recuerdas un proyecto en el que acabaste haciéndolo todo. Pregúntale qué tiene listo antes de asumir que volverás a trabajar solo.
+- titulo: ¿El enfado es de hoy o viene de antes?
+  explicacion: Algo que pasa hoy puede recordarte una situación en la que te hicieron daño. Distinguirlas te ayuda a tratar con justicia a la persona que tienes delante.
+  ejemplo: Un compañero se retrasa y recuerdas aquel proyecto que acabaste haciendo tú solo. Antes de enfadarte con él, pregúntale qué tiene listo.
   etiquetas:
   - emociones
   - relaciones
   capitulo: Capítulo 3
-- titulo: Interrumpir la repetición mental
-  explicacion: Tracy sugiere sustituir un pensamiento recurrente por otro que oriente la atención hacia algo que podamos decidir.
-  ejemplo: Llevas todo el trayecto repasando una discusión. Prueba a formular la única pregunta que te gustaría hacerle a esa persona cuando volváis a hablar.
+- titulo: Deja de ensayar la discusión
+  explicacion: Cuando vuelves una y otra vez a la misma escena, Tracy propone dirigir la atención hacia algo que aún puedas decidir.
+  ejemplo: Llevas todo el trayecto pensando qué deberías haber contestado ayer. Elige una pregunta que quieras hacer la próxima vez que habléis.
   etiquetas:
   - atención
   - actitud
   capitulo: Capítulo 3
-- titulo: Distinguir perdón y confianza
-  explicacion: El libro presenta el perdón como una forma de liberarse de un agravio. Al llevar esa idea a la práctica, cabe decidir por separado qué límites necesitas mantener.
-  ejemplo: Puedes dejar de discutir por una deuda antigua y seguir prefiriendo que cada cual pague su parte por adelantado en el próximo viaje.
+- titulo: Perdonar y volver a confiar son decisiones distintas
+  explicacion: El libro presenta el perdón como una forma de dejar atrás el rencor. Al aplicarlo, puedes mantener los límites que necesites.
+  ejemplo: Puedes dejar de discutir por una deuda antigua y pedir que, en el próximo viaje, cada uno pague su parte por adelantado.
   etiquetas:
   - límites
   - relaciones
   capitulo: Capítulo 3
-- titulo: Separar un hecho de un pronóstico
-  explicacion: Un contratiempo contiene información sobre una ocasión concreta. Predecir que siempre se repetirá añade una conclusión que merece revisarse.
-  ejemplo: No te han llamado para una segunda entrevista. Antes de concluir que elegiste mal tu profesión, revisa qué pedía esa vacante y qué pudiste demostrar en la primera conversación.
+- titulo: Un tropiezo no predice el siguiente intento
+  explicacion: Lo que pasó una vez te da información sobre ese intento. Para saber qué hacer después, mira qué salió mal antes de concluir que siempre será igual.
+  ejemplo: No pasaste a la segunda entrevista. ¿Qué pedía ese puesto que no llegaste a demostrar? Esa pregunta te ayuda a preparar la siguiente.
   etiquetas:
   - actitud
   - creencias
   capitulo: Capítulo 4
-- titulo: Hacer una pregunta mejor
-  explicacion: Buscar una lección en una experiencia difícil resulta más útil cuando esa lección modifica una decisión futura. Puede llevar tiempo estar en condiciones de hacerlo.
-  ejemplo: En una mudanza acabaste pagando horas extra. Al revisar qué pasó, ves que nadie midió el ascensor. La próxima vez enviarás las medidas antes de pedir presupuesto.
+- titulo: ¿Qué harías distinto la próxima vez?
+  explicacion: Cuando estés preparado para revisar una experiencia difícil, busca una lección que pueda cambiar una decisión futura.
+  ejemplo: La mudanza salió cara porque el sofá no cabía en el ascensor. La próxima vez enviarás las medidas antes de pedir presupuesto.
   etiquetas:
   - aprendizaje
   - actitud
   capitulo: Capítulo 4
-- titulo: Decidir qué conservar de la historia familiar
-  explicacion: Revisar lo aprendido en casa permite elegir qué valores queremos mantener y qué costumbres nos gustaría cambiar.
-  ejemplo: En tu familia se valoraba mucho el esfuerzo y se descansaba poco. Puedes conservar la constancia y decidir que los domingos por la tarde quedan libres.
+- titulo: Elige qué conservar de lo aprendido en casa
+  explicacion: Puedes quedarte con un valor que aprendiste en tu familia y cambiar la forma de vivirlo.
+  ejemplo: En casa se valoraba el esfuerzo y apenas se descansaba. Puedes seguir siendo constante y reservar el domingo por la tarde para descansar.
   etiquetas:
   - valores
   - familia
   capitulo: Capítulo 4
-- titulo: Darle una tarea al optimismo
-  explicacion: Pensar que queda una posibilidad cambia la disposición a buscarla. La utilidad de esa actitud se aprecia en la acción que acabamos intentando.
-  ejemplo: Se han agotado las plazas de un curso. Si aceptas que alguna podría quedar libre, puedes apuntarte a la lista de espera y preguntar cuándo se abre el siguiente grupo.
+- titulo: Convierte el optimismo en una acción
+  explicacion: Creer que aún hay una posibilidad puede animarte a buscarla. Una actitud positiva influye en lo que intentas, aunque el resultado también dependa de otras personas.
+  ejemplo: El curso está lleno. Te apuntas a la lista de espera y preguntas cuándo abrirán otro grupo. Quizá no consigas plaza hoy, pero ahora sabes qué opciones tienes.
   etiquetas:
   - actitud
   - iniciativa
   capitulo: Capítulo 4
-- titulo: Anticipar una tendencia
-  explicacion: Prolongar mentalmente un cambio que ya está ocurriendo ayuda a descubrir qué conviene aprender o preparar.
-  ejemplo: Cada vez más clientes piden atención por videollamada. Si dentro de seis meses fueran la mitad, ¿qué tendrías que mejorar? Haz una prueba con el audio y la iluminación que tienes.
+- titulo: Prepárate para un cambio que ya ha empezado
+  explicacion: Observa qué está pasando cada vez más a menudo. Imagina que dentro de unos meses se vuelve habitual. ¿Qué te convendría aprender ahora?
+  ejemplo: Cada vez más clientes piden videollamadas. Si la mitad de tus citas fueran así, ¿te bastaría el equipo actual? Prueba hoy el sonido y la iluminación.
   etiquetas:
   - adaptabilidad
   - planificación
   capitulo: Capítulo 5
-- titulo: Pensar en el coste futuro
-  explicacion: Una solución cómoda hoy puede crear una obligación que se repetirá durante meses. Ampliar el horizonte permite valorar mejor el intercambio.
-  ejemplo: Un piso más barato queda a cuarenta minutos más del trabajo. Calcula las horas semanales de viaje y decide qué tendrías que dejar de hacer.
+- titulo: Calcula lo que costará cada semana
+  explicacion: Una ventaja inmediata puede traer un gasto de tiempo o dinero que se repetirá durante meses. Haz la cuenta antes de elegir.
+  ejemplo: Un piso más barato añade cuarenta minutos de viaje al día. De lunes a viernes son tres horas y veinte minutos más. ¿Qué dejarías de hacer en ese tiempo?
   etiquetas:
   - decisiones
   - prioridades
   capitulo: Capítulo 5
-- titulo: Crear una alternativa viable
-  explicacion: Tener una segunda opción reduce la dependencia de que un único plan salga bien. Una alternativa resulta útil cuando conocemos sus condiciones.
-  ejemplo: Vas a celebrar una comida al aire libre. Llama al local cercano y confirma cuántas personas caben, hasta qué hora puedes reservar y cuánto costaría.
+- titulo: Comprueba que tu plan alternativo funciona
+  explicacion: Pensar que siempre tendrás otra opción tranquiliza. Para poder usarla cuando haga falta, averigua antes qué condiciones tiene.
+  ejemplo: Vas a celebrar una comida al aire libre. Por si llueve, llama al local cercano y comprueba cuántos cabéis, cuánto cuesta y hasta cuándo podéis reservar.
   etiquetas:
   - adaptabilidad
   - planificación
   capitulo: Capítulo 5
-- titulo: Volver a decidir con datos nuevos
-  explicacion: Cuando cambian las circunstancias, preguntarse si hoy empezaríamos lo mismo permite valorar con más claridad el coste de continuar.
-  ejemplo: Pagaste un año de gimnasio y ahora trabajas en otra zona. Antes de renovar, cuenta cuántas veces has podido ir desde el cambio y compara con uno que te pille de paso.
+- titulo: ¿Lo elegirías otra vez hoy?
+  explicacion: Cuando cambian tus circunstancias, vuelve a mirar la decisión como si todavía no la hubieras tomado. Así puedes ver si sigues por costumbre.
+  ejemplo: Pagaste un año de gimnasio y ahora trabajas lejos. Antes de renovar, cuenta cuántas veces has ido desde el cambio y compáralo con uno que te pille de paso.
   etiquetas:
   - decisiones
   - cambio
   capitulo: Capítulo 5
-- titulo: Hacer sitio a quien llega
-  explicacion: Un gesto de aceptación puede facilitar que alguien se atreva a participar antes de conocer bien al grupo.
-  ejemplo: Un compañero nuevo llega a la mesa cuando estáis recordando una anécdota. Preséntale a quienes faltan y cuéntale el contexto para que pueda seguir la conversación.
+- titulo: Haz sitio a quien acaba de llegar
+  explicacion: Cuando llegas a un grupo nuevo, un pequeño gesto de bienvenida puede bastar para que te atrevas a participar.
+  ejemplo: Un compañero nuevo se sienta con vosotros en mitad de una anécdota. Preséntale a los demás y cuéntale cómo empezó la historia para que pueda seguirla.
   etiquetas:
   - empatía
   - relaciones
   capitulo: Capítulo 6
-- titulo: Agradecer lo que suele pasar inadvertido
-  explicacion: Nombrar el esfuerzo y explicar para qué ha servido ayuda a la otra persona a entender qué valoras de su aportación.
-  ejemplo: Una amiga se ocupó de llamar a varios restaurantes. Dale las gracias por comprobar los alérgenos y cuéntale que así todos pudisteis cenar tranquilos.
+- titulo: Agradece el esfuerzo que suele pasar inadvertido
+  explicacion: Para que alguien sepa qué aprecias de su ayuda, cuéntale qué te permitió hacer.
+  ejemplo: «Gracias por llamar a los restaurantes y preguntar por los alérgenos. Así pudimos sentarnos a cenar tranquilos».
   etiquetas:
   - gratitud
   - comunicación
   capitulo: Capítulo 6
-- titulo: Reconocer una cualidad concreta
-  explicacion: La admiración resulta más creíble cuando la apoyamos en un momento que hemos presenciado.
-  ejemplo: Después de una reunión tensa, dile a quien la dirigió que apreciaste su paciencia al escuchar las dos versiones antes de decidir.
+- titulo: Di qué admiras y cuándo lo viste
+  explicacion: Un elogio resulta más sincero cuando la otra persona puede reconocer el momento del que hablas.
+  ejemplo: «Admiré tu paciencia en la reunión de hoy. Dejaste que los dos terminaran de explicar su versión antes de decidir».
   etiquetas:
   - reconocimiento
   - relaciones
   capitulo: Capítulo 6
-- titulo: Escuchar hasta entender
-  explicacion: Una pausa y una comprobación breve permiten descubrir si hemos entendido la preocupación de quien habla.
-  ejemplo: Tu hermano dice que está harto del trabajo. Antes de recomendarle que se vaya, pregúntale qué le pesa más. Quizá le gusta su puesto y lo que necesita es recuperar los fines de semana.
+- titulo: Escucha hasta entender
+  explicacion: Antes de ofrecer una solución, deja una pausa y comprueba si has entendido qué le preocupa a la otra persona.
+  ejemplo: Tu hermano está harto del trabajo. «¿Qué es lo que más te pesa?». Quizá le guste su puesto y eche de menos tener libres los fines de semana.
   etiquetas:
   - escucha
   - empatía
   capitulo: Capítulo 6
-- titulo: Elegir entre dos cosas valiosas
-  explicacion: Un valor orienta de verdad cuando interviene en una decisión difícil. A veces toca decidir cuál de dos compromisos importantes merece prioridad hoy.
-  ejemplo: Te ofrecen un turno extra el día del cumpleaños de tu hermana. Sopesa qué necesidad cubriría ese dinero y qué significa para ti estar allí antes de contestar.
+- titulo: Cuando dos cosas importantes coinciden
+  explicacion: Tus valores te ayudan a elegir cuando no puedes cumplir dos compromisos a la vez. Pregúntate qué perderías con cada opción.
+  ejemplo: Te ofrecen un turno extra el día del cumpleaños de tu hermana. ¿Qué necesidad cubrirías con ese dinero? ¿Qué significaría para ti estar con ella ese día?
   etiquetas:
   - valores
   - prioridades
   capitulo: Capítulo 7
-- titulo: Imaginar un día corriente
-  explicacion: Describir cómo sería una jornada deseada hace más concreta la visión de futuro y permite identificar qué tendría que cambiar.
-  ejemplo: Te gustaría vivir con más calma. Imagina un martes cualquiera y descubre que lo que más echas de menos es desayunar con tus hijos. Empieza por revisar la hora de la primera reunión.
+- titulo: Imagina un día normal de la vida que quieres
+  explicacion: Pensar en un día corriente ayuda a concretar deseos como vivir con más calma. Busca qué tendría que cambiar desde que te levantas.
+  ejemplo: Al imaginar un martes ideal, descubres que echas de menos desayunar con tus hijos. Empieza por ver si puedes mover la primera reunión.
   etiquetas:
   - propósito
   - valores
   capitulo: Capítulo 7
-- titulo: Localizar el obstáculo principal
-  explicacion: Una meta escrita resulta más manejable cuando identificamos qué está frenando realmente el avance y qué ayuda necesitamos.
-  ejemplo: Quieres presentarte a una prueba de inglés en otoño. Haz un examen de muestra. Si la parte oral es la que más te cuesta, busca con quién conversar cada semana.
+- titulo: Descubre qué te está frenando
+  explicacion: Una meta parece más manejable cuando identificas la parte que te cuesta más. Ahí es donde conviene buscar ayuda primero.
+  ejemplo: Quieres examinarte de inglés en otoño. Prueba un examen completo. Si te atascas al hablar, busca a alguien con quien conversar cada semana.
   etiquetas:
   - objetivos
   - aprendizaje
   capitulo: Capítulo 7
-- titulo: Empezar mientras la decisión está fresca
-  explicacion: Después de elegir una prioridad, realizar una acción pequeña y concreta permite recibir información para el siguiente paso.
-  ejemplo: Quieres colaborar en una asociación del barrio. Antes de terminar el día, pregunta por los turnos disponibles. Su respuesta te permitirá comprobar si encajan con tu horario.
+- titulo: Da el primer paso hoy
+  explicacion: Cuando decidas qué te importa, haz algo pequeño que te ayude a descubrir qué viene después.
+  ejemplo: Quieres colaborar en una asociación del barrio. Pregunta hoy por los turnos disponibles. Su respuesta te dirá si puedes compaginarlo con tu horario.
   etiquetas:
   - iniciativa
   - objetivos
   capitulo: Capítulo 7
 frases:
 - tipo: Paráfrasis
-  texto: Dar por hecho que te dirán que no puede hacer que ni siquiera preguntes.
+  texto: Si das por hecho que te dirán que no, quizá ni llegues a preguntar.
   tema: Creencias
-  relacionada: Detectar la decisión invisible
+  relacionada: ¿Te descartas antes de preguntar?
 - tipo: Paráfrasis
-  texto: La imagen que tienes de ti también necesita ponerse al día.
+  texto: La idea que tienes de ti puede haberse quedado atrás.
   tema: Autoestima
-  relacionada: Examinar la imagen propia
+  relacionada: Actualiza la idea que tienes de ti
 - tipo: Paráfrasis
-  texto: ¿Te preocupa equivocarte o que alguien te vea equivocarte?
+  texto: ¿Qué te asusta más, equivocarte o que te vean equivocarte?
   tema: Miedo
-  relacionada: Ponerle nombre al miedo
+  relacionada: ¿A qué le tienes miedo exactamente?
 - tipo: Paráfrasis
-  texto: ¿Qué elegirías si nadie fuera a opinar sobre tu decisión?
+  texto: Si nadie opinara sobre tu decisión, ¿qué elegirías?
   tema: Autonomía
-  relacionada: Averiguar qué elegirías sin público
+  relacionada: ¿Qué elegirías si nadie opinara?
 - tipo: Paráfrasis
-  texto: Lo que envidias puede darte una pista sobre lo que deseas cambiar.
+  texto: Lo que envidias de alguien puede darte una pista sobre lo que quieres cambiar.
   tema: Emociones
-  relacionada: Aprender de la envidia
+  relacionada: ¿Qué te está diciendo la envidia?
 - tipo: Paráfrasis
-  texto: Una herida antigua puede influir en cómo escuchas a alguien que acabas de conocer.
+  texto: Una herida del pasado puede cambiar cómo interpretas lo que te dicen hoy.
   tema: Relaciones
-  relacionada: Reconocer un viejo enfado
+  relacionada: ¿El enfado es de hoy o viene de antes?
 - tipo: Paráfrasis
-  texto: Soltar el resentimiento puede dejarte más espacio para decidir cómo quieres vivir hoy.
+  texto: Dejar atrás el rencor te da más libertad para elegir qué hacer ahora.
   tema: Perdón
-  relacionada: Distinguir perdón y confianza
+  relacionada: Perdonar y volver a confiar son decisiones distintas
 - tipo: Paráfrasis
-  texto: Un mal resultado cuenta lo que ocurrió una vez. ¿Qué te hace pensar que ocurrirá siempre?
+  texto: Que algo haya salido mal una vez no significa que vaya a salir mal siempre.
   tema: Actitud
-  relacionada: Separar un hecho de un pronóstico
+  relacionada: Un tropiezo no predice el siguiente intento
 - tipo: Paráfrasis
-  texto: Creer que aún hay una oportunidad puede ser lo que te lleve a buscarla.
+  texto: Creer que todavía tienes una oportunidad puede animarte a buscarla.
   tema: Optimismo
-  relacionada: Darle una tarea al optimismo
+  relacionada: Convierte el optimismo en una acción
 - tipo: Paráfrasis
-  texto: Antes de elegir lo más cómodo hoy, piensa en el precio de repetirlo cada semana.
+  texto: Antes de elegir lo más cómodo hoy, calcula cuánto te costará cada semana.
   tema: Decisiones
-  relacionada: Pensar en el coste futuro
+  relacionada: Calcula lo que costará cada semana
 - tipo: Paráfrasis
-  texto: Con lo que sabes ahora, ¿volverías a empezar por el mismo camino?
+  texto: Si empezaras hoy con lo que ya sabes, ¿elegirías lo mismo?
   tema: Cambio
-  relacionada: Volver a decidir con datos nuevos
+  relacionada: ¿Lo elegirías otra vez hoy?
 - tipo: Paráfrasis
-  texto: Poner en palabras lo que agradeces ayuda a los demás a reconocer el valor de lo que hacen.
+  texto: Cuando explicas por qué das las gracias, el otro sabe qué valoras de su ayuda.
   tema: Gratitud
-  relacionada: Agradecer lo que suele pasar inadvertido
+  relacionada: Agradece el esfuerzo que suele pasar inadvertido
 - tipo: Paráfrasis
-  texto: Una pausa puede darle al otro el tiempo que necesita para decir lo importante.
+  texto: Si dejas una pausa, quizá el otro se anime a decirte lo que más le cuesta.
   tema: Escucha
-  relacionada: Escuchar hasta entender
+  relacionada: Escucha hasta entender
 - tipo: Paráfrasis
-  texto: Tus prioridades se ven con más claridad cuando dos cosas que te importan compiten por la misma tarde.
+  texto: Descubres tus prioridades cuando dos cosas que te importan coinciden la misma tarde.
   tema: Valores
-  relacionada: Elegir entre dos cosas valiosas
+  relacionada: Cuando dos cosas importantes coinciden
 - tipo: Paráfrasis
-  texto: Al dar el primer paso, empiezas a descubrir qué exige el segundo.
+  texto: El primer paso suele aclarar cuál puede ser el siguiente.
   tema: Iniciativa
-  relacionada: Empezar mientras la decisión está fresca
+  relacionada: Da el primer paso hoy
 acciones:
 - id: preguntar
   habito: Preguntar antes de descartarte
-  idea: Detectar la decisión invisible
-  accion: Cuando estés a punto de renunciar por una suposición, conviértela en una pregunta que pueda responder alguien con información.
-  ejemplo: Crees que el club de montaña solo admite a gente con experiencia. Escribe al organizador y pregunta qué desnivel y qué material requiere la salida del domingo.
+  idea: ¿Te descartas antes de preguntar?
+  accion: Convierte tu duda en una pregunta para quien pueda responderla.
+  ejemplo: Crees que el club de montaña solo admite gente con experiencia. «¿La salida del domingo es apta para principiantes? ¿Qué material necesito?».
 - id: ensayo
-  habito: Preparar el momento que te asusta
-  idea: Ponerle nombre al miedo
-  accion: Identifica la escena que te preocupa y ensáyala una vez con alguien de confianza. Pídele que reproduzca la dificultad concreta.
-  ejemplo: Vas a pedir un cambio de horario y temes que te pregunten quién cubrirá la primera hora. Practica cómo explicarías el reparto de turnos.
+  habito: Ensayar el momento que te asusta
+  idea: ¿A qué le tienes miedo exactamente?
+  accion: Pide a alguien de confianza que haga la pregunta que más temes y practica la respuesta.
+  ejemplo: Quieres cambiar de horario. Ensaya cómo explicarías quién podría cubrir la primera hora del turno.
 - id: curiosidad
-  habito: Convertir la comparación en curiosidad
-  idea: Aprender de la envidia
-  accion: Elige un aspecto que admiras de alguien y pregúntale por una decisión que le ayudó a conseguirlo.
-  ejemplo: Ves que un amigo compagina trabajo y estudios. Pregúntale qué tuvo que dejar de hacer para sacar tiempo y piensa si tú aceptarías ese intercambio.
+  habito: Aprender de alguien con quien te comparas
+  idea: ¿Qué te está diciendo la envidia?
+  accion: Elige algo que admiras de esa persona y pregúntale qué hizo para conseguirlo.
+  ejemplo: Un amigo trabaja y estudia. «¿Qué tuviste que dejar de hacer para sacar tiempo?». Piensa si a ti te compensaría.
 - id: dar-vueltas
-  habito: Cerrar una conversación pendiente
-  idea: Interrumpir la repetición mental
-  accion: Cuando te descubras ensayando réplicas a una discusión pasada, elige una petición concreta para el próximo encuentro.
-  ejemplo: Llevas días pensando en quién dejó la cocina sucia. Propón acordar quién recoge después de cenar cuando uno de los dos llega tarde.
+  habito: Preparar la próxima conversación
+  idea: Deja de ensayar la discusión
+  accion: Cuando te descubras repitiendo una discusión, elige una petición para la próxima vez que habléis.
+  ejemplo: Llevas días pensando en quién dejó la cocina sucia. «¿Podemos acordar quién recoge tras la cena cuando uno de los dos llega tarde?».
 - id: pronostico
   habito: Revisar una conclusión pesimista
-  idea: Separar un hecho de un pronóstico
-  accion: Cuenta lo sucedido sin utilizar siempre ni nunca. Después escribe una posibilidad que siga abierta y decide cómo comprobarla.
-  ejemplo: Nadie acudió al primer ensayo del grupo. Pregunta por separado a dos personas si el horario les venía mal antes de abandonar la idea.
+  idea: Un tropiezo no predice el siguiente intento
+  accion: Cuenta lo que pasó sin usar «siempre» ni «nunca». Busca una explicación que puedas comprobar.
+  ejemplo: Nadie fue al primer ensayo. Antes de disolver el grupo, pregunta a dos personas si el horario les venía mal.
 - id: segunda-opcion
-  habito: Buscar otra puerta después de un rechazo
-  idea: Darle una tarea al optimismo
-  accion: Si recibes una negativa, respétala y dedica unos minutos a identificar otra vía para conseguir lo que buscas.
-  ejemplo: La biblioteca no tiene el libro que necesitas. Pregunta si hay préstamo entre centros o si existe una edición digital.
+  habito: Buscar otra opción tras un rechazo
+  idea: Convierte el optimismo en una acción
+  accion: Respeta la respuesta que recibiste y averigua si hay otra manera de conseguir lo que necesitas.
+  ejemplo: La biblioteca no tiene el libro. Pregunta si otra biblioteca puede prestártelo o si existe una edición digital.
 - id: renovar
-  habito: Revisar un compromiso antes de renovarlo
-  idea: Volver a decidir con datos nuevos
-  accion: Imagina que hoy pudieras elegir desde cero. Compara el tiempo y el coste de seguir con los de la mejor alternativa disponible.
-  ejemplo: Se acerca la renovación de un curso en línea que apenas usas. Mira cuántas clases hiciste el último mes y comprueba si puedes pagar sesiones sueltas.
+  habito: Revisar antes de renovar
+  idea: ¿Lo elegirías otra vez hoy?
+  accion: Compara lo que te cuesta continuar con lo que elegirías si empezaras hoy desde cero.
+  ejemplo: Apenas usas un curso en línea. Cuenta cuántas clases hiciste el mes pasado y comprueba cuánto te costaría pagarlas por separado.
 - id: agradecer
   habito: Dar las gracias con detalle
-  idea: Agradecer lo que suele pasar inadvertido
-  accion: Cuando alguien te facilite el día, menciona qué hizo y qué cambió gracias a ese gesto.
-  ejemplo: Tu compañero dejó anotado dónde se había detenido una reparación. Cuéntale que con esa indicación evitaste repetir media hora de pruebas.
+  idea: Agradece el esfuerzo que suele pasar inadvertido
+  accion: Cuando alguien te ahorre trabajo, explícale cómo te ayudó.
+  ejemplo: «Gracias por apuntar dónde dejaste la reparación. Me has ahorrado media hora de repetir pruebas».
 - id: pausa
-  habito: Dejar una pausa antes de aconsejar
-  idea: Escuchar hasta entender
-  accion: Espera unos segundos cuando la otra persona termine una frase. Resume lo que hayas entendido y pregunta si le gustaría escuchar una propuesta.
-  ejemplo: Una amiga te cuenta que se siente sola tras mudarse. Dale tiempo a explicar qué echa de menos antes de sugerirle actividades.
+  habito: Hacer una pausa antes de aconsejar
+  idea: Escucha hasta entender
+  accion: Espera a que la persona termine, resume lo que has entendido y pregunta si quiere ideas.
+  ejemplo: Una amiga se siente sola tras mudarse. «Por lo que me cuentas, echas de menos los planes improvisados. ¿Te apetece que pensemos en alguno?».
 - id: valores
-  habito: Hacer visible un valor en la agenda
-  idea: Elegir entre dos cosas valiosas
-  accion: Escoge un valor importante para ti y busca una ocasión concreta para vivirlo esta semana. Reserva el tiempo que exige.
-  ejemplo: Si valoras cumplir tu palabra y prometiste ayudar con un currículum, acuerda media hora con esa persona antes de aceptar otro plan.
+  habito: Reservar tiempo para lo que valoras
+  idea: Cuando dos cosas importantes coinciden
+  accion: Elige un valor y busca una ocasión para ponerlo en práctica esta semana.
+  ejemplo: Si valoras cumplir tu palabra y prometiste revisar un currículum, acuerda media hora con esa persona antes de aceptar otro plan.
 - id: obstaculo
-  habito: Despejar el primer obstáculo
-  idea: Localizar el obstáculo principal
-  accion: Elige una meta pendiente y completa la frase «Para poder empezar me falta…». Busca una forma de conseguir eso primero.
-  ejemplo: Quieres volver a nadar y desconoces si la piscina abre antes del trabajo. Consulta el horario de las calles libres y elige una mañana para probar.
+  habito: Quitar el primer obstáculo
+  idea: Descubre qué te está frenando
+  accion: Completa la frase «Para poder empezar me falta…» y busca cómo resolver esa dificultad.
+  ejemplo: Quieres volver a nadar y dudas si podrás ir antes del trabajo. Consulta el horario de las calles libres y elige una mañana para probar.
 - id: primer-paso
-  habito: Acabar el plan con una acción
-  idea: Empezar mientras la decisión está fresca
-  accion: Antes de cerrar la agenda, dedica cinco minutos a hacer algo que te acerque a la prioridad que acabas de elegir.
-  ejemplo: Quieres retomar el contacto con tus primos. Envíales dos fechas posibles para comer juntos y deja que propongan otra si les viene mejor.
+  habito: Terminar el plan dando un paso
+  idea: Da el primer paso hoy
+  accion: Dedica los últimos cinco minutos de la planificación a hacer algo que te acerque a lo que acabas de decidir.
+  ejemplo: Quieres volver a ver a tus primos. Envíales dos fechas para comer juntos y deja que propongan otra si les viene mejor.
 repaso: Piensa en una decisión que has ido dejando para más adelante. ¿Qué das por hecho? Distingue el miedo a fallar del miedo a decepcionar. Comprueba si una experiencia antigua sigue condicionándote. Elige un valor que quieras respetar y busca dos maneras de avanzar. ¿Con quién te vendría bien hablar? Da hoy un primer paso que te permita saber algo que ayer desconocías.
 ---
 Imagina que te ofrecen hacer algo que siempre te ha apetecido y, antes de preguntar en qué consiste, ya estás pensando en por qué te va a salir mal. Brian Tracy, con la colaboración de Christina Stein, explora de dónde vienen esas respuestas automáticas y cómo influyen en las oportunidades que aprovechamos.

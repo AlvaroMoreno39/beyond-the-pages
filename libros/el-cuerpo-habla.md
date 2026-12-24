@@ -21,307 +21,307 @@ indice_lectura:
   Capítulo 7: Rostro y expresión
   Capítulo 8: Límites al detectar engaños
 ideas:
-- titulo: Establecer una referencia personal
-  explicacion: Observa la manera habitual de moverse de la persona antes de atribuir significado a un cambio.
-  ejemplo: Quien suele gesticular mucho puede mantener ese ritmo incluso al hablar de algo trivial. Si gesticula igual al describir el desayuno y al presentar el presupuesto, ese movimiento por sí solo aporta poca información sobre su estado de ánimo.
+- titulo: Fíjate en cómo suele moverse esa persona
+  explicacion: Para detectar un cambio, primero necesitas saber qué es normal en esa persona. Compárala consigo misma en situaciones parecidas.
+  ejemplo: Tu compañero mueve mucho las manos al presentar un presupuesto. Si también lo hace al contarte qué ha desayunado, quizá sea su forma habitual de hablar.
   etiquetas:
   - observación
   - contexto
   capitulo: Capítulo 1
-- titulo: Distinguir observación e interpretación
-  explicacion: Describir lo visible ayuda a detectar cuándo se está añadiendo una intención sin evidencia.
-  ejemplo: Anota mentalmente que alguien mira la puerta y considera si espera a otra persona. Si indica que la sala está reservada a partir de las diez, la mirada cobra otro sentido.
+- titulo: Separa lo que ves de lo que imaginas
+  explicacion: Puedes ver hacia dónde mira alguien. El motivo de esa mirada es una suposición hasta que lo compruebas.
+  ejemplo: Mira la puerta varias veces. Piensas que se quiere ir. Luego te cuenta que está esperando a una compañera que no conoce el edificio.
   etiquetas:
   - observación
   - empatía
   capitulo: Capítulo 1
-- titulo: Atender al momento del cambio
-  explicacion: Una variación en la postura puede orientar la atención hacia algo ocurrido en la conversación o en el entorno.
-  ejemplo: Al mencionar un plazo, un compañero se reclina. Pregunta si hay alguna dificultad de calendario. Tal vez necesita que otro equipo termine antes. Esa dependencia se puede comprobar en el calendario.
+- titulo: ¿Cuándo cambió de postura?
+  explicacion: Fíjate en qué acaba de pasar cuando alguien se mueve de otra manera. Ese momento puede darte una pista sobre qué preguntar.
+  ejemplo: Tu compañero se echa hacia atrás al oír la fecha de entrega. «¿Cómo ves el plazo?». Quizá dependa de que otro equipo termine antes.
   etiquetas:
   - comunicación
   - contexto
   capitulo: Capítulo 1
-- titulo: Mirar el cuerpo en conjunto
-  explicacion: La cara, las manos y la orientación del cuerpo aportan información parcial que admite distintas lecturas.
-  ejemplo: Antes de interpretar unos brazos cruzados como rechazo, comprueba la temperatura de la sala. Si tiene la chaqueta puesta y se sienta junto a la salida del aire, ofrecer cambiar de sitio es una primera prueba razonable.
+- titulo: Mira el conjunto de los gestos
+  explicacion: Un gesto suelto dice poco. Observa qué hacen a la vez la cara, las manos y el resto del cuerpo, y qué ocurre alrededor.
+  ejemplo: Alguien cruza los brazos. También lleva la chaqueta puesta, se frota las manos y está bajo el aire acondicionado. Antes de pensar que rechaza tu idea, pregunta si tiene frío.
   etiquetas:
   - lenguaje corporal
   - observación
   capitulo: Capítulo 1
-- titulo: Respetar la distancia interpersonal
-  explicacion: La distancia cómoda cambia según la relación, el entorno y las preferencias individuales.
-  ejemplo: Si alguien retrocede en una conversación, conserva el espacio que acaba de crear. Si necesitáis ver un documento, acércale el papel en vez de acercarte tú.
+- titulo: Respeta la distancia que el otro elige
+  explicacion: La distancia a la que una persona se siente cómoda depende de con quién habla, dónde está y qué prefiere.
+  ejemplo: Si alguien da un paso atrás mientras le enseñas una hoja, mantén ese espacio. Puedes acercarle el papel.
   etiquetas:
   - respeto
   - empatía
   capitulo: Capítulo 5
-- titulo: Reconocer posibles gestos de calma
-  explicacion: Tocarse las manos o ajustar una prenda puede acompañar la tensión, pero también ser una costumbre.
-  ejemplo: En una entrevista, ofrece una pausa si notas inquietud y deja que la persona decida. Puede que solo necesite beber agua. Deja que sea ella quien explique si le ocurre algo.
+- titulo: Gestos que ayudan a calmarse
+  explicacion: Frotarse las manos o ajustarse el cuello de la camisa puede aliviar la tensión. También puede ser una costumbre. Fíjate en cuándo empieza el gesto.
+  ejemplo: Al hablar de una entrevista difícil, tu amigo empieza a retorcerse el anillo. Pregúntale si le apetece seguir hablando o prefiere descansar.
   etiquetas:
   - lenguaje corporal
   - contexto
   capitulo: Capítulo 2
-- titulo: Comprobar una hipótesis con tacto
-  explicacion: Una pregunta abierta permite corregir una interpretación precipitada sin atribuir emociones ajenas.
-  ejemplo: Pregunta cómo recibe el equipo la propuesta en lugar de afirmar que le molesta. Prueba con «¿Qué parte os resulta más difícil de llevar a cabo?». Quizá estén calculando recursos.
+- titulo: Pregunta antes de sacar conclusiones
+  explicacion: Una pregunta abierta permite que el otro te cuente lo que ocurre sin tener que corregir primero lo que tú has supuesto.
+  ejemplo: El equipo se queda en silencio. En lugar de «¿por qué os molesta la propuesta?», prueba con «¿cómo veis la propuesta?». Quizá estén haciendo cuentas.
   etiquetas:
   - escucha
   - comunicación
   capitulo: Capítulo 1
-- titulo: Revisar las propias señales
-  explicacion: La orientación y la atención propias también modifican el clima de una interacción.
-  ejemplo: Aparta la pantalla y gira la silla hacia quien te pide unos minutos. Si necesitas seguir mirando la pantalla para comprobar algo, explica qué estás buscando para que entienda la pausa.
+- titulo: Tu postura también comunica
+  explicacion: La posición de tu cuerpo puede hacer que alguien dude de si tiene tu atención. Fíjate en hacia dónde miras mientras te habla.
+  ejemplo: Una compañera se acerca a tu escritorio. Gira la silla hacia ella. Si consultas la pantalla, dile que estás buscando el dato que necesita.
   etiquetas:
   - comunicación no verbal
   - escucha
   capitulo: Capítulo 4
-- titulo: Observar el entorno antes de explicar el gesto
-  explicacion: El ruido, la luz o la distribución de los asientos condicionan cómo se mueve alguien. Conviene comprobar primero esas causas sencillas.
-  ejemplo: Si una persona entrecierra los ojos mientras hablas, comprueba si tiene una ventana luminosa enfrente. Baja la persiana si le parece bien. Si el gesto desaparece, habrás resuelto una molestia sin convertirla en un juicio sobre tu discurso.
+- titulo: Mira qué pasa alrededor
+  explicacion: La luz, el ruido y el sitio donde alguien está sentado pueden explicar un gesto que creías que era una reacción a tus palabras.
+  ejemplo: La persona que te escucha entrecierra los ojos. Tiene el sol de frente. Pregúntale si quiere que bajes la persiana antes de dar por hecho que desconfía de ti.
   etiquetas:
   - contexto
   - observación
   capitulo: Capítulo 1
-  caso: Al recordar su llegada a Estados Unidos sin hablar inglés, Navarro cuenta que se fijaba en las cejas y los ojos de compañeros y profesores para orientarse. Es un recuerdo personal recogido en la síntesis de SuperSummary.
-- titulo: Tener en cuenta las diferencias culturales
-  explicacion: Las normas sobre mirada, contacto y distancia varían entre comunidades y personas. Aplicar las propias como medida universal favorece malentendidos.
-  ejemplo: En una presentación internacional, deja que cada participante elija cómo saludar. Toma como referencia lo que la persona elige hoy. Dos colegas del mismo país pueden preferir saludos distintos.
+  caso: Según la síntesis de SuperSummary, Navarro cuenta que al llegar a Estados Unidos aún no hablaba inglés. Se fijaba en los ojos y las cejas de compañeros y profesores para orientarse.
+- titulo: Cada persona tiene su forma de saludar
+  explicacion: Las costumbres sobre la mirada, el contacto y la distancia varían entre culturas e incluso dentro de una misma familia.
+  ejemplo: Dos colegas del mismo país llegan a una reunión. Uno ofrece la mano y otro saluda desde su sitio. Puedes corresponder a cada saludo sin juzgar quién es más amable.
   etiquetas:
   - respeto
   - contexto
   capitulo: Capítulo 1
-- titulo: Observar qué ocurre después
-  explicacion: La vuelta a la conducta anterior puede ser tan informativa como el cambio inicial. Ambas observaciones ayudan a precisar cuándo apareció una dificultad.
-  ejemplo: Si alguien se relaja al aclarar una condición del contrato, comprueba qué dudas quedan sobre ese punto. Que relaje los hombros puede indicar alivio, pero todavía necesitas confirmar con palabras que entiende el acuerdo.
+- titulo: Fíjate en lo que pasa después
+  explicacion: Tan útil como detectar la tensión es ver cuándo desaparece. Ese cambio puede orientarte sobre qué conviene aclarar.
+  ejemplo: Al explicar una cláusula, ves que la otra persona baja los hombros y vuelve a tomar notas. Pregúntale qué dudas le quedan antes de dar el contrato por entendido.
   etiquetas:
   - observación
   - contexto
   capitulo: Capítulo 2
-- titulo: Distinguir una reacción breve de un patrón
-  explicacion: Un movimiento fugaz admite muchas explicaciones. Si se repite en circunstancias parecidas, merece una pregunta más precisa.
-  ejemplo: Una alumna cambia de postura cada vez que se proyecta una diapositiva. Pregunta si se lee bien desde atrás. Si al aumentar el tamaño del texto deja de inclinarse, has mejorado la clase sin atribuirle impaciencia.
+- titulo: Comprueba si el gesto se repite
+  explicacion: Un movimiento aislado puede ser casual. Si se repite siempre en el mismo momento, tienes una pista más concreta para preguntar.
+  ejemplo: Una alumna se inclina hacia delante cada vez que proyectas una diapositiva. Pregunta si se lee bien desde atrás y prueba a ampliar la letra.
   etiquetas:
   - observación
   - comunicación
   capitulo: Capítulo 1
-- titulo: Cuidar la orientación al conversar
-  explicacion: La colocación de los asientos puede favorecer una conversación compartida o hacer que alguien se sienta expuesto.
-  ejemplo: Para revisar juntos un documento, ofrece sentaros en ángulo en vez de pedir que la otra persona se incline sobre tu mesa. Coloca la hoja de modo que ambos podáis leerla y deja que elija dónde sentarse.
+- titulo: Cómo sentarse para hablar
+  explicacion: La posición de las sillas puede facilitar que dos personas miren algo juntas o hacer que una tenga que estirarse para verlo.
+  ejemplo: Al revisar un plano, prueba a colocar las sillas en ángulo. Girad la hoja hasta que los dos podáis leerla con comodidad.
   etiquetas:
   - espacio
   - empatía
   capitulo: Capítulo 4
-- titulo: Dejar libertad de movimiento
-  explicacion: Una posición que bloquea el paso puede crear presión incluso cuando el tono de voz es amable.
-  ejemplo: Si paras a un compañero en el pasillo, deja libre la salida y pregunta si dispone de tiempo. Si sigue caminando, ofrece enviar la pregunta por mensaje. Evitas que tenga que justificar por qué se va.
+- titulo: Deja libre el paso
+  explicacion: Aunque hables con amabilidad, puedes hacer que alguien se sienta obligado a quedarse si te colocas delante de la salida.
+  ejemplo: Paras a un compañero en el pasillo. Ponte a un lado y pregunta si tiene un minuto. Si va con prisa, mándale el asunto por mensaje.
   etiquetas:
   - respeto
   - espacio
   capitulo: Capítulo 3
-- titulo: Dar tiempo a una respuesta
-  explicacion: Una pausa puede acompañar el recuerdo, la elección de palabras o la traducción mental. Apresurarse a interpretarla condiciona la conversación.
-  ejemplo: Tras preguntar por una incidencia, espera unos segundos antes de ofrecer tu propia versión. Si empiezas enumerando tus sospechas, quizá la persona se limite a responderlas y pierdas detalles de su propio relato.
+- titulo: Da tiempo para responder
+  explicacion: Un silencio puede significar que alguien está recordando, traduciendo o buscando las palabras. Si completas su respuesta, quizá nunca sepas qué iba a decir.
+  ejemplo: «¿Qué pasó al llegar al almacén?». Espera unos segundos antes de decir a quién crees que vio allí.
   etiquetas:
   - escucha
   - respeto
   capitulo: Capítulo 8
-- titulo: Aclarar contradicciones sin acusar
-  explicacion: Cuando palabras y postura parecen contar historias distintas, ambas impresiones son incompletas. Pregunta por las condiciones concretas de lo hablado.
-  ejemplo: Si alguien acepta una entrega con aparente inquietud, pregunta qué apoyo necesitaría para llegar a tiempo. Puede tener experiencia suficiente y seguir pendiente de un permiso. Pregunta por ese requisito antes de poner en duda su compromiso.
+- titulo: Aclara tus dudas sin acusar
+  explicacion: Si lo que alguien dice te choca con su postura, pregunta por la situación. Puedes haber interpretado mal el gesto.
+  ejemplo: Tu compañera acepta el plazo y parece inquieta. «¿Qué te haría falta para llegar al viernes?». Quizá esté esperando un permiso.
   etiquetas:
   - comunicación
   - empatía
   capitulo: Capítulo 8
-- titulo: Ampliar la mirada más allá del rostro
-  explicacion: Concentrarse solo en la cara deja fuera movimientos relacionados con la actividad que la persona se dispone a realizar.
-  ejemplo: Mientras seguís hablando, alguien recoge sus papeles y orienta los pies al pasillo. Pregunta si necesita irse. Puede estar preparando la salida mientras aún tiene interés. Propón seguir en otro momento.
+- titulo: Mira también los pies
+  explicacion: Mientras la cara sigue orientada hacia ti, los pies y las manos pueden indicar que la persona se prepara para hacer otra cosa.
+  ejemplo: Un compañero recoge los papeles y gira los pies hacia el pasillo. «¿Necesitas irte? Podemos seguir luego». Puede tener otra cita y seguir interesado en la conversación.
   etiquetas:
   - lenguaje corporal
   - observación
   capitulo: Capítulo 3
-- titulo: Contextualizar la inquietud de las piernas
-  explicacion: Mover una pierna puede acompañar impaciencia, entusiasmo o una costumbre motora. El cambio respecto al ritmo habitual aporta contexto.
-  ejemplo: En una sala de espera observa si el movimiento ya estaba presente mucho antes de empezar a hablar. Un pie que ya se movía al llegar aporta poco para valorar la reacción a una pregunta posterior.
+- titulo: ¿Ya movía la pierna antes?
+  explicacion: Mover un pie puede acompañar la impaciencia, la ilusión o una simple costumbre. Fíjate en si el ritmo cambia durante la conversación.
+  ejemplo: Alguien lleva moviendo el pie desde que llegó a la sala de espera. Atribuir ese movimiento a tu última pregunta sería precipitado.
   etiquetas:
   - contexto
   - observación
   capitulo: Capítulo 3
-- titulo: Considerar qué facilita la inclinación
-  explicacion: Acercar el torso puede servir para oír mejor, ver un detalle o mostrar interés. La distancia por sí sola no distingue esos motivos.
-  ejemplo: Si tu interlocutora se inclina cada vez que bajas la voz, prueba a hablar con más claridad. Comprueba si te oye bien desde su sitio. La acústica puede explicar parte del movimiento.
+- titulo: ¿Por qué se inclina hacia ti?
+  explicacion: Acercar el cuerpo puede expresar interés. También puede ser la única forma de oír bien o ver un detalle.
+  ejemplo: Tu amiga se acerca cada vez que bajas la voz. En la mesa de al lado hay mucho ruido. Prueba a hablar más claro y pregúntale si te oye bien.
   etiquetas:
   - lenguaje corporal
   - contexto
   capitulo: Capítulo 4
-- titulo: Reconocer el uso de objetos como barrera
-  explicacion: Una mochila o una carpeta pueden crear distancia física. También pueden estar ahí porque falta un lugar donde dejarlas.
-  ejemplo: Ofrece una silla libre para el abrigo antes de concluir que alguien se mantiene a la defensiva. Si prefiere tenerlo sobre las rodillas, respeta su elección. Es posible que guarde algo frágil en el bolsillo.
+- titulo: Una mochila entre los dos
+  explicacion: Un objeto delante del cuerpo crea una separación física. La razón para ponerlo ahí puede ser tan simple como que no haya otro sitio.
+  ejemplo: Un invitado sostiene el abrigo sobre las rodillas. Ofrécele una silla donde dejarlo. Si prefiere conservarlo ahí, respeta su elección.
   etiquetas:
   - espacio
   - observación
   capitulo: Capítulo 4
-- titulo: Atender al ritmo de los gestos
-  explicacion: Los movimientos de las manos suelen acompañar el ritmo del habla. Un cambio puede señalar que conviene dar más tiempo para explicar un punto.
-  ejemplo: Si alguien deja de gesticular al buscar una palabra, espera antes de terminar su frase. Observa si el movimiento vuelve al encontrarla. Esa pausa puede acompañar el esfuerzo de recordar.
+- titulo: Observa las manos mientras habla
+  explicacion: Las manos suelen seguir el ritmo de la voz. A veces los gestos se detienen a la vez que las palabras.
+  ejemplo: Tu compañero deja las manos quietas a mitad de una frase. Dale tiempo. Quizá al recordar el nombre que buscaba vuelva a gesticular como antes.
   etiquetas:
   - escucha
   - lenguaje corporal
   capitulo: Capítulo 6
-- titulo: Distinguir calma y engaño
-  explicacion: Frotarse las manos o tocarse el cuello puede ayudar a regular una situación incómoda. La incomodidad puede surgir incluso al contar la verdad.
-  ejemplo: Una entrevista formal puede poner nerviosa a una persona que relata fielmente lo sucedido. Explícale cómo será la conversación y verifica los detalles importantes con fuentes independientes.
+- titulo: Estar nervioso no es mentir
+  explicacion: Una pregunta delicada puede incomodar también a quien dice la verdad. Tocarse el cuello o frotarse las manos no demuestra un engaño.
+  ejemplo: Una persona se muestra nerviosa al contar un accidente. Explícale cómo será la entrevista y comprueba los datos importantes con otras fuentes.
   etiquetas:
   - contexto
   - respeto
   capitulo: Capítulo 8
-- titulo: Evitar usar la mirada como prueba
-  explicacion: Mirar a otro lado puede facilitar la concentración. Sostener la mirada tampoco garantiza sinceridad.
-  ejemplo: Al revisar dos versiones de un incidente, contrasta horarios y documentos en vez de comparar el contacto visual. Una persona puede apartar la vista mientras reconstruye una secuencia y aportar después datos comprobables.
+- titulo: La mirada no delata una mentira
+  explicacion: Apartar la vista puede ayudar a recordar. Mirar fijamente a los ojos tampoco garantiza que alguien diga la verdad.
+  ejemplo: Dos personas dicen haber llegado primero. En vez de decidir a quién creer por cómo te mira, comprueba los horarios de entrada.
   etiquetas:
   - observación
   - comunicación no verbal
   capitulo: Capítulo 8
-- titulo: Reconocer los límites de una sonrisa
-  explicacion: Una sonrisa puede expresar cortesía, incomodidad o alegría. Para conocer la opinión de alguien hace falta darle ocasión de expresarla.
-  ejemplo: Después de presentar una propuesta, pregunta qué cambiarían quienes la han escuchado aunque hayan sonreído. Una sonrisa puede agradecer el trabajo de preparación y coexistir con dudas sobre el precio.
+- titulo: Una sonrisa no siempre significa que sí
+  explicacion: Hay quien sonríe por alegría, por educación o porque está incómodo. Si necesitas conocer su opinión, pregúntasela.
+  ejemplo: La clienta sonríe al terminar tu presentación. Al preguntarle qué cambiaría, te agradece el trabajo y te explica que el precio se sale de su presupuesto.
   etiquetas:
   - comunicación
   - empatía
   capitulo: Capítulo 7
-- titulo: Notar cuándo se interrumpe el movimiento
-  explicacion: Navarro describe la inmovilidad, el alejamiento y la confrontación como posibles respuestas ante una amenaza percibida. En una conversación, quedarse quieto también puede ser una forma de concentrarse.
-  ejemplo: Una compañera deja de tomar notas al oír un cambio de fecha. Si preguntas qué necesita revisar, quizá descubras que estaba calculando si llegará el material. La pausa por sí sola no dice qué pensaba.
+- titulo: Cuando alguien se queda muy quieto
+  explicacion: Navarro describe tres reacciones posibles ante una amenaza percibida. Podemos quedarnos inmóviles, alejarnos o enfrentarnos a ella. También podemos quedarnos quietos para pensar.
+  ejemplo: Una compañera deja de escribir al oír la nueva fecha. Pregúntale qué necesita revisar. Puede que estuviera calculando si llegará el material.
   etiquetas:
   - lenguaje corporal
   - contexto
   capitulo: Capítulo 2
-- titulo: Observar el espacio que ocupan los brazos
-  explicacion: La posición de los brazos influye en el espacio del que disponen los demás. Esa consecuencia es más fácil de observar que la supuesta intención de imponer autoridad.
-  ejemplo: Durante una comida, alguien apoya ambos antebrazos a los lados del plato y la persona de al lado apenas puede moverse. Repartir el espacio resuelve algo concreto sin sacar conclusiones sobre el carácter de nadie.
+- titulo: Mira cuánto espacio ocupan los brazos
+  explicacion: Es fácil ver cuánto espacio dejan unos brazos extendidos. Es mucho más difícil saber si quien los extiende pretende imponerse.
+  ejemplo: Durante una comida, alguien apoya los codos a ambos lados del plato. Su vecino apenas puede moverse. Basta con repartir mejor el espacio.
   etiquetas:
   - espacio
   - respeto
   capitulo: Capítulo 5
-- titulo: Poner el saludo en su contexto
-  explicacion: El modo de dar la mano varía con la cultura, la salud, el contexto profesional y las preferencias de cada persona. Una impresión inicial puede condicionar injustamente cómo interpretas el resto del encuentro.
-  ejemplo: Entrevistas a alguien que ofrece la mano con poca fuerza. Al valorar la candidatura, revisa los ejemplos de trabajo que ha dado antes de atribuirle falta de confianza por el saludo.
+- titulo: Un apretón de manos dice poco del carácter
+  explicacion: La fuerza del saludo depende de la costumbre, la salud y las preferencias de cada uno. Esa primera impresión puede influir en cómo escuchas el resto.
+  ejemplo: Un candidato te da la mano con poca fuerza. Para valorar cómo afronta un reto, pregúntale por uno que haya resuelto en su trabajo.
   etiquetas:
   - contexto
   - observación
   capitulo: Capítulo 6
-- titulo: Poner a prueba la primera impresión del rostro
-  explicacion: Navarro se fija en pequeños cambios de los labios y los párpados. Es fácil recordar solo la expresión que encaja con lo que ya pensabas de la otra persona.
-  ejemplo: Al presentar una oferta, un cliente aprieta los labios. Crees que el precio le parece alto. Pregunta qué necesita revisar y deja que identifique el problema. Quizá esté sumando los plazos de dos proveedores.
+- titulo: Comprueba tu primera impresión
+  explicacion: Un cambio en los labios o los párpados puede llamar tu atención. Ten cuidado con darle justo el significado que esperabas encontrar.
+  ejemplo: Un cliente aprieta los labios y tú ya creías que el precio le parecería alto. Pregúntale qué está revisando. Tal vez está sumando los plazos.
   etiquetas:
   - comunicación no verbal
   - contexto
   capitulo: Capítulo 7
 frases:
 - tipo: Paráfrasis
-  texto: Para reconocer un cambio de conducta, primero conoce la manera habitual de moverse de esa persona.
+  texto: Para saber si alguien se mueve de forma distinta, fíjate primero en cómo suele moverse.
   tema: Observación
-  relacionada: Establecer una referencia personal
+  relacionada: Fíjate en cómo suele moverse esa persona
 - tipo: Paráfrasis
-  texto: El significado de unos brazos cruzados cambia si sabes que la sala está helada.
+  texto: Unos brazos cruzados se entienden de otra manera cuando sabes que la sala está helada.
   tema: Contexto
-  relacionada: Mirar el cuerpo en conjunto
+  relacionada: Mira el conjunto de los gestos
 - tipo: Paráfrasis
-  texto: Si una postura te desconcierta, deja que una pregunta abierta ponga a prueba tu interpretación.
+  texto: Si una postura te desconcierta, pregunta sin dar por hecho lo que el otro siente.
   tema: Comunicación
-  relacionada: Comprobar una hipótesis con tacto
+  relacionada: Pregunta antes de sacar conclusiones
 - tipo: Paráfrasis
-  texto: La distancia que una persona elige al hablar también forma parte de la conversación.
+  texto: Dejar libre el paso le permite al otro elegir si se queda a hablar.
   tema: Espacio
-  relacionada: Dejar libertad de movimiento
+  relacionada: Deja libre el paso
 - tipo: Paráfrasis
-  texto: La duración de una mirada no mide la sinceridad de una respuesta.
+  texto: Mirar a los ojos no demuestra que alguien diga la verdad.
   tema: Observación
-  relacionada: Evitar usar la mirada como prueba
+  relacionada: La mirada no delata una mentira
 - tipo: Paráfrasis
-  texto: Importa tanto cuándo cambió una postura como la postura que ves ahora.
+  texto: Fíjate en cuándo cambió de postura y en qué pasó justo antes.
   tema: Contexto
-  relacionada: Atender al momento del cambio
+  relacionada: ¿Cuándo cambió de postura?
 - tipo: Paráfrasis
-  texto: Si alguien ha buscado un poco más de distancia, puedes respetarla sin averiguar el motivo.
+  texto: Si alguien da un paso atrás, puedes respetar esa distancia sin saber por qué la necesita.
   tema: Respeto
-  relacionada: Respetar la distancia interpersonal
+  relacionada: Respeta la distancia que el otro elige
 - tipo: Paráfrasis
-  texto: Antes de interpretar una cara, mira también la luz que recibe.
+  texto: Antes de interpretar una expresión, mira si a esa persona le da el sol en la cara.
   tema: Observación
-  relacionada: Observar el entorno antes de explicar el gesto
+  relacionada: Mira qué pasa alrededor
 - tipo: Paráfrasis
-  texto: Los pies y las manos pueden invitarte a preguntar algo que el rostro no aclara.
+  texto: A veces los pies ya apuntan a la puerta mientras la cara sigue pendiente de ti.
   tema: Atención
-  relacionada: Ampliar la mirada más allá del rostro
+  relacionada: Mira también los pies
 - tipo: Paráfrasis
-  texto: Un objeto entre dos personas admite más de una explicación.
+  texto: Una mochila entre los dos puede significar que falta una silla donde dejarla.
   tema: Contexto
-  relacionada: Reconocer el uso de objetos como barrera
+  relacionada: Una mochila entre los dos
 - tipo: Paráfrasis
-  texto: El nerviosismo también aparece cuando decir la verdad resulta difícil.
+  texto: Decir la verdad también puede poner a alguien nervioso.
   tema: Prudencia
-  relacionada: Distinguir calma y engaño
+  relacionada: Estar nervioso no es mentir
 - tipo: Paráfrasis
-  texto: Una sonrisa cordial deja abierta la pregunta de si hay acuerdo.
+  texto: Alguien puede sonreír y seguir en desacuerdo contigo.
   tema: Comunicación
-  relacionada: Reconocer los límites de una sonrisa
+  relacionada: Una sonrisa no siempre significa que sí
 - tipo: Paráfrasis
-  texto: Que alguien se quede quieto señala un cambio de conducta. Su motivo sigue siendo una pregunta.
+  texto: Ves que se ha quedado quieto. Todavía te falta saber por qué.
   tema: Observación
-  relacionada: Notar cuándo se interrumpe el movimiento
+  relacionada: Cuando alguien se queda muy quieto
 acciones:
 - id: paso-2
-  habito: Describir antes de interpretar
-  idea: Distinguir observación e interpretación
-  accion: Busca dos explicaciones posibles para el mismo cambio de postura.
-  ejemplo: Una invitada mira el reloj varias veces. Puedes decirle cuánto queda de reunión y ofrecerle el resumen por correo. Ella decidirá si necesita salir para coger el tren.
+  habito: Buscar dos explicaciones
+  idea: Separa lo que ves de lo que imaginas
+  accion: Describe primero el gesto. Después piensa en dos motivos distintos que podrían explicarlo.
+  ejemplo: Una invitada mira el reloj. Quizá se aburre o quizá tiene un tren que coger. Dile cuánto falta para terminar y deja que ella decida.
 - id: paso-7
-  habito: Dar espacio para aclarar
-  idea: Comprobar una hipótesis con tacto
-  accion: Formula una pregunta abierta sin sugerir la respuesta.
-  ejemplo: Tras explicar una tarea, pide a tu compañero que te enseñe cómo empezaría. Si duda al elegir la carpeta, revisad ese paso juntos antes de atribuir la pausa a falta de interés.
+  habito: Preguntar sin sugerir la respuesta
+  idea: Pregunta antes de sacar conclusiones
+  accion: Si algo te extraña, haz una pregunta que permita a la persona explicarse a su manera.
+  ejemplo: «¿Cómo empezarías esta tarea?». Si duda al elegir la carpeta, revisad ese paso juntos.
 - id: paso-16
-  habito: Preguntar sin atribuir intenciones
-  idea: Aclarar contradicciones sin acusar
-  accion: Si percibes una contradicción, pregunta por una necesidad concreta y deja abierta la respuesta.
-  ejemplo: Alguien acepta una fecha pero deja de tomar notas. Pregunta qué necesita recibir antes de empezar. Si falta un documento, pactad quién se lo enviará y cuándo.
+  habito: Aclarar una aparente contradicción
+  idea: Aclara tus dudas sin acusar
+  accion: Si alguien dice que sí pero parece incómodo, pregunta qué necesita para cumplir lo acordado.
+  ejemplo: «¿Qué necesitas recibir antes de empezar?». Si falta un documento, acordad quién se lo enviará y cuándo.
 - id: referencia
-  habito: Reconocer el estilo de cada persona
-  idea: Establecer una referencia personal
-  accion: Observa durante una conversación ordinaria cómo suele expresarse tu interlocutor y evita compararlo con una norma universal.
-  ejemplo: Un compañero mueve mucho las manos al hablar de cine y también en las reuniones. Antes de interpretar un gesto amplio como enfado, escucha qué está diciendo y cómo responde a las preguntas.
+  habito: Conocer sus gestos habituales
+  idea: Fíjate en cómo suele moverse esa persona
+  accion: Compara cómo se expresa la misma persona en distintas conversaciones.
+  ejemplo: Tu compañero mueve mucho las manos tanto al hablar de cine como en una reunión. Escucha sus palabras antes de tomar un gesto amplio por enfado.
 - id: distancia
-  habito: Ofrecer un espacio cómodo
-  idea: Respetar la distancia interpersonal
-  accion: Si tienes que mostrar algo, permite que la otra persona elija la distancia.
-  ejemplo: En una tienda, coloca el catálogo abierto sobre el mostrador y da un paso atrás. Si la persona prefiere verlo a solas, indícale dónde encontrarte.
+  habito: Dejar que el otro elija la distancia
+  idea: Respeta la distancia que el otro elige
+  accion: Cuando muestres algo, deja espacio para que la otra persona se acerque si quiere.
+  ejemplo: Abre el catálogo sobre el mostrador y da un paso atrás. Dile dónde encontrarte si quiere preguntar algo.
 - id: entorno
   habito: Comprobar el entorno
-  idea: Observar el entorno antes de explicar el gesto
-  accion: Cuando observes una reacción ambigua, revisa antes una causa física que puedas cambiar.
-  ejemplo: En una videollamada alguien frunce el ceño al compartir pantalla. Amplía la hoja y pregunta si se leen las cifras. Espera la respuesta antes de pasar a discutir el contenido.
+  idea: Mira qué pasa alrededor
+  accion: Antes de interpretar una reacción, revisa si hay alguna molestia fácil de resolver.
+  ejemplo: Al compartir pantalla ves que alguien frunce el ceño. Amplía la hoja y pregunta si se leen bien las cifras.
 - id: silencio
   habito: Respetar una pausa
-  idea: Dar tiempo a una respuesta
-  accion: Después de hacer una pregunta abierta, deja tiempo para recordar los hechos y evita completar la respuesta.
-  ejemplo: En una tutoría, una alumna tarda en explicar un ejercicio. Ofrécele papel para reconstruir los pasos y pregúntale dónde querría detenerse.
+  idea: Da tiempo para responder
+  accion: Después de preguntar, espera unos segundos sin terminar la frase por la otra persona.
+  ejemplo: Una alumna tarda en explicar un cálculo. Ofrécele un papel para que pueda reconstruir los pasos a su ritmo.
 - id: salida
   habito: Facilitar el final de una charla
-  idea: Ampliar la mirada más allá del rostro
-  accion: Cuando alguien recoge sus cosas, ofrece cerrar la conversación y deja claro cómo retomarla.
-  ejemplo: En el pasillo, tu compañero guarda la libreta. Resume la decisión en una frase y pregunta si prefiere recibir el resto por correo o seguir hablando ahora.
+  idea: Mira también los pies
+  accion: Cuando alguien empieza a recoger, dale la opción de terminar y dile cómo podéis seguir después.
+  ejemplo: «Ya tenemos la fecha. ¿Quieres que te envíe los detalles por correo o los vemos ahora?».
 - id: verificar
-  habito: Verificar una discrepancia con hechos
-  idea: Evitar usar la mirada como prueba
-  accion: Cuando dos relatos no encajen, busca una fuente independiente y da ocasión a todos de explicar la diferencia.
-  ejemplo: Dos compañeros recuerdan horas distintas para una entrega. Abrid el historial del documento y comprobad si uno habla del borrador y el otro de la última versión.
+  habito: Comprobar los hechos
+  idea: La mirada no delata una mentira
+  accion: Si dos versiones chocan, buscad juntos un dato que permita aclararlas.
+  ejemplo: Dos compañeros recuerdan horas de entrega distintas. Mirad el historial del archivo. Quizá uno habla del borrador y el otro de la versión final.
 - id: espacio-mesa
-  habito: Revisar el espacio que ocupas
-  idea: Observar el espacio que ocupan los brazos
-  accion: En la próxima reunión presencial, comprueba si quienes se sientan a tu lado pueden utilizar la mesa y ver el documento que comentáis.
-  ejemplo: Si tu portátil y tus papeles obligan a otra persona a escribir sobre las rodillas, despeja una zona, comparte la hoja y pregúntale desde dónde la ve mejor.
+  habito: Dejar espacio en la mesa
+  idea: Mira cuánto espacio ocupan los brazos
+  accion: Comprueba que quienes están a tu lado pueden escribir y ver lo que comentáis.
+  ejemplo: Tu portátil y tus papeles obligan a otra persona a escribir sobre las rodillas. Hazle sitio y coloca la hoja donde ambos podáis leerla.
 repaso: Empieza por la situación y el comportamiento habitual de esa persona. Mira qué cambia, en qué momento y qué ocurre después. Recorre mentalmente pies, torso, brazos, manos y rostro. Formula dos posibles explicaciones y, si importa, pregunta. Ni la mirada ni la inquietud demuestran que alguien mienta.
 portada: el-cuerpo-habla.webp
 ---
