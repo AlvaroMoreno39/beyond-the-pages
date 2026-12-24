@@ -90,6 +90,12 @@ En Enseñanzas y Repaso puedes elegir directamente un libro o acotar la lista po
 
 Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente de Enseñanzas. La búsqueda global no distingue tildes o mayúsculas. Las tarjetas se forman a partir de las ideas y frases. El temporizador de cinco minutos es voluntario y no guarda resultados.
 
+## Movimiento y accesibilidad
+
+Las transiciones entre páginas usan la API View Transitions en navegadores compatibles. Los enlaces siguen funcionando con navegación normal cuando el navegador carece de ese soporte. El icono de tema solo se anima al pulsarlo. Para desactivar el movimiento, activa «Reducir movimiento» en el sistema operativo.
+
+Los tiempos y la curva de las transiciones están en `static/site.css`. Los cambios de contenido usan `motion`, `appear` y `resizeText` en `static/site.js`. Los mapas reutilizan estas funciones en `static/map.js`. La prueba de repaso alterna tarjetas y respuestas rápidamente, con y sin movimiento, y comprueba que todo el texto siga visible.
+
 ## Verificación y mantenimiento
 
 `python check.py` comprueba archivos, enlaces internos, identificadores y destinos dentro de la compilación. Se ejecuta en cada despliegue. Para repetir la prueba de interacción del catálogo inicial después de compilar:

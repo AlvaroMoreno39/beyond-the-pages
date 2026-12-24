@@ -41,7 +41,7 @@
 {% macro byline(r) %}<small>{{'En lectura' if r.en_curso else 'Reseña'}} · <time datetime="{{r.fecha}}">{{r.fecha[8:]}}/{{r.fecha[5:7]}}/{{r.fecha[:4]}}</time></small>{% endmacro %}
 {% macro review(r) %}
 {% set v=books[r.id] %}
-<a class="review" href="{{root}}reviews/{{r.id}}/">
+<a class="review" data-book="{{r.id}}" href="{{root}}reviews/{{r.id}}/">
 {{cover(v)}}<div>{{byline(r)}}<h2>{{v.titulo}}</h2><span class="author">{{v.autor}}</span>
 {{rating(v)}}</div>
 <p>{{r.intro}}</p><span class="more">Leer reseña {{icon('arrow-right')}}</span></a>

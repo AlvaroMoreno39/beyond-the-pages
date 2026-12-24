@@ -11,9 +11,58 @@ const ideas=collect('ideas'), quotes=collect('frases'), actions=collect('accione
 const random=(arr,last)=>{const a=arr.length>1?arr.filter(x=>x!==last):arr;return a[Math.floor(Math.random()*a.length)]}
 const pressed=(el,v)=>el.setAttribute('aria-pressed',v)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function appear(el){
-  if(!reduced.matches)el.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:210})
+// One short transition per element. A new gesture always takes priority.
+const curve=getComputedStyle(document.documentElement).getPropertyValue('--curve').trim()||'ease-out'
+const playing=new Map()
+function motion(el,frames,duration=210,delay=0){
+  if(!el||reduced.matches||!el.animate)return
+  playing.get(el)?.cancel()
+  const run=el.animate(frames,{duration,easing:curve,delay,fill:'backwards'})
+  playing.set(el,run)
+  run.onfinish=run.oncancel=()=>{if(playing.get(el)===run)playing.delete(el)}
 }
+reduced.addEventListener('change',()=>{
+  if(reduced.matches)for(const run of playing.values())run.cancel()
+})
+function appear(el,delay=0,from='0 6px'){
+  motion(el,[{opacity:.42,translate:from},{opacity:1,translate:'none'}],210,delay)
+}
+// Limit the cascade to the first row or two, even in a very large collection.
+function showResults(container){
+  if(reduced.matches)return
+  const limit=narrow.matches?3:6
+  let n=0
+  for(const item of container.children){
+    if(item.hidden)continue
+    appear(item,n++*16)
+    if(n===limit)break
+  }
+}
+// Interpolate the actual height of variable-length text, then return to auto.
+function resizeText(el,update){
+  if(reduced.matches||!el.childElementCount)return update()
+  const start=el.getBoundingClientRect().height
+  playing.get(el)?.cancel()
+  update()
+  const end=el.getBoundingClientRect().height
+  if(Math.abs(end-start)>1)
+    motion(el,[{height:start+'px',overflow:'clip'},{height:end+'px',overflow:'clip'}],230)
+}
+// Match only the chosen book, never the entire bookshelf.
+if(id&&!location.hash&&!reduced.matches){
+  const cover=document.querySelector('.lead .cover')
+  if(cover)cover.style.viewTransitionName='cover-'+id
+}
+addEventListener('pageswap',e=>{
+  if(!e.viewTransition)return
+  const dest=e.activation?.entry?.url
+  if(reduced.matches||dest?.includes('#'))return e.viewTransition.skipTransition()
+  const card=all('a.volume,a.review').find(a=>a.href===dest)
+  const cover=card?.querySelector('.cover')
+  if(!cover)return
+  cover.style.viewTransitionName='cover-'+card.dataset.book
+  e.viewTransition.finished.finally(()=>cover.style.removeProperty('view-transition-name'))
+})
 function theme(value){
   if(document.documentElement.dataset.theme!==value)document.documentElement.dataset.theme=value
   pressed($('theme'),value==='dark')
@@ -22,6 +71,8 @@ theme(document.documentElement.dataset.theme||'light')
 $('theme').onclick=()=>{
   const value=document.documentElement.dataset.theme==='dark'?'light':'dark'
   theme(value)
+  const icon=$('theme').querySelector(value==='dark'?'svg:last-child':'svg:first-child')
+  motion(icon,[{rotate:'-32deg',scale:.78,opacity:.65},{rotate:'0deg',scale:1,opacity:1}],240)
   try{localStorage.setItem('btp.theme',value)}catch{}
 }
 addEventListener('pageshow',event=>{
@@ -34,7 +85,11 @@ function menu(open){
   $('menu').setAttribute('aria-expanded',open)
   if(open)$('nav').querySelector('a').focus({preventScroll:true})
 }
-$('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
+$('menu').onclick=()=>{
+  const open=!$('nav').classList.contains('open')
+  menu(open)
+  motion($('menu').querySelector(open?'svg:last-child':'svg:first-child'),[{rotate:'-30deg',opacity:.5},{rotate:'0deg',opacity:1}])
+}
 narrow.addEventListener('change',()=>menu(false))
 for(const event of ['click','focusin'])document.addEventListener(event,e=>{
   if(!e.target.closest('nav,#menu')||event==='click'&&e.target.closest('nav a'))menu(false)
@@ -102,10 +157,13 @@ if($('featured')){
   function feature(){
     const {b,item:i,n}=current
     $('featured').innerHTML=`<h2>${esc(i.titulo)}</h2><p>${esc(i.explicacion)}</p>`+link(url(b)+'#idea-'+(n+1),b.titulo+' · '+b.autor+' →')
-    appear($('featured'))
   }
   feature()
-  if($('shuffle'))$('shuffle').onclick=()=>{current=random(ideas,current);feature()}
+  if($('shuffle'))$('shuffle').onclick=()=>{
+    current=random(ideas,current)
+    resizeText($('featured'),feature)
+    for(const child of $('featured').children)appear(child)
+  }
 }
 const matches=(name,value)=>!$(name).value||[value].flat().includes($(name).value)
 function count(n){$('count').textContent=n?(n===1?'1 resultado':n+' resultados'):'Sin resultados'}
@@ -118,9 +176,10 @@ function bind(name,fn){
     fn()
     syncLabels()
   }
-  function change(){
+  function change(e){
     rememberFields(controls)
     run()
+    if(e?.target!==$('term'))showResults($('shelf'))
   }
   $(name).oninput=change
   $('reset').onclick=()=>{
@@ -176,7 +235,12 @@ if($('shelf')){
     pressed($('list'),!grid)
   }
   layout(saved.grid!==false)
-  for(const key of ['list','grid'])$(key).onclick=()=>{remember({grid:key==='grid'});layout(saved.grid)}
+  for(const key of ['list','grid'])$(key).onclick=()=>{
+    if($(key).getAttribute('aria-pressed')==='true')return
+    remember({grid:key==='grid'})
+    layout(saved.grid)
+    showResults($('shelf'))
+  }
 }
 // Derive the available choices from the actual entries on the current tab.
 const order=new Intl.Collator('es',{numeric:true,sensitivity:'base'})
@@ -339,6 +403,7 @@ if($('filters')){
       if(!entry.el.hidden)n++
     }
     count(n)
+    if(result&&!resume)showResults(document.querySelector('.collection'))
     if(!filtered.size&&chapterCount){
       const label={ideas:'enseñanzas',frases:'frases',acciones:'aplicaciones prácticas'}[tab]
       $('count').textContent=(chapterCount===1?'Este capítulo no tiene ':'Estos capítulos no tienen ')+label+'.'
@@ -349,7 +414,6 @@ if($('filters')){
     select(btn.dataset.tab)
     remember({},'?tipo='+tab)
     run()
-    appear(document.querySelector('.collection'))
   }
 }
 for(const el of all('.copy'))el.onclick=async()=>{
@@ -360,24 +424,28 @@ for(const el of all('.copy'))el.onclick=async()=>{
   catch{getSelection().selectAllChildren(block);el.textContent='Texto seleccionado'}
   el.setAttribute('aria-label',el.textContent)
   el.disabled=true
+  appear(el,0,'0 2px')
   setTimeout(()=>{el.innerHTML=old;el.setAttribute('aria-label',name);el.disabled=false},1800)
 }
 if($('study')){
   let current,deck
   const cards=[...ideas,...quotes].map(x=>({...x,type:x.k==='ideas'?'Enseñanzas':'Frases'}))
   function draw(resume=false){
+    const flash=$('flash')
     const a=deck
     $('reveal').setAttribute('aria-expanded',false)
     current=(resume&&a.find(x=>x.b.id===saved.flashBook&&x.k===saved.flashKind&&x.n===saved.flashIndex))||random(a,current)
     if(current)remember({flashBook:current.b.id,flashKind:current.k,flashIndex:current.n})
     $('reveal').hidden=!current
     $('next').hidden=a.length<2
-    if(!current){$('flash').textContent='No hay tarjetas para esta selección.';return}
+    if(!current){flash.textContent='No hay tarjetas para esta selección.';return}
     const {b,item:i,n}=current
     const original=b.ideas.find(x=>x.titulo===i.relacionada)
-    $('flash').innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+reference(i)+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
+    resizeText(flash,()=>{
+      flash.innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+reference(i)+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
+    })
     $('reveal').textContent='Mostrar respuesta'
-    appear($('flash'))
+    if(!resume)for(const child of flash.children)if(!child.hidden)appear(child,0,'9px 0')
   }
   readingFilters(()=>cards,(results,resume)=>{
     deck=results
@@ -386,9 +454,11 @@ if($('study')){
   })
   $('next').onclick=()=>draw()
   $('reveal').onclick=()=>{
-    $('answer').hidden=!$('answer').hidden
+    resizeText($('flash'),()=>{
+      $('answer').hidden=!$('answer').hidden
+      $('question').hidden=!$('answer').hidden
+    })
     $('reveal').setAttribute('aria-expanded',!$('answer').hidden)
-    $('question').hidden=!$('answer').hidden
     $('reveal').textContent=$('answer').hidden?'Mostrar respuesta':'Ver pregunta'
     appear($('answer').hidden?$('question'):$('answer'))
   }

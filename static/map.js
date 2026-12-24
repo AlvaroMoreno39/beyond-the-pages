@@ -2,6 +2,7 @@
 {
   const b=books[id], mind=$('mind'), tree=$('tree'), view=$('viewport'), canvas=$('canvas')
   const opened=new Set()
+  let expanding=-1
   let scale=1,width,height,compact=false,mode="auto"
   const lines=document.createElementNS('http://www.w3.org/2000/svg','svg')
   lines.setAttribute('aria-hidden','true')
@@ -54,12 +55,14 @@
       else opened.add(i)
       $('info').textContent=g.detalle||g.titulo
       mode='auto'
+      expanding=opened.has(i)?i:-1
       layout(head)
-      if(!opened.has(i)&&!reduced.matches)tree.animate([{opacity:.55},{opacity:1}],{duration:180})
-      if(opened.has(i)){
+      if(expanding===i){
         if(g.ideas.length)preview(g.ideas[0])
-        leaves.forEach(appear)
+        leaves.forEach((leaf,j)=>appear(leaf,Math.min(j,5)*14,compact?'0 5px':(i%2?-6:6)+'px 0'))
+        expanding=-1
       }
+      appear(info)
     })
     const leaves=g.ideas.map(n=>ideaNode(n,tone))
     return {head,leaves,side:i%2?1:-1}
@@ -78,6 +81,10 @@
     path.setAttribute('d',d)
     path.setAttribute('class','tone'+(i%4))
     lines.append(path)
+    if(i===expanding&&!reduced.matches){
+      path.setAttribute('pathLength','1')
+      motion(path,[{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],240)
+    }
   }
   // A vertical spine keeps labels at reading size on narrow screens.
   function vertical(){
@@ -133,6 +140,7 @@
   }
   function layout(anchor){
     if(!view.clientWidth)return
+    playing.get(tree)?.cancel()
     const oldY=anchor?.cy*scale-view.scrollTop,previous=focusPoint()
     lines.replaceChildren()
     const wasCompact=compact
@@ -181,12 +189,25 @@
     return {cx:(view.scrollLeft+view.clientWidth/2-tree.offsetLeft)/scale,
             cy:(view.scrollTop+view.clientHeight/2-tree.offsetTop)/scale}
   }
-  $('fit').onclick=fit
-  $('center').onclick=()=>{mode='auto';layout(main)}
-  for(const [key,step] of [['in',.2],['out',-.2]])$(key).onclick=()=>{
+  // Interpolate the visible map as a whole so paths never lag behind the nodes.
+  function moveMap(update){
+    if(reduced.matches)return update()
+    const before=tree.getBoundingClientRect()
+    playing.get(tree)?.cancel()
+    update()
+    const after=tree.getBoundingClientRect()
+    if(!after.width)return
+    const dx=before.left-after.left,dy=before.top-after.top
+    const start=before.width/after.width*scale
+    motion(tree,[{transform:'translate('+dx+'px,'+dy+'px) scale('+start+')'},{transform:tree.style.transform}],220)
+  }
+  for(const event of ['pointerdown','wheel'])view.addEventListener(event,()=>playing.get(tree)?.cancel(),{passive:true})
+  $('fit').onclick=()=>moveMap(fit)
+  $('center').onclick=()=>moveMap(()=>{mode='auto';layout(main)})
+  for(const [key,step] of [['in',.2],['out',-.2]])$(key).onclick=()=>moveMap(()=>{
     mode='manual'
     resize(Math.max(.35,Math.min(2,scale+step)),focusPoint())
-  }
+  })
   function graph(on){
     pressed($('graph'),on);pressed($('outline'),!on)
     $('hierarchy').hidden=on
@@ -194,8 +215,8 @@
     if(on)layout()
     else exit()
   }
-  $('graph').onclick=()=>graph(true)
-  $('outline').onclick=()=>graph(false)
+  $('graph').onclick=()=>{if(view.hidden){graph(true);appear(view)}}
+  $('outline').onclick=()=>{if(!view.hidden){graph(false);appear($('hierarchy'))}}
   $('full').onclick=async()=>{
     if(document.fullscreenElement)return document.exitFullscreen()
     if(!mind.classList.contains('expanded')&&mind.requestFullscreen){

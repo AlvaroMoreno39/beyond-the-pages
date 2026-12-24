@@ -13,7 +13,7 @@
 {% set current='biblioteca' if route.startswith('libros/') else 'reviews' if route.startswith('reviews/') else 'ensenanzas' if route in ('mapas','frases','practica') else route %}
 <header><div class="wrap bar">
 <a class="brand" href="{{root}}">{{icon('book-open')}} Beyond the Pages</a>
-<nav id="nav" aria-label="Principal">{% for k in ['','biblioteca','ensenanzas','reviews','repaso'] %}<a href="{{root}}{{k+'/' if k else ''}}" {% if current==k %}aria-current="page"{% endif %}>{{nav[k]}}</a>{% endfor %}</nav>
+<nav id="nav" aria-label="Principal">{% for k in ['','biblioteca','ensenanzas','reviews','repaso'] %}<a href="{{root}}{{k+'/' if k else ''}}" {% if current==k %}aria-current="page"{% endif %}>{{nav[k]}}{% if current==k %}<span class="nav-line" aria-hidden="true"></span>{% endif %}</a>{% endfor %}</nav>
 <div class="tools">
 <button id="search" aria-label="Buscar en todo el sitio" title="Buscar">{{icon('search')}}</button>
 <button id="theme" aria-pressed="false" aria-label="Cambiar tema" title="Cambiar tema">{{icon('moon')}}{{icon('sun')}}</button>

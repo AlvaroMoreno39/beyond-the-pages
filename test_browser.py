@@ -208,7 +208,9 @@ def test(browser,origin):
     p.click('#chapter')
     p.click('#clearChapters')
     p.keyboard.press('Escape')
-    assert p.is_hidden('#chapterDialog') and p.locator('article:visible').count()==2
+    assert not p.locator('#chapterDialog').evaluate('el=>el.open')
+    assert p.locator('article:visible').count()==2
+    p.wait_for_selector('#chapterDialog',state='hidden',timeout=2000)
     p.click('#chapter')
     assert checked_chapters()==pair
     p.click('#cancelChapters')
@@ -327,6 +329,22 @@ def test(browser,origin):
     assert 'habitos-atomicos/#frase-' in p.locator('#flash a').get_attribute('href')
     p.click('#reset')
     assert p.inner_text('#count')==str(total('ideas')+total('frases'))+' tarjetas'
+    # Rapid changes must settle at the natural height, including with reduced motion.
+    for preference in ('no-preference','reduce'):
+        p.emulate_media(reduced_motion=preference)
+        visit('repaso/?id=habitos-atomicos')
+        moving=p.evaluate('''() => {
+            for(let i=0;i<4;i++){
+                document.querySelector('#reveal').click()
+                document.querySelector('#next').click()
+            }
+            document.querySelector('#reveal').click()
+            return document.querySelector('#flash').getAnimations({subtree:true}).length
+        }''')
+        assert bool(moving)==(preference=='no-preference')
+        p.wait_for_function("!document.querySelector('#flash').getAnimations({subtree:true}).length")
+        assert p.is_visible('#answer') and p.locator('#flash').evaluate('el=>el.scrollHeight<=el.clientHeight+1')
+    p.emulate_media(reduced_motion='no-preference')
     print('Repaso OK')
     for w in (1366,768,375):
         p.set_viewport_size(dict(width=w,height=850))
