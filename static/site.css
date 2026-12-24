@@ -160,7 +160,7 @@ small svg{margin-right:5px}
 .review-page .lead{margin-bottom:30px}
 .review-page .intro{font-family:var(--serif);font-size:clamp(23px,2.4vw,27px);line-height:1.42}
 .review-page .btn{margin-top:12px}
-.state:before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
+.state.is-reading::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
 .volume:hover{text-decoration:none}
 .volume:hover h3{color:var(--green)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){

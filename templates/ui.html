@@ -16,7 +16,13 @@
 {% endif %}
 {% endmacro %}
 {% macro meta(v) %}
-<div class="book-meta">{% if v.estado %}<span class="state">{{v.estado}}</span>{% endif %}{{rating(v)}}</div>
+{% set show_state = v.estado and v.estado != 'Terminado' %}
+{% if show_state or v.valoracion is number %}
+<div class="book-meta">
+  {% if show_state %}<span class="state{% if v.estado == 'Leyendo' %} is-reading{% endif %}">{{v.estado}}</span>{% endif %}
+  {{rating(v)}}
+</div>
+{% endif %}
 {% endmacro %}
 {% macro book(v,home=false) %}
 <a class="volume" data-book="{{v.id}}" href="{{root}}libros/{{v.id}}/"><div class="jacket">{{cover(v)}}</div><div class="caption"><h3>{{v.titulo}}</h3><span class="author">{{v.autor}}</span>{% if not home %}<small>{{v.categorias|join(' · ')}}</small>{{meta(v)}}{% endif %}</div></a>
