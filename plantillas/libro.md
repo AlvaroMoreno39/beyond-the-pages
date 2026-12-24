@@ -11,10 +11,13 @@ orden:
 inicio:
 fin:
 valoracion:
+# indice_lectura:
+#   Capítulo 1: Descripción breve
+#   Capítulo 2: Otra descripción breve
 ideas: []
 #  - titulo: Idea central
 #    explicacion: Explicación sencilla
-#    capitulo:
+#    capitulo: Capítulo 1
 #    pagina:
 #    etiquetas: [comunicación, empatía]
 #    ejemplo:

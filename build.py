@@ -26,6 +26,45 @@ categories = []
 def read(p):
     _,head,body = p.read_text().split('---',2)
     return dict(yaml.safe_load(head),id=p.stem,html=Markup(markdown.markdown(body)))
+def chapter_index(book, path):
+    """Keep source IDs stable while displaying all entries in reading order."""
+    kinds = ('ideas', 'frases', 'acciones')
+    entries = [item for kind in kinds for item in book[kind]]
+    refs = {i['capitulo'] for i in entries if i.get('capitulo')}
+    labels = book.pop('indice_lectura', None)
+    if labels:
+        assert refs <= labels.keys(), f'{path}: faltan referencias en indice_lectura: {refs - labels.keys()}'
+    else:
+        def natural(ref):
+            return [int(s) if s.isdigit() else s.casefold() for s in re.split(r'(\d+)', ref)]
+        labels = dict.fromkeys(sorted(refs, key=natural), '')
+    chapters = {}
+    for key, title in labels.items():
+        if key not in refs:
+            continue
+        part, _, chapter = key.rpartition(' · ')
+        label = f'{chapter} · {title}' if title else chapter
+        chapters[key] = dict(clave=key, parte=part, etiqueta=label)
+    rank = {key:n for n,key in enumerate(chapters)}
+    book['indice'] = list(chapters.values())
+    book['lectura'] = {}
+    for kind in kinds:
+        items = book[kind]
+        book['lectura'][kind] = sorted(range(1, len(items)+1),
+            key=lambda n:rank.get(items[n-1].get('capitulo'), len(rank)))
+        for n, item in enumerate(items, 1):
+            chapter = chapters.get(item.get('capitulo'))
+            fields = []
+            if chapter:
+                if kind == 'ideas':
+                    chapter.setdefault('primera', n)
+                item['ubicacion'] = chapter['etiqueta']
+                fields.extend((chapter['parte'], book.get('referencia')))
+            if item.get('pagina'):
+                fields.append(f"Pág. {item['pagina']}")
+            if any(fields):
+                item['detalle_ref'] = ' · '.join(filter(None, fields))
+
 books = {}
 reviews = []
 for p in sorted(Path('libros').glob('*.md')):
@@ -74,6 +113,7 @@ for p in sorted(Path('libros').glob('*.md')):
         assert all(1<=n<=len(b['ideas']) for n in branch['ideas']), path
     assert sorted(n for group in b['ramas'] for n in group['ideas'])==list(range(1,len(b['ideas'])+1)),path
     assert all(re.fullmatch('[a-z0-9-]+',a['id']) for a in b['acciones']),p
+    chapter_index(b, p)
     books[k]=b
 books=dict(sorted(books.items(),key=lambda x:x[1].get('orden') or 999))
 categories.sort()
@@ -86,7 +126,7 @@ for p in Path('reviews').glob('*.md'):
 reviews.sort(key=lambda r:(r['fecha'], books[r['id']].get('orden') or 0),reverse=True)
 active=[b for b in books.values() if b.get('estado') in ('Leyendo','Releyendo')]
 done=sorted([b for b in books.values() if b.get('estado')=='Terminado'],key=lambda b:b.get('fin') or '',reverse=True)
-index = {k:{x:y for x,y in b.items() if x not in ('html','review')} for k,b in books.items()}
+index = {k:{x:y for x,y in b.items() if x not in ('html','review','lectura')} for k,b in books.items()}
 (out/'static/data.js').write_text('const books='+json.dumps(index,ensure_ascii=False,default=str))
 versions = {name: format(crc32((out/'static'/name).read_bytes()), '08x')
             for name in ('site.css','site.js','data.js','map.js')}

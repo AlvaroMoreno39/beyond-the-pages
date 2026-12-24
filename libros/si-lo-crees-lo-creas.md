@@ -11,7 +11,14 @@ categorias:
 - Desarrollo personal
 - Relaciones humanas
 portada: si-lo-crees-lo-creas.webp
-nombre_grupo: Capítulo
+indice_lectura:
+  Capítulo 1: Creencias
+  Capítulo 2: Miedo y aprobación
+  Capítulo 3: El pasado
+  Capítulo 4: Actitud ante un revés
+  Capítulo 5: Adaptación al cambio
+  Capítulo 6: Relaciones
+  Capítulo 7: Valores y acción
 ideas:
 - titulo: Detectar la decisión invisible
   explicacion: Una creencia influye en la conducta antes de que tengamos ocasión de comprobarla. Si anticipamos una negativa y evitamos preguntar, esa expectativa se queda sin contrastar.

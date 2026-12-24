@@ -5,6 +5,7 @@ const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url=b=>root+'libros/'+b.id+'/'
 const link=(href,text)=>`<a class="source" href="${href}">${esc(text)}</a>`
+const reference=item=>[item.ubicacion,item.detalle_ref].filter(Boolean).map(t=>'<small>'+esc(t)+'</small>').join('')
 const collect=k=>library.flatMap(b=>b[k].map((item,n)=>({b,item,n,k})))
 const ideas=collect('ideas'), quotes=collect('frases'), actions=collect('acciones')
 const random=(arr,last)=>{const a=arr.length>1?arr.filter(x=>x!==last):arr;return a[Math.floor(Math.random()*a.length)]}
@@ -43,10 +44,24 @@ document.addEventListener('keydown',e=>{
 })
 // Keep form values in this history entry only, including after a non-cached Back.
 const saved=history.state?.libraryView||{}
-function remember(values){
-  Object.assign(saved,values)
-  history.replaceState({...history.state,libraryView:saved},'')
+// Coalesce bursts of changes to respect WebKit's History API rate limit.
+// Filtering itself is synchronous. Flush the last selection before following links.
+let saveTimer, pendingUrl
+function saveView(){
+  clearTimeout(saveTimer)
+  saveTimer=null
+  history.replaceState({...history.state,libraryView:saved},'',pendingUrl||location.href)
+  pendingUrl=null
 }
+function remember(values,href){
+  Object.assign(saved,values)
+  if(href)pendingUrl=href
+  saveTimer??=setTimeout(saveView,180)
+}
+document.addEventListener('click',e=>{
+  if(saveTimer&&e.target.closest('a[href]'))saveView()
+},true)
+addEventListener('pagehide',()=>{if(saveTimer)saveView()})
 function restore(fields){
   for(const field of fields){
     const value=saved[field.id]
@@ -57,7 +72,7 @@ function rememberFields(fields){
   remember(Object.fromEntries(fields.map(el=>[el.id,el.value])))
 }
 const behavior=()=>reduced.matches?'instant':'smooth'
-const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo,i.caso].join(' ')
+const terms=i=>[i.titulo,i.explicacion,i.texto,i.tema,i.interpretacion,i.ejemplo,i.habito,i.idea,i.accion,i.etiquetas,i.capitulo,i.ubicacion,i.detalle_ref,i.caso].join(' ')
 const groups=[['Libros y autores',library.map(b=>[b.titulo,b.autor,url(b),norm([b.titulo,b.autor,...b.categorias,b.isbn].join(' '))])]]
 for(const [title,entries] of [['Enseñanzas',ideas],['Frases',quotes],['Aplicaciones prácticas',actions]]){
   groups.push([title,entries.map(({b,item:i,n,k})=>[i.titulo||i.texto||i.habito,b.titulo,url(b)+(k==='ideas'?'#idea-'+(n+1):k==='frases'?'#frase-'+(n+1):'#accion-'+i.id),norm(terms(i)+' '+b.titulo+' '+b.autor)])])
@@ -130,7 +145,13 @@ for(const field of selects){
 function syncLabels(){
   for(const field of selects){
     const label=field.selectedOptions[0]?.textContent||field.getAttribute('aria-label')
-    field.previousElementSibling.textContent=field.id==='chapter'?label.replace(' · Capítulo ',' · Cap. '):label
+    const display=field.previousElementSibling
+    display.textContent=label
+    if(field.id==='chapter'&&field.disabled&&field.parentElement.title){
+      const hint=document.createElement('small')
+      hint.textContent='Elige un libro'
+      display.append(hint)
+    }
     field.parentElement.hidden=field.hidden
     field.parentElement.classList.toggle('chosen',field.selectedIndex>0)
   }
@@ -158,11 +179,6 @@ if($('shelf')){
 }
 // Derive the available choices from the actual entries on the current tab.
 const order=new Intl.Collator('es',{numeric:true,sensitivity:'base'})
-function chapterOrder(a,b){
-  const first=t=>/^(introducción|prólogo)/i.test(t)?0:1
-  const part=t=>['I','II','III','IV','V','VI','VII','VIII','IX','X'].indexOf(t.match(/^Parte ([IVX]+)\b/)?.[1])
-  return first(a)-first(b)||part(a)-part(b)||order.compare(a,b)
-}
 function choices(field,options,preferred){
   field.replaceChildren(field.options[0],...options)
   field.value=preferred||''
@@ -173,6 +189,31 @@ function choices(field,options,preferred){
 function chapterKey({b,item}){
   return item.capitulo?b.id+'|'+item.capitulo:''
 }
+function chapterChoices(book,entries,selected){
+  const field=$('chapter'), options=[]
+  const hint=book?'':'Elige un libro para filtrar por capítulo'
+  field.parentElement.title=hint
+  field.setAttribute('aria-label',hint||'Capítulo')
+  if(book){
+    const available=new Set(entries.filter(x=>x.b===book).map(chapterKey))
+    let group
+    for(const ch of book.indice){
+      const key=book.id+'|'+ch.clave
+      const option=new Option(ch.etiqueta,key)
+      // Keep the same index on every tab, even if a chapter lacks quotes.
+      option.disabled=!available.has(key)&&key!==selected
+      if(ch.parte){
+        if(group?.label!==ch.parte){
+          group=document.createElement('optgroup')
+          group.label=ch.parte
+          options.push(group)
+        }
+        group.append(option)
+      }else options.push(option)
+    }
+  }
+  return choices(field,options,selected)
+}
 function selectEntries(entries,values){
   const available=library.filter(b=>entries.some(x=>x.b===b))
   const owner=values.chapter?.split('|')[0]
@@ -180,23 +221,9 @@ function selectEntries(entries,values){
   const cats=[...new Set(selected?.categorias||available.flatMap(b=>b.categorias))].sort(order.compare)
   const category=choices($('category'),cats.map(t=>new Option(t,t)),values.category)
   const titles=available.filter(b=>!category||b.categorias.includes(category))
-  // Chapters belong to one book, including when selected via an optgroup.
   const book=choices($('book'),titles.map(b=>new Option(b.titulo,b.id)),values.book||owner)
   const scoped=titles.filter(b=>!book||b.id===book)
-  const groups=[]
-  for(const b of scoped){
-    const labels=new Set(entries.filter(x=>x.b===b).map(x=>x.item.capitulo).filter(Boolean))
-    if(!labels.size)continue
-    const options=[...labels].sort(chapterOrder).map(t=>new Option(t,b.id+'|'+t))
-    if(scoped.length===1)groups.push(...options)
-    else{
-      const group=document.createElement('optgroup')
-      group.label=b.titulo
-      group.append(...options)
-      groups.push(group)
-    }
-  }
-  const chapter=choices($('chapter'),groups,values.chapter)
+  const chapter=chapterChoices(scoped.length===1?scoped[0]:null,entries,values.chapter)
   let result=entries.filter(x=>scoped.includes(x.b)&&(!chapter||chapterKey(x)===chapter))
   if($('tag')){
     const tags=[...new Set(result.flatMap(x=>x.tags))].sort(order.compare)
@@ -264,11 +291,15 @@ if($('filters')){
       if(!entry.el.hidden)n++
     }
     count(n)
+    if(!filtered.size&&$('chapter').value){
+      const label={ideas:'enseñanzas',frases:'frases',acciones:'aplicaciones prácticas'}[tab]
+      $('count').textContent='Este capítulo no tiene '+label+'.'
+    }
   })
   for(const btn of tabs)btn.onclick=()=>{
     if(tab===btn.dataset.tab)return
     select(btn.dataset.tab)
-    history.replaceState(history.state,'','?tipo='+tab)
+    remember({},'?tipo='+tab)
     run()
     appear(document.querySelector('.collection'))
   }
@@ -296,7 +327,7 @@ if($('study')){
     if(!current){$('flash').textContent='No hay tarjetas para esta selección.';return}
     const {b,item:i,n}=current
     const original=b.ideas.find(x=>x.titulo===i.relacionada)
-    $('flash').innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+(i.capitulo?'<small>'+esc([i.capitulo,b.referencia,i.pagina&&'Pág. '+i.pagina].filter(Boolean).join(' · '))+'</small>':'')+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
+    $('flash').innerHTML=`<small class="eyebrow">${esc(i.tipo||'Enseñanza')} · ${esc(b.autor)}</small><h2>${esc(i.titulo||i.texto)}</h2><p id="question">${i.texto?'¿Qué enseñanza relacionas con esta idea?':'¿Cómo aplicarías este principio hoy?'}</p><div hidden id="answer">${esc(i.explicacion||i.interpretacion||original?.explicacion||b.repaso||'')}${i.ejemplo||original?.ejemplo?'<p class="example"><b>Ejemplo</b> '+esc(i.ejemplo||original.ejemplo)+'</p>':''}</div>`+reference(i)+link(url(b)+(i.texto?'#frase-':'#idea-')+(n+1),b.titulo+' →')
     $('reveal').textContent='Mostrar respuesta'
     appear($('flash'))
   }

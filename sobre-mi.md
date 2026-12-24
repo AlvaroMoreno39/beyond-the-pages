@@ -6,4 +6,4 @@ El amarillo señala una enseñanza que merece volver a leerse. El rosa marca un 
 
 Los textos identificados como paráfrasis condensan las ideas de una obra. Las citas textuales conservan las palabras de la edición indicada. Bajo **En el libro** encontrarás episodios o ejemplos que se cuentan en la obra, resumidos aquí. Bajo **Ejemplo** encontrarás situaciones propuestas para practicar.
 
-Los números junto a los títulos ordenan las enseñanzas dentro de cada tema. La referencia al pie indica el capítulo al que puedes volver para profundizar. En las aplicaciones y paráfrasis señala la idea de partida. Si lees otra edición, comprueba el índice de tu ejemplar.
+Las enseñanzas, frases y aplicaciones siguen el orden de los capítulos. Los nombres breves que acompañan a los números resumen el contenido con palabras propias. En libros que reinician la numeración, la parte ayuda a localizar el capítulo en papel. Las paráfrasis y aplicaciones remiten al capítulo de la idea de partida. Si lees otra edición, comprueba el índice de tu ejemplar.

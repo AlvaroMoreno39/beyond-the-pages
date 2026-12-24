@@ -10,6 +10,16 @@ fuente: https://www.planetadelibros.com/libro-como-hacer-que-te-pasen-cosas-buen
 categorias:
 - Bienestar emocional
 - Psicología
+indice_lectura:
+  Capítulo 1: Felicidad y sentido
+  Capítulo 2: Vínculos y apoyo
+  Capítulo 3: Estrés y alerta
+  Capítulo 4: Pasado y presente
+  Capítulo 5: Interpretación y atención
+  Capítulo 6: Emociones
+  Capítulo 7: Exigencia y prisa
+  Capítulo 8: Distracciones
+  Capítulo 9: Proyecto de vida
 ideas:
 - titulo: Revisar el relato de un hecho
   explicacion: Separar lo ocurrido de la lectura que hacemos de ello abre la posibilidad de otras interpretaciones.

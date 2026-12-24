@@ -86,7 +86,7 @@ La nota se guarda una sola vez en la ficha del libro. Escribe el número de estr
 
 En la reseña, `fecha` es el día de publicación. Para dar una primera impresión antes de terminar, usa `en_curso: true` y deja la nota del libro en blanco si prefieres decidirla más adelante.
 
-En Enseñanzas y Repaso puedes partir de una categoría, un libro o un capítulo. Los capítulos se agrupan por obra y la selección identifica el libro automáticamente. Si la numeración se repite, incluye también la parte en `capitulo`. Los temas y tipos de tarjeta dependen de la selección. Los elementos sin capítulo se encuentran al dejar ese filtro vacío.
+En Enseñanzas y Repaso, elige primero el libro o una categoría que deje un único libro. Los dos filtros de capítulos usan el mismo índice. Los capítulos sin contenido en una pestaña se muestran desactivados. Si cambias de pestaña con un capítulo ya seleccionado, se conserva la selección. Los elementos sin capítulo se encuentran al dejar ese filtro vacío.
 
 Las rutas anteriores `frases/` y `practica/` abren la pestaña correspondiente de Enseñanzas. La búsqueda global no distingue tildes o mayúsculas. Las tarjetas se forman a partir de las ideas y frases. El temporizador de cinco minutos es voluntario y no guarda resultados.
 
@@ -109,7 +109,17 @@ La prueba de composición recorre las páginas en modo claro y oscuro a 320, 375
 
 Cada libro tiene su propia extensión. Antes de publicar, compara la ficha con el índice de la edición, identifica las ideas distintivas y revisa qué aporta cada ejemplo. Añade frases cuando merezcan recordarse por sí mismas y aplicaciones cuando permitan ensayar una conducta concreta. No hay un mínimo ni un objetivo común de elementos.
 
-El orden de las ramas es temático. Utiliza el campo opcional `nombre_grupo: Parte` solo cuando los grupos sigan las partes de la edición. El valor predeterminado es «Tema». Escribe la ubicación en `capitulo` de cada idea, por ejemplo `Parte II · Capítulo 4`. La cifra que precede a una enseñanza en la ficha solo indica su posición en la selección. Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
+Las fichas y los filtros se ordenan por capítulo. El mapa mantiene sus ramas temáticas independientes. Para dar nombres breves a los capítulos añade este bloque opcional al Markdown del libro.
+
+```yaml
+indice_lectura:
+  Capítulo 1: Primeros pasos
+  Capítulo 2: Práctica diaria
+```
+
+Usa en cada entrada la clave correspondiente, por ejemplo `capitulo: Capítulo 2`. Si añades el índice, incluye todas las referencias utilizadas en el orden de lectura, también la introducción si procede. La compilación avisa si falta alguna. Sin índice se ordenan las referencias por su número. Las etiquetas son descripciones propias. Cuando el libro reinicia la numeración, usa claves como `Parte II · Capítulo 4` tanto en el índice como en la entrada. La parte agrupa las opciones y queda como información de origen. Se conserva la posición original de cada elemento en las URL aunque cambie su orden de lectura.
+
+Puedes añadir `referencia` al libro para señalar que has utilizado otra edición. En una idea, `caso` se reserva para un episodio documentado de la obra y `ejemplo` para una situación de aplicación propia.
 
 Vincula una frase con `relacionada` o una acción con `idea` usando el título exacto de la enseñanza. La compilación genera el enlace y completa la referencia de capítulo de las paráfrasis y acciones que carecen de ella. Si renombras una enseñanza, actualiza esos títulos también. Las citas textuales siempre necesitan su propia localización verificada. Las páginas nunca se heredan.
 

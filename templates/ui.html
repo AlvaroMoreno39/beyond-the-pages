@@ -34,11 +34,12 @@
 <p>{{r.intro}}</p><span class="more">Leer reseña {{icon('arrow-right')}}</span></a>
 {% endmacro %}
 {% macro example(t) %}{% if t %}<p class="example"><b>Ejemplo</b> {{t}}</p>{% endif %}{% endmacro %}
-{% macro entry(v,i,n,kind,global=false,number=none) %}
+{% macro entry(v,i,n,kind,global=false) %}
 {% set anchor=('idea-'~n if kind=='ideas' else 'frase-'~n if kind=='frases' else 'accion-'~i.id) %}
 <article class="entry {{kind}}" id="{{v.id~'-' if global else ''}}{{anchor}}" {% if global %}data-from="{{v.id}}" data-kind="{{kind}}" data-n="{{n-1}}"{% endif %}>
 {% if kind=='ideas' %}
-<h3>{% if not global %}<span class="number">{{'%02d'|format(number or n)}}</span>{% endif %}{{i.titulo}}</h3><p>{{i.explicacion}}</p>
+{% if not global and i.ubicacion %}<small class="reference">{{i.ubicacion}}</small>{% endif %}
+<h3>{{i.titulo}}</h3><p>{{i.explicacion}}</p>
 {% if i.caso %}<p class="example"><b>En el libro</b> {{i.caso}}</p>{% endif %}{{example(i.ejemplo)}}
 {% if i.reflexion %}<p>{{i.reflexion}}</p>{% endif %}
 {% elif kind=='frases' %}
@@ -47,7 +48,8 @@
 {% else %}
 <small>{{icon('sprout')}} Cambio de hábito</small><h3>{{i.habito}}</h3><p>{{i.accion}}</p>{{example(i.ejemplo)}}
 {% endif %}
-{% if i.capitulo or i.pagina %}<small class="reference">{% if i.capitulo %}{{i.capitulo}}{% if v.referencia %} · {{v.referencia}}{% endif %}{% endif %}{% if i.pagina %}{{' · ' if i.capitulo else ''}}Pág. {{i.pagina}}{% endif %}</small>{% endif %}
+{% if i.ubicacion and (global or kind!='ideas') %}<small class="reference">{{i.ubicacion}}</small>{% endif %}
+{% if i.detalle_ref %}<small>{{i.detalle_ref}}</small>{% endif %}
 {% if i.idea_num and not global %}<small><a class="source" href="#idea-{{i.idea_num}}">{{i.idea or i.relacionada}} →</a></small>{% elif i.idea %}<small>Enseñanza · {{i.idea}}</small>{% endif %}
 {% if global %}<a class="source" href="{{root}}libros/{{v.id}}/#{{anchor}}">{{v.titulo}} · {{v.autor}} →</a>{% endif %}
 </article>

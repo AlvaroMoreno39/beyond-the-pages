@@ -83,12 +83,14 @@ def test(browser,origin):
     p.wait_for_selector('text=Copiada')
     p.click('[data-tab=acciones]')
     assert p.locator('article:visible').count()==total('acciones')
-    p.locator('article:visible a').first.click()
+    p.locator('#carnegie-accion-escuchar a').click()
     p.wait_for_url('**/#accion-escuchar')
     visit('ensenanzas/')
     p.select_option('#category','Comunicación')
     assert p.locator('#book option').count()==1+sum('Comunicación' in b['categorias'] for b in catalog.values())
-    p.select_option('#chapter',label='Parte II · Capítulo 4')
+    assert p.is_disabled('#chapter')
+    p.select_option('#book','carnegie')
+    p.select_option('#chapter',label='Capítulo 4 · Escucha activa')
     assert p.input_value('#book')=='carnegie'
     assert p.is_visible('#carnegie-idea-7')
     assert p.locator('article:visible').count()==1
@@ -101,6 +103,32 @@ def test(browser,origin):
     assert p.is_visible('#carnegie-accion-escuchar')
     p.click('#reset')
     assert p.locator('article:visible').count()==total('acciones')
+    # Identical reading order across views. Original IDs survive the sort.
+    for slug,book in catalog.items():
+        labels=book.get('indice_lectura')
+        if not labels:
+            continue
+        expected=[' · '.join(filter(None,[key.split(' · ')[-1],title])) for key,title in labels.items()]
+        for route in ['ensenanzas/','repaso/']:
+            visit(route+'?id='+slug)
+            options=p.locator('#chapter option')
+            assert options.all_text_contents()[1:]==expected,slug
+            assert options.evaluate_all('a=>a.slice(1).map(o=>o.value)')==[slug+'|'+key for key in labels]
+    visit('ensenanzas/?id=carnegie')
+    for part,num in [('I',1),('II',4),('III',10),('IV',22),('VI',33)]:
+        key='carnegie|Parte '+part+' · Capítulo 1'
+        p.select_option('#chapter',key)
+        assert p.locator('article:visible').count()==1
+        assert p.is_visible('#carnegie-idea-'+str(num))
+    p.select_option('#chapter','carnegie|Parte III · Capítulo 12')
+    p.click('[data-tab=frases]')
+    assert p.input_value('#chapter')=='carnegie|Parte III · Capítulo 12'
+    assert p.locator('article:visible').count()==0
+    p.click('[data-tab=ideas]')
+    assert p.is_visible('#carnegie-idea-21')
+    p.select_option('#book','habitos-atomicos')
+    assert not p.input_value('#chapter')
+    assert p.locator('article:visible').first.get_attribute('id')=='habitos-atomicos-idea-2'
     print('Filtros OK')
     visit('reviews/')
     for card in p.locator('a.review').all():
@@ -151,7 +179,7 @@ def test(browser,origin):
         p.wait_for_function('document.fullscreenElement || document.querySelector(".expanded")')
         p.click('#full')
         p.click('#outline')
-        p.locator('summary').first.click()
+        p.locator('#hierarchy summary').first.click()
         p.locator('#hierarchy a').first.click()
     print('Mapas OK')
     visit('repaso/?id=carnegie')
@@ -171,7 +199,7 @@ def test(browser,origin):
     assert p.is_visible('#reveal')
     p.click('#reset')
     p.select_option('#book','habitos-atomicos')
-    p.select_option('#chapter',label='Capítulo 13')
+    p.select_option('#chapter',label='Capítulo 13 · Regla de los dos minutos')
     p.select_option('#kind','Frases')
     assert 'Capítulo 13' in p.inner_text('#flash')
     assert 'habitos-atomicos/#frase-' in p.locator('#flash a').get_attribute('href')
@@ -197,7 +225,7 @@ def test(browser,origin):
     p.tap("#indexToggle")
     assert p.locator("#activeSection").text_content()=="Mapa mental"
     p.keyboard.press("Escape")
-    p.locator('summary').first.tap()
+    p.locator('#hierarchy summary').first.tap()
     p.tap('#graph')
     p.locator('.branch').first.tap()
     assert p.locator('.twig:visible').count()

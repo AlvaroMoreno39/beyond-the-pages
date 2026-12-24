@@ -10,6 +10,27 @@ fuente: https://www.planetadelibros.com/libro-habitos-atomicos/310441
 categorias:
 - Productividad y hábitos
 - Desarrollo personal
+indice_lectura:
+  Capítulo 1: Pequeños cambios y sistemas
+  Capítulo 2: Identidad
+  Capítulo 3: El ciclo del hábito
+  Capítulo 4: Hábitos actuales
+  Capítulo 5: Momento y lugar
+  Capítulo 6: Entorno y señales
+  Capítulo 7: Autocontrol
+  Capítulo 8: Motivación
+  Capítulo 9: Influencia del grupo
+  Capítulo 10: Deseos y recompensas
+  Capítulo 11: Práctica y repetición
+  Capítulo 12: Ley del menor esfuerzo
+  Capítulo 13: Regla de los dos minutos
+  Capítulo 14: Automatización
+  Capítulo 15: Satisfacción inmediata
+  Capítulo 16: Seguimiento y constancia
+  Capítulo 17: Compromiso con otros
+  Capítulo 18: Aptitudes personales
+  Capítulo 19: Dificultad y motivación
+  Capítulo 20: Revisión de los hábitos
 ideas:
 - titulo: Acumular pruebas de identidad
   explicacion: Clear propone tratar cada repetición como una evidencia pequeña a favor de la persona que quieres llegar a ser.

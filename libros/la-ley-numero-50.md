@@ -11,6 +11,17 @@ categorias:
 - Estrategia
 - Desarrollo personal
 referencia: Referencia orientativa (ed. original)
+indice_lectura:
+  Capítulo 1: Realismo
+  Capítulo 2: Independencia
+  Capítulo 3: Oportunidades
+  Capítulo 4: Adaptación
+  Capítulo 5: Conflictos y límites
+  Capítulo 6: Liderazgo
+  Capítulo 7: Conocer al público
+  Capítulo 8: Dominio del oficio
+  Capítulo 9: Confianza y ambición
+  Capítulo 10: Tiempo y prioridades
 ideas:
 - titulo: Separar la evidencia de la anticipación
   explicacion: Los autores invitan a distinguir el riesgo observado de las consecuencias que la imaginación añade por adelantado.

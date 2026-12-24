@@ -2,7 +2,6 @@
 titulo: Cómo ganar amigos e influir sobre las personas
 autor: Dale Carnegie
 estado: Leyendo
-nombre_grupo: Parte
 categorias:
 - Desarrollo personal
 - Comunicación
@@ -15,6 +14,46 @@ fin: null
 progreso: null
 valoracion: 5
 favorito: true
+indice_lectura:
+  Introducción: ''
+  Parte I · Capítulo 1: Comprender antes de criticar
+  Parte I · Capítulo 2: Reconocimiento
+  Parte I · Capítulo 3: Motivación
+  Parte II · Capítulo 1: Interés genuino
+  Parte II · Capítulo 2: La sonrisa
+  Parte II · Capítulo 3: Los nombres
+  Parte II · Capítulo 4: Escucha activa
+  Parte II · Capítulo 5: Intereses compartidos
+  Parte II · Capítulo 6: Sentirse valorado
+  Parte III · Capítulo 1: Las discusiones
+  Parte III · Capítulo 2: El desacuerdo
+  Parte III · Capítulo 3: Admitir errores
+  Parte III · Capítulo 4: Cordialidad
+  Parte III · Capítulo 5: Puntos en común
+  Parte III · Capítulo 6: Ceder la palabra
+  Parte III · Capítulo 7: Participación
+  Parte III · Capítulo 8: Perspectiva
+  Parte III · Capítulo 9: Empatía
+  Parte III · Capítulo 10: Motivos generosos
+  Parte III · Capítulo 11: Ideas tangibles
+  Parte III · Capítulo 12: El reto
+  Parte IV · Capítulo 1: Aciertos y correcciones
+  Parte IV · Capítulo 2: Tacto
+  Parte IV · Capítulo 3: Errores propios
+  Parte IV · Capítulo 4: Preguntas y órdenes
+  Parte IV · Capítulo 5: Dignidad
+  Parte IV · Capítulo 6: Pequeños avances
+  Parte IV · Capítulo 7: Confianza
+  Parte IV · Capítulo 8: Mejoras posibles
+  Parte IV · Capítulo 9: Tareas atractivas
+  Parte V · Cartas: Pedir consejo por escrito
+  Parte VI · Capítulo 1: Reproches
+  Parte VI · Capítulo 2: Gustos personales
+  Parte VI · Capítulo 3: Crítica en pareja
+  Parte VI · Capítulo 4: Reconocimiento en casa
+  Parte VI · Capítulo 5: Detalles cotidianos
+  Parte VI · Capítulo 6: Cortesía
+  Parte VI · Capítulo 7: Intimidad
 ideas:
 - titulo: Antes de criticar, intenta comprender
   explicacion: Una crítica precipitada puede poner a la otra persona a la defensiva. Averiguar qué ocurrió abre espacio para resolver el problema.

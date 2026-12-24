@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% import 'ui.html' as ui with context %}{% block body %}
 <div class="tabs" id="tabs" role="group" aria-label="Tipo de contenido">{% for k,t in [('ideas','Enseñanzas'),('frases','Frases'),('acciones','Aplicaciones prácticas')] %}<button data-tab="{{k}}">{{t}}</button>{% endfor %}<a class="more" href="{{root}}mapas/">{{icon('network')}} Mapas mentales</a></div>
-<div class="filters" id="filters"><input type="search" id="term" autocomplete="off" placeholder="Buscar una idea…" aria-label="Buscar en la colección">{{ui.filters()}}{{ui.select('tag','Tema',[])}}</div>
+<div class="filters" id="filters"><input type="search" id="term" autocomplete="off" placeholder="Buscar una idea…" aria-label="Buscar en la colección">{{ui.filters()}}{{ui.select('tag','Etiqueta',[])}}</div>
 <div class="row tools"><span id="count" aria-live="polite"></span><button id="reset" hidden>Limpiar filtros</button></div>
-<div class="collection">{% for k in ['ideas','frases','acciones'] %}{% for v in books.values() %}{% for i in v[k] %}{{ui.entry(v,i,loop.index,k,true)}}{% endfor %}{% endfor %}{% endfor %}</div>
+<div class="collection">{% for k in ['ideas','frases','acciones'] %}{% for v in books.values() %}{% for n in v.lectura[k] %}{{ui.entry(v,v[k][n-1],n,k,true)}}{% endfor %}{% endfor %}{% endfor %}</div>
 {% endblock %}

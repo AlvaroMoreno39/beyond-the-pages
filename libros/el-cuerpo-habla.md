@@ -11,6 +11,15 @@ categorias:
 - Comunicación
 - Relaciones humanas
 referencia: Referencia orientativa (ed. original)
+indice_lectura:
+  Capítulo 1: Observación y contexto
+  Capítulo 2: Reacciones y calma
+  Capítulo 3: Pies y piernas
+  Capítulo 4: Torso y postura
+  Capítulo 5: Brazos y espacio
+  Capítulo 6: Manos y dedos
+  Capítulo 7: Rostro y expresión
+  Capítulo 8: Límites al detectar engaños
 ideas:
 - titulo: Establecer una referencia personal
   explicacion: Observa la manera habitual de moverse de la persona antes de atribuir significado a un cambio.

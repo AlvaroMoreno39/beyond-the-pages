@@ -7,12 +7,23 @@
 {% if b.html or b.capitulos %}<section id="resumen"><h2>Resumen</h2>{{b.html}}
 {% for cap in b.capitulos %}<h3>{{cap.titulo}}</h3>{% for label,value in cap.items() if label!='titulo' and value %}<p><b>{{label|capitalize}}</b> · {{value}}</p>{% endfor %}{% endfor %}</section>{% endif %}
 {% if b.ideas %}<section id="ideas"><h2>Enseñanzas</h2>
-{% if b.ramas|length>1 %}<ol class="parts">{% for group in b.ramas %}<li><a href="#parte-{{loop.index}}">{{group.titulo}}</a></li>{% endfor %}</ol>{% endif %}
-{% set position=namespace(n=0) %}{% for group in b.ramas %}<div id="parte-{{loop.index}}" class="part"><small class="eyebrow">{{icon('lightbulb')}} {{b.nombre_grupo or 'Tema'}} {{loop.index}}</small><h3>{{group.titulo}}</h3>{% if group.detalle %}<p>{{group.detalle}}</p>{% endif %}</div>
-{% for n in group.ideas %}{% set position.n=position.n+1 %}{{ui.entry(b,b.ideas[n-1],n,'ideas',number=position.n)}}{% endfor %}{% endfor %}</section>{% endif %}
-{% if b.frases %}<section id="frases"><h2>Frases</h2>{% for f in b.frases %}{{ui.entry(b,f,loop.index,'frases')}}{% endfor %}</section>{% endif %}
+{% set chapters=b.indice|selectattr('primera','defined')|list %}
+{% if chapters|length>1 %}
+<details class="chapters"><summary>Índice de capítulos</summary><div>
+{% for ch in chapters %}
+{% if loop.changed(ch.parte) and ch.parte %}<strong>{{ch.parte}}</strong>{% endif %}
+<a href="#idea-{{ch.primera}}">{{ch.etiqueta}}</a>
+{% endfor %}
+</div></details>
+{% endif %}
+{% for n in b.lectura.ideas %}
+{# Preserve old links to the first teaching of each map branch. #}
+{% for group in b.ramas %}{% if group.ideas[0]==n %}<span class="legacy-anchor" id="parte-{{loop.index}}"></span>{% endif %}{% endfor %}
+{{ui.entry(b,b.ideas[n-1],n,'ideas')}}
+{% endfor %}</section>{% endif %}
+{% if b.frases %}<section id="frases"><h2>Frases</h2>{% for n in b.lectura.frases %}{{ui.entry(b,b.frases[n-1],n,'frases')}}{% endfor %}</section>{% endif %}
 {% if b.ramas %}<section id="mapa"><h2>Mapa mental</h2>{% include 'mapa.html' %}</section>{% endif %}
-{% if b.acciones %}<section id="acciones"><h2>Aplicación práctica</h2>{% for a in b.acciones %}{{ui.entry(b,a,loop.index,'acciones')}}{% endfor %}</section>{% endif %}
+{% if b.acciones %}<section id="acciones"><h2>Aplicación práctica</h2>{% for n in b.lectura.acciones %}{{ui.entry(b,b.acciones[n-1],n,'acciones')}}{% endfor %}</section>{% endif %}
 {% if b.review %}<section id="review"><h2>Mi reseña</h2><p>{{b.review.intro}}</p><a class="more" href="{{root}}reviews/{{b.id}}/">Leer la reseña completa →</a></section>{% endif %}
 {% if b.repaso %}<section id="repaso"><h2>Repaso rápido</h2><p>{{b.repaso}}</p>{% if b.ideas or b.frases %}<a class="btn primary" href="{{root}}repaso/?id={{b.id}}">Repasar con tarjetas {{icon('arrow-right')}}</a>{% endif %}</section>{% endif %}
 </div></div>
