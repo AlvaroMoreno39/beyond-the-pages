@@ -23,6 +23,12 @@ for(const el of document.querySelectorAll('button,.btn,.bar,.toc a,select,.volum
  if(!el.closest('.toc')&&(r.left<-1||r.right>W+1))fail.push(['outside',name,r.left,r.right,W])
  if(el.scrollWidth>el.clientWidth+2&&!el.matches('select'))fail.push(['overflow',name,el.innerText.slice(0,40),el.clientWidth,el.scrollWidth])
 }
+for(const author of document.querySelectorAll('.caption .author')){
+ if(!author.offsetWidth)continue
+ const title=author.previousElementSibling
+ const gap=rect(author).top-rect(title).bottom
+ if(gap<0||gap>10)fail.push(['title-author gap',author.textContent,gap])
+}
 for(const a of document.querySelectorAll('.bar,.filters,.row,.tools,.buttons,.shelf,.tabs,.stats,.lead,.collection')){
  const kids=Array.from(a.children).filter(el=>el.offsetWidth&&el.id!=='nav').map(rect)
  for(let i=0;i<kids.length;i++)for(let j=i+1;j<kids.length;j++){
